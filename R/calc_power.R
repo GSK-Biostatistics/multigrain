@@ -161,6 +161,7 @@ calc_power_pvals <- function(
     )
 
     rej_counts <- rowSums(rej_mat)
+
     c(
         list(
             local_power = colMeans(rej_mat),
