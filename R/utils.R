@@ -108,14 +108,21 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #' and issues the corresponding warning message.
 #'
 #' @export
+#'
 #' @examples
 #' hyp_weight <- c(0.4, 0.3, 0.3)
 #' trans_matrix <- matrix(
-#'                     c(0, 0.5, 0.5, 0.3, 0, 0.7, 0.6, 0.4, 0),
-#'                     nrow = 3,
-#'                     byrow = TRUE
-#'                 )
+#'     c(
+#'         0, 0.5, 0.5,
+#'         0.3, 0, 0.7,
+#'         0.6, 0.4, 0
+#'     ),
+#'     nrow = 3,
+#'     byrow = TRUE
+#' )
+#'
 #' is_graph_valid(hyp_weight, trans_matrix)
+#'
 is_graph_valid <- function(
     hyp_weight,
     trans_matrix,
