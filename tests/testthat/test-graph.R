@@ -15,3 +15,16 @@ test_that("new_multigrain_graph() can create an empty object", {
         rlang::is_empty(empty_graph$trans_matrix)
     )
 })
+
+test_that("new_multigrain_graph() works", {
+    expect_s3_class(
+        new_multigrain_graph(
+            hyp_weight = rep(0, times = 4),
+            trans_matrix = matrix(
+            rep(0, times = 16),
+            nrow = 4
+        )
+        ),
+        "multigrain_graph"
+    )
+})
