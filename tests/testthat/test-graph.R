@@ -28,3 +28,63 @@ test_that("new_multigrain_graph() works", {
         "multigrain_graph"
     )
 })
+
+test_that("new_multigrain_graph() complains with undesired inputs", {
+    # hyp_weight is not a double
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = "a"
+        )
+    })
+
+    # trans_matrix is not a double
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0, 0, 0),
+            trans_matrix = "b"
+        )
+    })
+
+    # trans_matrix is not a matrix
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0, 0, 0),
+            trans_matrix = c(0, 0, 0)
+        )
+    })
+
+    # sum_to_one_constraint is not a logical
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0.5, 0.5, 0),
+            trans_matrix = matrix(
+                c(
+                    0, 0.2, 0.8,
+                    0.3, 0, 0.7,
+                    0.1, 0.9, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            ),
+            sum_to_one_constraint = "foo"
+        )
+    })
+
+    # tolerance is not a double
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0.5, 0.5, 0, 0),
+            trans_matrix = matrix(
+                c(
+                    0, 0.1, 0.9, 0,
+                    0.2, 0, 0.8, 0,
+                    0.3, 0.7, 0, 0,
+                    0.4, 0.6, 0, 0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            ),
+            tolerance = "a"
+        )
+    })
+})
