@@ -1,10 +1,12 @@
 validate_multigrain_graph <- function(
     x,
     sum_to_one_constraint = TRUE,
-    verbose = FALSE,
+    verbose = "silent",
     error_on_fail = TRUE,
     call = rlang::caller_env()
 ) {
+    verbose <- rlang::arg_match(verbose, values = verbosity_levels)
+
     checks <- list(
         hyp_weight_gt1 = validate_hyp_weight_gt1(x),
         hyp_weight_lt0 = validate_hyp_weight_lt0(x),
@@ -29,7 +31,7 @@ validate_multigrain_graph <- function(
     attr(x, "validation_status") <- status
     attr(x, "valid") <- all(status$passed)
 
-    if (verbose) {
+    if (verbose != "silent") {
         print_validation_status(status)
     }
 

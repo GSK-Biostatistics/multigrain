@@ -30,21 +30,25 @@ multigrain_graph <- function(
     trans_matrix = matrix(double()),
     tolerance = sqrt(.Machine$double.eps),
     sum_to_one_constraint = TRUE,
-    error_on_fail = TRUE
+    error_on_fail = TRUE,
+    verbose = "silent"
 ) {
     check_double(hyp_weight)
     check_double_matrix(trans_matrix)
-    check_logical(sum_to_one_constraint)
     rlang::check_number_decimal(tolerance, min = 0)
+    check_logical(sum_to_one_constraint)
+    check_logical(error_on_fail)
+    verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
     validate_multigrain_graph(
-        sum_to_one_constraint = sum_to_one_constraint,
-        error_on_fail = error_on_fail,
         new_multigrain_graph(
             hyp_weight = hyp_weight,
             trans_matrix = trans_matrix,
             tolerance = tolerance
-        )
+        ),
+        sum_to_one_constraint = sum_to_one_constraint,
+        error_on_fail = error_on_fail,
+        verbose = verbose
     )
 }
 

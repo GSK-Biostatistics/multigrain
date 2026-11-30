@@ -3,7 +3,7 @@
     Code
       validate_multigrain_graph(new_multigrain_graph(hyp_weight = c(0.1, 0.2, 0.7),
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 0), nrow = 3, byrow = TRUE)),
-      verbose = TRUE)
+      verbose = "info")
     Message
       v All `hyp_weight` values are less than or equal to 1 (within tolerance).
       v All `hyp_weight` values are greater than or equal to 0.
@@ -46,7 +46,7 @@
     Code
       validate_multigrain_graph(new_multigrain_graph(hyp_weight = c(0.1, 0.2, 0.7,
         0.1), trans_matrix = matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 0.9, -0.1, 0), nrow = 3,
-      byrow = TRUE)), verbose = TRUE)
+      byrow = TRUE)), verbose = "info")
     Message
       v All `hyp_weight` values are less than or equal to 1 (within tolerance).
       v All `hyp_weight` values are greater than or equal to 0.
@@ -72,7 +72,7 @@
     Code
       validate_multigrain_graph(new_multigrain_graph(hyp_weight = c(0.1, 0.2, 0.7),
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0, 0), nrow = 3, byrow = TRUE)),
-      sum_to_one_constraint = FALSE, verbose = TRUE)
+      sum_to_one_constraint = FALSE, verbose = "info")
     Message
       v All `hyp_weight` values are less than or equal to 1 (within tolerance).
       v All `hyp_weight` values are greater than or equal to 0.
@@ -99,7 +99,7 @@
     Code
       validate_multigrain_graph(new_multigrain_graph(hyp_weight = c(0.1, 0.2, 0.7),
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0, 0), nrow = 3, byrow = TRUE)),
-      sum_to_one_constraint = TRUE, verbose = TRUE)
+      sum_to_one_constraint = TRUE, verbose = "info")
     Message
       v All `hyp_weight` values are less than or equal to 1 (within tolerance).
       v All `hyp_weight` values are greater than or equal to 0.
@@ -119,7 +119,7 @@
 # validate_multigrain_graph with error_on_fail
 
     Code
-      validate_multigrain_graph(mg, verbose = TRUE)
+      validate_multigrain_graph(mg, verbose = "info")
     Message
       v All `hyp_weight` values are less than or equal to 1 (within tolerance).
       v All `hyp_weight` values are greater than or equal to 0.
@@ -139,7 +139,7 @@
 ---
 
     Code
-      validate_multigrain_graph(mg, verbose = TRUE, error_on_fail = FALSE)
+      validate_multigrain_graph(mg, verbose = "info", error_on_fail = FALSE)
     Message
       v All `hyp_weight` values are less than or equal to 1 (within tolerance).
       v All `hyp_weight` values are greater than or equal to 0.
