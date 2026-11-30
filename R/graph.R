@@ -94,7 +94,7 @@ check_multigrain_graph <- function(
 graph_get_m <- function(graph) {
     check_multigrain_graph(graph)
 
-    attr(graph_constraint, "m")
+    attr(graph, "m")
 }
 
 

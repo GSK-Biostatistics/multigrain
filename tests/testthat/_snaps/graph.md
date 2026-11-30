@@ -50,3 +50,19 @@
       Error:
       ! `"foo"` must be a multigrain graph object, not the string "foo".
 
+# graph_get_m
+
+    Code
+      graph_get_m("foo")
+    Condition
+      Error in `graph_get_m()`:
+      ! `graph` must be a multigrain graph object, not the string "foo".
+
+# graph_get_validation_status
+
+    Code
+      graph_get_validation_status("foo")
+    Condition
+      Error in `graph_get_validation_status()`:
+      ! `graph` must be a multigrain graph object, not the string "foo".
+

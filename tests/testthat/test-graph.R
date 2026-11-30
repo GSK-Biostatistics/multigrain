@@ -1,5 +1,4 @@
 # new_multigrain_graph ---------------------------------------------------
-
 test_that("new_multigrain_graph() can create an empty object", {
     empty_graph <- new_multigrain_graph()
 
@@ -94,7 +93,7 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
 # multigrain_graph -------------------------------------------------------
 test_that("multigrain_graph() works", {
     mg <- multigrain_graph(
-        hyp_weight = rep(0, times = 4),
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
         trans_matrix = matrix(
             c(
                 0, 0.1, 0.2, 0.7,
@@ -119,7 +118,7 @@ test_that("multigrain_graph() works", {
 # is_multigrain_graph ----------------------------------------------------
 test_that("is_multigrain_graph", {
     mg <- multigrain_graph(
-        hyp_weight = rep(0, times = 4),
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
         trans_matrix = matrix(
             c(
                 0, 0.1, 0.2, 0.7,
@@ -140,7 +139,7 @@ test_that("is_multigrain_graph", {
 # check_multigrain_graph -------------------------------------------------
 test_that("check_multigrain_graph", {
     mg <- multigrain_graph(
-        hyp_weight = rep(0, times = 4),
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
         trans_matrix = matrix(
             c(
                 0, 0.1, 0.2, 0.7,
@@ -160,4 +159,80 @@ test_that("check_multigrain_graph", {
         error = TRUE,
         check_multigrain_graph("foo")
     )
+})
+
+# Extraction helpers -----------------------------------------------------
+test_that("graph_get_m", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error(graph_get_m(mg))
+    expect_identical(graph_get_m(mg), 4L)
+
+    expect_snapshot(
+        error = TRUE,
+        graph_get_m("foo")
+    )
+})
+
+test_that("graph_get_validation_status", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error({
+        validation_status <- graph_get_validation_status(mg)
+    })
+
+    expect_s3_class(validation_status, "tbl_df")
+    expect_named(validation_status, c("check", "passed", "message"))
+
+    expect_snapshot(
+        error = TRUE,
+        graph_get_validation_status("foo")
+    )
+})
+
+test_that("graph_get_tolerance", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        ),
+        tolerance = 0.01
+    )
+
+    expect_no_error({
+        tolerance <- graph_get_tolerance(mg)
+    })
+
+    expect_identical(tolerance, 0.01)
 })
