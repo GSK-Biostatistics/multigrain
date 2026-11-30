@@ -1722,3 +1722,55 @@ test_that("validate_trans_matrix_gt1 complains", {
         )
     )
 })
+
+
+## validate_trans_matrix_lt0 ---------------------------------------------
+test_that("validate_trans_matrix_lt0 works", {
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_lt0(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_lt0",
+            passed = TRUE,
+            message = "All transition matrix values are greater than or equal to {.field 0}."
+        )
+    )
+})
+
+test_that("validate_trans_matrix_lt0 complains", {
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, -0.1, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_lt0(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_lt0",
+            passed = FALSE,
+            message = "Some transition matrix values are less than {.field 0}."
+        )
+    )
+})
