@@ -81,3 +81,35 @@ check_multigrain_graph <- function(
         call = call
     )
 }
+
+
+# Extraction helpers -----------------------------------------------------
+
+#' Get the `multigrain_graph` dimensions
+#'
+#' @param graph A `multigrain_graph` object.
+#'
+#' @returns An integer representing the number of hypotheses.
+#' @noRd
+graph_get_m <- function(graph) {
+    check_multigrain_graph(graph)
+
+    attr(graph_constraint, "m")
+}
+
+
+#' Get the `multigrain_graph` validation status
+#'
+#' @param graph A `multigrain_graph` object.
+#'
+#' @returns A `tibble` with 3 columns:
+#'     * `check`: the name of the check (string);
+#'     * `passed`: boolean indicating whether the check passed or failed;
+#'     * `message`: message to print (string).
+#'
+#' @noRd
+graph_get_validation_status <- function(graph) {
+    check_multigrain_graph(graph)
+
+    attr(x, "validation_status")
+}
