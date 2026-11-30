@@ -1,5 +1,39 @@
 # individual validators --------------------------------------------------
 
+## validate_hyp_weight_gt1 -----------------------------------------------
+test_that("validate_hyp_weight_gt1 works", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 0)
+    )
+    result <- validate_hyp_weight_gt1(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "hyp_weight_gt1",
+            passed = TRUE,
+            message = "All `hyp_weight` values are less than or equal to {.field 1} (within tolerance)."
+        )
+    )
+})
+
+test_that("validate_hyp_weight_gt1 complains", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 1.1)
+    )
+    result <- validate_hyp_weight_gt1(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "hyp_weight_gt1",
+            passed = FALSE,
+            message = "Some `hyp_weight` values are greater than {.field 1}."
+        )
+    )
+})
+
+
 ## validate_trans_matrix_square ------------------------------------------
 test_that("validate_trans_matrix_square() passes for a square matrix", {
     mg <- new_multigrain_graph(
