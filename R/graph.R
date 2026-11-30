@@ -24,12 +24,13 @@ new_multigrain_graph <- function(
 }
 
 
-# User-facing constructor ------------------------------------------------
+# Higher-level constructor (potentially user-facing) ---------------------
 multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
+    tolerance = sqrt(.Machine$double.eps),
     sum_to_one_constraint = TRUE,
-    tolerance = sqrt(.Machine$double.eps)
+    error_on_fail = TRUE
 ) {
     check_double(hyp_weight)
     check_double_matrix(trans_matrix)
@@ -38,6 +39,7 @@ multigrain_graph <- function(
 
     validate_multigrain_graph(
         sum_to_one_constraint = sum_to_one_constraint,
+        error_on_fail = error_on_fail,
         new_multigrain_graph(
             hyp_weight = hyp_weight,
             trans_matrix = trans_matrix,
@@ -120,4 +122,22 @@ graph_get_tolerance <- function(graph) {
     check_multigrain_graph(graph)
 
     attr(graph, "tolerance")
+}
+
+# Print method -----------------------------------------------------------
+#' @export
+print.multigrain_graph <- function(x, ...) {
+    if (is.null(x)) {
+        return()
+    }
+
+    cli::cat_line(cli::format_inline("{.cls {class(x)}}"))
+
+    cli::cat_line("Hypothesis weights:")
+    print(x$hyp_weight)
+    cli::cat_line()
+    cli::cat_line("Transition matrix:")
+    print(x$trans_matrix)
+
+    invisible(x)
 }
