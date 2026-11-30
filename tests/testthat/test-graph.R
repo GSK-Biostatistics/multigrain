@@ -1,3 +1,5 @@
+# new_multigrain_graph ---------------------------------------------------
+
 test_that("new_multigrain_graph() can create an empty object", {
     empty_graph <- new_multigrain_graph()
 
@@ -88,3 +90,5 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
         )
     })
 })
+
+# multigrain_graph -------------------------------------------------------
