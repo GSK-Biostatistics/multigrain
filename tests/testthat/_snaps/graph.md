@@ -56,3 +56,21 @@
       Error in `graph_get_validation_status()`:
       ! `graph` must be a multigrain graph object, not the string "foo".
 
+# multigrain_graph print method works
+
+    Code
+      multigrain_graph(hyp_weight = c(0.1, 0.2, 0.3, 0.4), trans_matrix = matrix(c(0,
+        0.1, 0.2, 0.7, 0.2, 0, 0.3, 0.5, 0.3, 0.4, 0, 0.3, 0.4, 0.5, 0.1, 0), nrow = 4,
+      byrow = TRUE))
+    Output
+      <multigrain_graph>
+      Hypothesis weights:
+      [1] 0.1 0.2 0.3 0.4
+      
+      Transition matrix:
+           [,1] [,2] [,3] [,4]
+      [1,]  0.0  0.1  0.2  0.7
+      [2,]  0.2  0.0  0.3  0.5
+      [3,]  0.3  0.4  0.0  0.3
+      [4,]  0.4  0.5  0.1  0.0
+
