@@ -37,4 +37,4 @@ all `trans_matrix` elements are greater than or equal to 0;
 
 all `trans_matrix` elements are less than or equal to 1;
 
-\[\] `trans_matrix` rows sum to 1
+`trans_matrix` rows sum to 1
