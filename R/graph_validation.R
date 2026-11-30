@@ -1,5 +1,6 @@
 validate_multigrain_graph <- function(
     x,
+    sum_to_one_constraint = TRUE,
     verbose = FALSE,
     error_on_fail = TRUE,
     call = rlang::caller_env()
@@ -7,7 +8,7 @@ validate_multigrain_graph <- function(
     checks <- list(
         validate_hyp_weight_gt1(x),
         validate_hyp_weight_lt0(x),
-        validate_hyp_weight_sum(x),
+        if (sum_to_one_constraint) validate_hyp_weight_sum(x),
         validate_trans_matrix_square(x),
         validate_trans_matrix_consistency(x),
         validate_trans_matrix_diagonal(x),
@@ -215,8 +216,7 @@ validate_trans_matrix_lt0 <- function(x) {
     )
 }
 
-# TODO maybe dispatch the diagnosis function on sum_to_one_constraint = TRUE
-validate_trans_matrix_row_sums <- function(x, sum_to_one_constraint = TRUE) {
+validate_trans_matrix_row_sums <- function(x) {
     trans_matrix <- x$trans_matrix
     tolerance <- graph_get_tolerance(x)
 

@@ -25,16 +25,6 @@
 ---
 
     Code
-      new_multigrain_graph(hyp_weight = c(0.5, 0.5, 0), trans_matrix = matrix(c(0,
-        0.2, 0.8, 0.3, 0, 0.7, 0.1, 0.9, 0), nrow = 3, byrow = TRUE),
-      sum_to_one_constraint = "foo")
-    Condition
-      Error in `new_multigrain_graph()`:
-      ! is.logical(sum_to_one_constraint) is not TRUE
-
----
-
-    Code
       new_multigrain_graph(hyp_weight = c(0.5, 0.5, 0, 0), trans_matrix = matrix(c(0,
         0.1, 0.9, 0, 0.2, 0, 0.8, 0, 0.3, 0.7, 0, 0, 0.4, 0.6, 0, 0), nrow = 4,
       byrow = TRUE), tolerance = "a")
