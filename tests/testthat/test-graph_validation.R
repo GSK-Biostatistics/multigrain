@@ -1842,3 +1842,57 @@ test_that("validate_trans_matrix_lt0 fails", {
         )
     )
 })
+
+
+## validate_trans_matrix_consistency -------------------------------------
+test_that("validate_trans_matrix_consistency passes", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.7),
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_consistency(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_consistency",
+            passed = TRUE,
+            message = "The `trans_matrix` has {.field 3} rows and {.field 3} columns."
+        )
+    )
+})
+
+test_that("validate_trans_matrix_consistency fails", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.7, 0),
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_consistency(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_consistency",
+            passed = FALSE,
+            message = "The `trans_matrix` must have {.field 4} rows and {.field 4} columns. It has 3 rows and 3 columns."
+        )
+    )
+})
