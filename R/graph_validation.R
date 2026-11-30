@@ -31,7 +31,7 @@ validate_multigrain_graph <- function(
     attr(x, "validation_status") <- status
     attr(x, "valid") <- all(status$passed)
 
-    if (verbose != "silent") {
+    if (verbose == "detail") {
         print_validation_status(status)
     }
 

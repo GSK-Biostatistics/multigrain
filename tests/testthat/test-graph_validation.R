@@ -522,7 +522,7 @@ test_that("validate_multigrain_graph passes", {
                     byrow = TRUE
                 )
             ),
-            verbose = "info"
+            verbose = "detail"
         )
     )
 })
@@ -545,7 +545,7 @@ test_that("validate_multigrain_graph fails", {
         )
     })
 
-    # verbose
+    # verbose info
     expect_snapshot(error = TRUE, {
         validate_multigrain_graph(
             new_multigrain_graph(
@@ -561,6 +561,25 @@ test_that("validate_multigrain_graph fails", {
                 )
             ),
             verbose = "info"
+        )
+    })
+
+    # verbose detail
+    expect_snapshot(error = TRUE, {
+        validate_multigrain_graph(
+            new_multigrain_graph(
+                hyp_weight = c(0.1, 0.2, 0.7, 0.1),
+                trans_matrix = matrix(
+                    c(
+                        0, 0, 1.1,
+                        0.5, 0, 0.5,
+                        0.9, -0.1, 0
+                    ),
+                    nrow = 3,
+                    byrow = TRUE
+                )
+            ),
+            verbose = "detail"
         )
     })
 })
@@ -584,7 +603,7 @@ test_that("validate_multigrain_graph with sum_to_one_constraint", {
                 )
             ),
             sum_to_one_constraint = FALSE,
-            verbose = "info"
+            verbose = "detail"
         )
     )
 
@@ -606,7 +625,7 @@ test_that("validate_multigrain_graph with sum_to_one_constraint", {
                 )
             ),
             sum_to_one_constraint = TRUE,
-            verbose = "info"
+            verbose = "detail"
         )
     )
 })
@@ -631,7 +650,7 @@ test_that("validate_multigrain_graph with error_on_fail", {
         error = TRUE,
         validate_multigrain_graph(
             mg,
-            verbose = "info"
+            verbose = "detail"
         )
     )
 
@@ -639,7 +658,7 @@ test_that("validate_multigrain_graph with error_on_fail", {
     expect_snapshot(
         validate_multigrain_graph(
             mg,
-            verbose = "info",
+            verbose = "detail",
             error_on_fail = FALSE
         )
     )
