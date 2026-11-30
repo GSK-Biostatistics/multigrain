@@ -1,5 +1,7 @@
 # Low-level constructor --------------------------------------------------
 
+# Low-level constructor --------------------------------------------------
+
 new_multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
@@ -29,6 +31,8 @@ new_multigrain_graph <- function(
 # we could make this user-facing if the user is expected to supply a
 # `multigrain_graph` object to functions such as `calc_power_pvals()`. we'd need
 # to drop the `call` argument if we did
+
+# User-facing constructor ------------------------------------------------
 multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
@@ -156,4 +160,35 @@ print.multigrain_graph <- function(x, ...) {
     print(x$trans_matrix)
 
     invisible(x)
+}
+
+
+## Helpers ---------------------------------------------------------------
+is_multigrain_graph <- function(x) {
+    inherits(x, "multigrain_graph")
+}
+
+check_multigrain_graph <- function(
+    graph,
+    arg = rlang::caller_arg(graph),
+    call = rlang::caller_env(),
+    allow_null = FALSE
+) {
+    if (!missing(graph)) {
+        if (is_multigrain_graph(graph)) {
+            return(invisible(NULL))
+        }
+
+        if (allow_null && is.null(graph)) {
+            return(invisible(NULL))
+        }
+    }
+
+    rlang::stop_input_type(
+        graph,
+        "a multigrain graph object",
+        allow_null = allow_null,
+        arg = arg,
+        call = call
+    )
 }
