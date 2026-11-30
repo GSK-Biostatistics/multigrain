@@ -218,14 +218,14 @@ test_that("validate_hyp_weight_lt0 passes", {
     )
     result <- validate_hyp_weight_lt0(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "hyp_weight_lt0",
             passed = TRUE,
-            # paste0() call not really needed, but lint
             message = paste0(
-                "All `hyp_weight` values are greater than or equal to {.field 0}."
+                "All `hyp_weight` values are greater than or equal to ",
+                "{.field 0}."
             )
         )
     )
@@ -254,7 +254,7 @@ test_that("validate_hyp_weight_sum passes", {
     )
     result <- validate_hyp_weight_sum(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "hyp_weight_sum",
@@ -270,7 +270,7 @@ test_that("validate_hyp_weight_sum fails", {
     )
     result <- validate_hyp_weight_sum(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "hyp_weight_sum",
@@ -1652,7 +1652,7 @@ test_that("validate_trans_matrix_diagonal() with diag value 0", {
 
     result <- validate_trans_matrix_diagonal(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_diagonal",
@@ -1681,7 +1681,7 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
 
     result <- validate_trans_matrix_diagonal(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_diagonal",
@@ -1711,7 +1711,7 @@ test_that("validate_trans_matrix_complete passes", {
 
     result <- validate_trans_matrix_complete(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_complete",
@@ -1736,7 +1736,7 @@ test_that("validate_trans_matrix_complete fails", {
 
     result <- validate_trans_matrix_complete(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_complete",
@@ -1763,7 +1763,7 @@ test_that("validate_trans_matrix_gt1 passes", {
 
     result <- validate_trans_matrix_gt1(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_gt1",
