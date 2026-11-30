@@ -1972,3 +1972,26 @@ test_that("validate_trans_matrix_consistency fails", {
         )
     )
 })
+
+
+# global validator -------------------------------------------------------
+test_that("validate_multigrain_graph passes", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.7),
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error({
+        validated_mg <- validate_multigrain_graph(mg)
+    })
+
+    expect_s3_class(validated_mg, "multigrain_graph")
+})
