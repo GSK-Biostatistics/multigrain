@@ -334,8 +334,6 @@ graph_constraint(
 #> Error in `graph_constraint()`:
 #> ! At least one incomplete transition matrix row has a single optimisable
 #>   (i.e. `NA`) value.
-#> ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose =
-#>   TRUE`.
 ```
 
 Running `graph_constraint(..., diagnose = TRUE)` surfaces all the checks
