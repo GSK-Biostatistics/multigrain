@@ -113,3 +113,16 @@ graph_get_validation_status <- function(graph) {
 
     attr(graph, "validation_status")
 }
+
+#' Get the `multigrain_graph` tolerance
+#'
+#' @param graph A `multigrain_graph` object.
+#'
+#' @returns A double representing the tolerance.
+#'
+#' @noRd
+graph_get_tolerance <- function(graph) {
+    check_multigrain_graph(graph)
+
+    attr(graph, "tolerance")
+}
