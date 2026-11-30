@@ -9,7 +9,9 @@ validate_multigrain_graph <- function(
         validate_trans_matrix_square(x),
         validate_trans_matrix_diagonal(x),
         validate_trans_matrix_complete(x),
-        validate_trans_matrix_row_sums(x)
+        validate_trans_matrix_row_sums(x),
+        validate_trans_matrix_gt1(x),
+        validate_trans_matrix_lt0(x)
     )
 
     status <- vctrs::new_data_frame(
@@ -29,7 +31,7 @@ validate_multigrain_graph <- function(
 
     if (error_on_fail && !attr(x, "valid")) {
         failed_messages <- status |>
-            dplyr::filter(!passed) |>
+            dplyr::filter(!.data$passed) |>
             dplyr::pull(message)
 
         cli::cli_abort(
@@ -107,21 +109,19 @@ validate_trans_matrix_gt1 <- function(x) {
     tm <- x$trans_matrix
     tolerance <- attr(x, "tolerance")
 
-    passed <- all(tm - 1 > tolerance)
+    failed <- any(tm - 1 > tolerance)
 
-    if (passed) {
-        msg <- "All transition matrix values are less than or equal to {.field 1} (within tolerance)."
-    } else {
+    if (failed) {
         msg <- "Some transition matrix values are greater than {.field 1}."
+    } else {
+        msg <- "All transition matrix values are less than or equal to {.field 1} (within tolerance)."
     }
 
     check_result(
         check = "trans_matrix_gt1",
-        passed = passed,
+        passed = !failed,
         message = msg
     )
-
-    invisible(x)
 }
 
 validate_trans_matrix_lt0 <- function(x) {
@@ -141,8 +141,6 @@ validate_trans_matrix_lt0 <- function(x) {
         passed = passed,
         message = msg
     )
-
-    invisible(x)
 }
 
 # TODO maybe dispatch the diagnosis function on sum_to_one_constraint = TRUE
