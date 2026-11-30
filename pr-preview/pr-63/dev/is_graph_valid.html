@@ -53,16 +53,16 @@
 </li>
 <li>takes <code>tolerance</code>, but it is never actually called with a user-supplied tolerance, nor is it extracted from a another object (such as a <code>graph_constraint</code>)</li>
 <li>the checks are:
-<ul><li><label><input type="checkbox" checked>is <code>trans_matrix</code> a matrix;</label></li>
+<ul><li><label><input type="checkbox" checked>all <code>hyp_weight</code> elements are greater than or equal to 0;</label></li>
+<li><label><input type="checkbox" checked>all <code>hyp_weight</code> elements are less than or equal to 1;</label></li>
+<li><label><input type="checkbox" checked><code>hyp_weight</code> sums to 1;</label></li>
+<li><label><input type="checkbox" checked>is <code>trans_matrix</code> a matrix;</label></li>
 <li><label><input type="checkbox" checked>is <code>trans_matrix</code> square;</label></li>
+<li><label><input type="checkbox" checked>do the <code>trans_matrix</code> dimension match <code>hyp_weight</code> length (<code>m</code>?);</label></li>
 <li><label><input type="checkbox" checked>diagonal of the <code>trans_matrix</code> is 0;</label></li>
 <li><label><input type="checkbox" checked>all <code>trans_matrix</code> elements are greater than or equal to 0;</label></li>
 <li><label><input type="checkbox" checked>all <code>trans_matrix</code> elements are less than or equal to 1;</label></li>
 <li>[] <code>trans_matrix</code> rows sum to 1</li>
-<li>[] does <code>hyp_weight</code> length matches the dimensions of the matrix (<code>m</code>?);</li>
-<li><label><input type="checkbox" checked>all <code>hyp_weight</code> elements are greater than or equal to 0;</label></li>
-<li><label><input type="checkbox" checked>all <code>hyp_weight</code> elements are less than or equal to 1;</label></li>
-<li>[] <code>hyp_weight</code> sums to 1;</li>
 </ul></li>
 </ul></main></div>
 
