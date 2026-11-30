@@ -244,6 +244,40 @@ test_that("validate_hyp_weight_lt0 fails", {
 })
 
 
+## validate_hyp_weight_sum -----------------------------------------------
+test_that("validate_hyp_weight_sum passes", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0.2, 0.3, 0.4, 0.1)
+    )
+    result <- validate_hyp_weight_sum(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "hyp_weight_sum",
+            passed = TRUE,
+            message = "The sum of `hyp_weight` is {.field 1}."
+        )
+    )
+})
+
+test_that("validate_hyp_weight_sum fails", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0.2, 0.3, 0.4, 0)
+    )
+    result <- validate_hyp_weight_sum(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "hyp_weight_sum",
+            passed = FALSE,
+            message = "The sum of `hyp_weight` is not {.field 1}."
+        )
+    )
+})
+
+
 ## validate_trans_matrix_square ------------------------------------------
 test_that("validate_trans_matrix_square() passes for a square matrix", {
     mg <- new_multigrain_graph(
@@ -1730,7 +1764,7 @@ test_that("validate_trans_matrix_gt1 passes", {
     )
 })
 
-# TODO tolerance?
+# TODO test with tolerance?
 
 test_that("validate_trans_matrix_gt1 fails", {
     mg <- new_multigrain_graph(
