@@ -111,5 +111,5 @@ graph_get_m <- function(graph) {
 graph_get_validation_status <- function(graph) {
     check_multigrain_graph(graph)
 
-    attr(x, "validation_status")
+    attr(graph, "validation_status")
 }
