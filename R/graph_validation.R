@@ -54,13 +54,36 @@ is_valid_multigrain_graph <- function(x) {
 }
 
 
+# hyp_weight validation --------------------------------------------------
+validate_hyp_weight_gt1 <- function(x) {
+    tm <- x$hyp_weight
+    tolerance <- graph_get_tolerance(x)
+
+    # TODO decide if we want comparison with or without tolerance here
+    # TODO if we do want with tolerance, ensure we test with different tolerance values
+    failed <- any(tm - 1 > tolerance)
+
+    if (failed) {
+        msg <- "Some `hyp_weight` values are greater than {.field 1}."
+    } else {
+        msg <- "All `hyp_weight` values are less than or equal to {.field 1} (within tolerance)."
+    }
+
+    check_result(
+        check = "hyp_weight_gt1",
+        passed = !failed,
+        message = msg
+    )
+}
+
+
 # trans-matrix validation ------------------------------------------------
 validate_trans_matrix_square <- function(x) {
     trans_matrix <- x$trans_matrix
 
     passed <- dim(trans_matrix)[1] == dim(trans_matrix)[2]
-    msg_pass <- "The transition matrix is square."
-    msg_fail <- "The transition matrix is not square."
+    msg_pass <- "The `trans_matrix` is square."
+    msg_fail <- "The `trans_matrix` is not square."
 
     check_result(
         check = "trans_matrix_square",
@@ -75,9 +98,9 @@ validate_trans_matrix_diagonal <- function(x) {
     diagonal <- diag(trans_matrix)
     passed <- !any(diagonal != 0)
     msg <- if (passed) {
-        "All values on the transition matrix diagonal are {.field 0}."
+        "All values on the `trans_matrix` diagonal are {.field 0}."
     } else {
-        "Some values on the transition matrix diagonal are not {.field 0}."
+        "Some values on the `trans_matrix` diagonal are not {.field 0}."
     }
 
     check_result(
@@ -93,9 +116,9 @@ validate_trans_matrix_complete <- function(x) {
 
     passed <- !anyNA(row_sums)
     if (passed) {
-        msg <- "No transition matrix rows contain missing values."
+        msg <- "No `trans_matrix` rows contain missing values."
     } else {
-        msg <- "One or more transition matrix rows contain missing values."
+        msg <- "One or more `trans_matrix` rows contain missing values."
     }
 
     check_result(
@@ -107,14 +130,14 @@ validate_trans_matrix_complete <- function(x) {
 
 validate_trans_matrix_gt1 <- function(x) {
     tm <- x$trans_matrix
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_get_tolerance(x)
 
     failed <- any(tm - 1 > tolerance)
 
     if (failed) {
-        msg <- "Some transition matrix values are greater than {.field 1}."
+        msg <- "Some `trans_matrix` values are greater than {.field 1}."
     } else {
-        msg <- "All transition matrix values are less than or equal to {.field 1} (within tolerance)."
+        msg <- "All `trans_matrix` values are less than or equal to {.field 1} (within tolerance)."
     }
 
     check_result(
@@ -126,14 +149,14 @@ validate_trans_matrix_gt1 <- function(x) {
 
 validate_trans_matrix_lt0 <- function(x) {
     tm <- x$trans_matrix
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_get_tolerance(x)
 
     passed <- all(tm >= 0)
 
     if (passed) {
-        msg <- "All transition matrix values are greater than or equal to {.field 0}."
+        msg <- "All `trans_matrix` values are greater than or equal to {.field 0}."
     } else {
-        msg <- "Some transition matrix values are less than {.field 0}."
+        msg <- "Some `trans_matrix` values are less than {.field 0}."
     }
 
     check_result(
@@ -146,14 +169,14 @@ validate_trans_matrix_lt0 <- function(x) {
 # TODO maybe dispatch the diagnosis function on sum_to_one_constraint = TRUE
 validate_trans_matrix_row_sums <- function(x, sum_to_one_constraint = TRUE) {
     trans_matrix <- x$trans_matrix
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_get_tolerance(x)
 
     row_sums <- rowSums(trans_matrix)
     passed <- isTRUE(check_equal(row_sums, 1, tolerance))
     msg <- if (passed) {
-        "All transition matrix rows sum up to {.field 1}."
+        "All `trans_matrix` rows sum up to {.field 1}."
     } else {
-        "At least one transition matrix row does not sum up to {.field 1}."
+        "At least one `trans_matrix` row does not sum up to {.field 1}."
     }
 
     check_result(
