@@ -1,7 +1,6 @@
 validate_multigrain_graph <- function(
     x,
-    diagnose = FALSE,
-    verbose = diagnose,
+    verbose = FALSE,
     error_on_fail = TRUE,
     call = rlang::caller_env()
 ) {
@@ -27,7 +26,7 @@ validate_multigrain_graph <- function(
     attr(x, "validation_status") <- status
     attr(x, "valid") <- all(status$passed)
 
-    if (diagnose && verbose) {
+    if (verbose) {
         print_validation_status(status)
     }
 
