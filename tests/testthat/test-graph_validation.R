@@ -353,6 +353,58 @@ test_that("validate_trans_matrix_lt0 fails", {
 })
 
 
+## validate_trans_matrix_row_sums ----------------------------------------
+test_that("validate_trans_matrix_row_sums passes", {
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_row_sums(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_row_sums",
+            passed = TRUE,
+            message = "All `trans_matrix` rows sum up to {.field 1}."
+        )
+    )
+})
+
+test_that("validate_trans_matrix_row_sums fails", {
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0.2, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_row_sums(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_row_sums",
+            passed = FALSE,
+            message = "At least one `trans_matrix` row does not sum up to {.field 1}."
+        )
+    )
+})
+
+
 ## validate_trans_matrix_consistency -------------------------------------
 test_that("validate_trans_matrix_consistency passes", {
     mg <- new_multigrain_graph(
