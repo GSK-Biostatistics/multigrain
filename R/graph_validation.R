@@ -62,13 +62,19 @@ validate_hyp_weight_gt1 <- function(x) {
     tolerance <- graph_get_tolerance(x)
 
     # TODO decide if we want comparison with or without tolerance here
-    # TODO if we do want with tolerance, ensure we test with different tolerance values
+    # TODO if we do want with tolerance, ensure we test with different tolerance
+    # values
     failed <- any(hw - 1 > tolerance)
 
     if (failed) {
-        msg <- "Some `hyp_weight` values are greater than {.field 1}."
+        msg <- glue::glue(
+            "Some `hyp_weight` values are greater than {{.field 1}}."
+        )
     } else {
-        msg <- "All `hyp_weight` values are less than or equal to {.field 1} (within tolerance)."
+        msg <- glue::glue(
+            "All `hyp_weight` values are less than or equal to {{.field 1}} \\
+            (within tolerance)."
+        )
     }
 
     check_result(
@@ -84,7 +90,9 @@ validate_hyp_weight_lt0 <- function(x) {
     passed <- all(hw >= 0)
 
     if (passed) {
-        msg <- "All `hyp_weight` values are greater than or equal to {.field 0}."
+        msg <- glue::glue(
+            "All `hyp_weight` values are greater than or equal to {{.field 0}}."
+        )
     } else {
         msg <- "Some `hyp_weight` values are less than {.field 0}."
     }
