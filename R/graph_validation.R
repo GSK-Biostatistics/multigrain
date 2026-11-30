@@ -6,20 +6,22 @@ validate_multigrain_graph <- function(
     call = rlang::caller_env()
 ) {
     checks <- list(
+        validate_hyp_weight_gt1(x),
+        validate_hyp_weight_lt0(x),
+        validate_hyp_weight_sum(x),
         validate_trans_matrix_square(x),
+        validate_trans_matrix_consistency(x),
         validate_trans_matrix_diagonal(x),
         validate_trans_matrix_complete(x),
-        validate_trans_matrix_row_sums(x),
         validate_trans_matrix_gt1(x),
-        validate_trans_matrix_lt0(x)
+        validate_trans_matrix_lt0(x),
+        validate_trans_matrix_row_sums(x)
     )
 
-    status <- vctrs::new_data_frame(
-        list(
-            check = purrr::map_chr(checks, "check"),
-            passed = purrr::map_lgl(checks, "passed"),
-            message = purrr::map_chr(checks, "message")
-        )
+    status <- tibble::tibble(
+        check = purrr::map_chr(checks, "check"),
+        passed = purrr::map_lgl(checks, "passed"),
+        message = purrr::map_chr(checks, "message")
     )
 
     attr(x, "validation_status") <- status
@@ -218,6 +220,35 @@ validate_trans_matrix_row_sums <- function(x, sum_to_one_constraint = TRUE) {
 
     check_result(
         check = "trans_matrix_row_sums",
+        passed = passed,
+        message = msg
+    )
+}
+
+
+# validate_trans_matrix_consistency --------------------------------------
+validate_trans_matrix_consistency <- function(x) {
+    tm <- x$trans_matrix
+    m <- graph_get_m(x)
+    tm_dims <- dim(tm)
+
+    passed <- tm_dims[1] == m && tm_dims[2] == m
+
+    msg <- if (passed) {
+        glue::glue(
+            # doubling the delimiter - `{` or `}` - escapes it
+            "The `trans_matrix` has {{.field {m}}} rows and {{.field {m}}} columns."
+        )
+    } else {
+        glue::glue(
+            "The `trans_matrix` must have {{.field {m}}} rows and \\
+            {{.field {m}}} columns. It has {cli::col_red(tm_dims[1])} rows \\
+            and {cli::col_red(tm_dims[2])} columns."
+        )
+    }
+
+    check_result(
+        check = "trans_matrix_consistency",
         passed = passed,
         message = msg
     )
