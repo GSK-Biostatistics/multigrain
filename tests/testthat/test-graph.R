@@ -23,9 +23,9 @@ test_that("new_multigrain_graph() works", {
         new_multigrain_graph(
             hyp_weight = rep(0, times = 4),
             trans_matrix = matrix(
-            rep(0, times = 16),
-            nrow = 4
-        )
+                rep(0, times = 16),
+                nrow = 4
+            )
         ),
         "multigrain_graph"
     )
@@ -92,3 +92,25 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
 })
 
 # multigrain_graph -------------------------------------------------------
+test_that("multigrain_graph() works", {
+    mg <- multigrain_graph(
+        hyp_weight = rep(0, times = 4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_s3_class(mg, "multigrain_graph")
+
+    expect_named(
+        mg,
+        c("hyp_weight", "trans_matrix")
+    )
+})
