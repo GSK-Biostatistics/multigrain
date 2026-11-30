@@ -39,7 +39,7 @@ assert_hyp_constraint_sum <- function(
     call = rlang::caller_env()
 ) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     sum_hc <- sum(hc, na.rm = TRUE)
 
@@ -95,7 +95,7 @@ assert_hyp_constraint_values <- function(
     call = rlang::caller_env()
 ) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     if (any(hc - 1 > tolerance, na.rm = TRUE)) {
         cli::cli_abort(
@@ -185,7 +185,7 @@ diagnose_hyp_constraint <- function(x) {
 
 diagnose_hyp_constraint_sum <- function(x) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     sum_hc <- sum(hc, na.rm = TRUE)
     hc_complete <- all(vctrs::vec_detect_complete(hc))
@@ -234,7 +234,7 @@ diagnose_hyp_constraint_sum <- function(x) {
 
 diagnose_hyp_constraint_gt1 <- function(x) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     if (any(hc - 1 > tolerance, na.rm = TRUE)) {
         cli::cli_alert_danger(
