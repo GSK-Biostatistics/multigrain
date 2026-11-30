@@ -12,7 +12,7 @@ Graph validation checklist (delete before merging):
     - [x] `hyp_weight` sums to 1;
     - [x] is `trans_matrix` a matrix;
     - [x] is `trans_matrix` square;
-    - [] does `hyp_weight` length matches the dimensions of the matrix (`m`?);
+    - [x] do the `trans_matrix` dimension match `hyp_weight` length (`m`?);
     - [x] diagonal of the `trans_matrix` is 0;
     - [x] all `trans_matrix` elements are greater than or equal to 0;
     - [x] all `trans_matrix` elements are less than or equal to 1;
