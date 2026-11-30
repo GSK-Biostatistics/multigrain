@@ -238,4 +238,6 @@ test_that("multigrain_graph print method works", {
             )
         )
     )
+
+    expect_null(print.multigrain_graph(NULL))
 })
