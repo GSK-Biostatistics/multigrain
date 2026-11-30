@@ -32,10 +32,16 @@ new_multigrain_graph <- function(
 # `multigrain_graph` object to functions such as `calc_power_pvals()`. we'd need
 # to drop the `call` argument if we did
 
-# User-facing constructor ------------------------------------------------
+# Higher-level helper (potentially user-facing) --------------------------
+
+# we could make this user-facing if the user is expected to supply a
+# `multigrain_graph` object to functions such as `calc_power_pvals()`. we'd need
+# to drop the `call` argument if we did
+
 multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
+    tolerance = sqrt(.Machine$double.eps),
     tolerance = sqrt(.Machine$double.eps),
     sum_to_one_constraint = TRUE,
     error_on_fail = TRUE,
@@ -57,6 +63,7 @@ multigrain_graph <- function(
 
     validate_multigrain_graph(
         sum_to_one_constraint = sum_to_one_constraint,
+        error_on_fail = error_on_fail,
         new_multigrain_graph(
             hyp_weight = hyp_weight,
             trans_matrix = trans_matrix,

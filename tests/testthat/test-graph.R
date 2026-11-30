@@ -448,3 +448,23 @@ test_that("graph_get_tolerance", {
 
     expect_identical(tolerance, 0.01)
 })
+
+
+# Print method -----------------------------------------------------------
+test_that("multigrain_graph print method works", {
+    expect_snapshot(
+        multigrain_graph(
+            hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+            trans_matrix = matrix(
+                c(
+                    0, 0.1, 0.2, 0.7,
+                    0.2, 0, 0.3, 0.5,
+                    0.3, 0.4, 0, 0.3,
+                    0.4, 0.5, 0.1, 0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            )
+        )
+    )
+})
