@@ -223,7 +223,10 @@ test_that("validate_hyp_weight_lt0 passes", {
         list(
             check = "hyp_weight_lt0",
             passed = TRUE,
-            message = "All `hyp_weight` values are greater than or equal to {.field 0}."
+            # paste0() call not really needed, but lint
+            message = paste0(
+                "All `hyp_weight` values are greater than or equal to {.field 0}."
+            )
         )
     )
 })
@@ -1654,7 +1657,10 @@ test_that("validate_trans_matrix_diagonal() with diag value 0", {
         list(
             check = "trans_matrix_diagonal",
             passed = TRUE,
-            message = "All values on the `trans_matrix` diagonal are {.field 0}."
+            # paste0() call not really needed, but lint
+            message = paste0(
+                "All values on the `trans_matrix` diagonal are {.field 0}."
+            )
         )
     )
 })
@@ -1680,7 +1686,10 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
         list(
             check = "trans_matrix_diagonal",
             passed = FALSE,
-            message = "Some values on the `trans_matrix` diagonal are not {.field 0}."
+            # paste0() call not really needed, but lint
+            message = paste0(
+                "Some values on the `trans_matrix` diagonal are not {.field 0}."
+            )
         )
     )
 })
@@ -1759,7 +1768,10 @@ test_that("validate_trans_matrix_gt1 passes", {
         list(
             check = "trans_matrix_gt1",
             passed = TRUE,
-            message = "All `trans_matrix` values are less than or equal to {.field 1} (within tolerance)."
+            message = paste0(
+                "All `trans_matrix` values are less than or equal to ",
+                "{.field 1} (within tolerance)."
+            )
         )
     )
 })
@@ -1781,7 +1793,7 @@ test_that("validate_trans_matrix_gt1 fails", {
 
     result <- validate_trans_matrix_gt1(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_gt1",
@@ -1808,12 +1820,15 @@ test_that("validate_trans_matrix_lt0 passes", {
 
     result <- validate_trans_matrix_lt0(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_lt0",
             passed = TRUE,
-            message = "All `trans_matrix` values are greater than or equal to {.field 0}."
+            message = paste0(
+                "All `trans_matrix` values are greater than or equal to ",
+                "{.field 0}."
+            )
         )
     )
 })
@@ -1833,7 +1848,7 @@ test_that("validate_trans_matrix_lt0 fails", {
 
     result <- validate_trans_matrix_lt0(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_lt0",
@@ -1860,7 +1875,7 @@ test_that("validate_trans_matrix_row_sums passes", {
 
     result <- validate_trans_matrix_row_sums(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_row_sums",
@@ -1885,12 +1900,15 @@ test_that("validate_trans_matrix_row_sums fails", {
 
     result <- validate_trans_matrix_row_sums(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_row_sums",
             passed = FALSE,
-            message = "At least one `trans_matrix` row does not sum up to {.field 1}."
+            # paste0() call not really needed, but lint
+            message = paste0(
+                "At least one `trans_matrix` row does not sum up to {.field 1}."
+            )
         )
     )
 })
@@ -1913,12 +1931,15 @@ test_that("validate_trans_matrix_consistency passes", {
 
     result <- validate_trans_matrix_consistency(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_consistency",
             passed = TRUE,
-            message = "The `trans_matrix` has {.field 3} rows and {.field 3} columns."
+            # paste0() call not really needed, but lint
+            message = paste0(
+                "The `trans_matrix` has {.field 3} rows and {.field 3} columns."
+            )
         )
     )
 })
@@ -1939,12 +1960,15 @@ test_that("validate_trans_matrix_consistency fails", {
 
     result <- validate_trans_matrix_consistency(mg)
 
-    expect_equal(
+    expect_identical(
         result,
         list(
             check = "trans_matrix_consistency",
             passed = FALSE,
-            message = "The `trans_matrix` must have {.field 4} rows and {.field 4} columns. It has 3 rows and 3 columns."
+            message = paste0(
+                "The `trans_matrix` must have {.field 4} rows and {.field 4} ",
+                "columns. It has 3 rows and 3 columns."
+            )
         )
     )
 })
