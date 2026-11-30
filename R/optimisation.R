@@ -320,8 +320,6 @@ graph_optimise <- function(
     best_raw <- ga_res@solution[1, ]
     sol <- param_to_solution(best_raw, graph_constraint, process = TRUE)
 
-    # is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
-
     sol_graph <- multigrain_graph(
         hyp_weight = sol$hyp_weight,
         trans_matrix = sol$trans_matrix,
@@ -452,8 +450,6 @@ graph_optimise <- function(
         process = TRUE
     )
     sol <- repair_graph(sol$hyp_weight, sol$trans_matrix, graph_constraint)
-
-    # is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
 
     sol_graph <- multigrain_graph(
         hyp_weight = sol$hyp_weight,
