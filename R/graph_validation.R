@@ -90,10 +90,10 @@ validate_trans_matrix_complete <- function(x) {
     row_sums <- rowSums(trans_matrix)
 
     passed <- !anyNA(row_sums)
-    msg <- if (passed) {
-        "No rows contain missing values."
+    if (passed) {
+        msg <- "No transition matrix rows contain missing values."
     } else {
-        "One or more rows contain missing values."
+        msg <- "One or more transition matrix rows contain missing values."
     }
 
     check_result(
@@ -103,6 +103,47 @@ validate_trans_matrix_complete <- function(x) {
     )
 }
 
+validate_trans_matrix_gt1 <- function(x) {
+    tm <- x$trans_matrix
+    tolerance <- attr(x, "tolerance")
+
+    passed <- all(tm - 1 > tolerance)
+
+    if (passed) {
+        msg <- "All transition matrix values are less than or equal to {.field 1} (within tolerance)."
+    } else {
+        msg <- "Some transition matrix values are greater than {.field 1}."
+    }
+
+    check_result(
+        check = "trans_matrix_gt1",
+        passed = passed,
+        message = msg
+    )
+
+    invisible(x)
+}
+
+validate_trans_matrix_lt0 <- function(x) {
+    tm <- x$trans_matrix
+    tolerance <- attr(x, "tolerance")
+
+    passed <- all(tm >= 0)
+
+    if (passed) {
+        msg <- "All transition matrix values are greater than or equal to {.field 0}."
+    } else {
+        msg <- "Some transition matrix values are less than {.field 0}."
+    }
+
+    check_result(
+        check = "trans_matrix_lt0",
+        passed = passed,
+        message = msg
+    )
+
+    invisible(x)
+}
 
 # TODO maybe dispatch the diagnosis function on sum_to_one_constraint = TRUE
 validate_trans_matrix_row_sums <- function(x, sum_to_one_constraint = TRUE) {
