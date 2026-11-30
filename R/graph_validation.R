@@ -6,17 +6,23 @@ validate_multigrain_graph <- function(
     call = rlang::caller_env()
 ) {
     checks <- list(
-        validate_hyp_weight_gt1(x),
-        validate_hyp_weight_lt0(x),
-        if (sum_to_one_constraint) validate_hyp_weight_sum(x),
-        validate_trans_matrix_square(x),
-        validate_trans_matrix_consistency(x),
-        validate_trans_matrix_diagonal(x),
-        validate_trans_matrix_complete(x),
-        validate_trans_matrix_gt1(x),
-        validate_trans_matrix_lt0(x),
-        validate_trans_matrix_row_sums(x)
+        hyp_weight_gt1 = validate_hyp_weight_gt1(x),
+        hyp_weight_lt0 = validate_hyp_weight_lt0(x),
+        hyp_weight_sum = validate_hyp_weight_sum(x),
+        trans_matrix_square = validate_trans_matrix_square(x),
+        trans_matrix_consistency = validate_trans_matrix_consistency(x),
+        trans_matrix_diagonal = validate_trans_matrix_diagonal(x),
+        trans_matrix_complete = validate_trans_matrix_complete(x),
+        trans_matrix_gt1 = validate_trans_matrix_gt1(x),
+        trans_matrix_lt0 = validate_trans_matrix_lt0(x)
     )
+
+    if (sum_to_one_constraint) {
+        checks <- purrr::list_assign(
+            checks,
+            trans_matrix_row_sums = validate_trans_matrix_row_sums(x)
+        )
+    }
 
     status <- tibble::tibble(
         check = purrr::map_chr(checks, "check"),
@@ -104,6 +110,7 @@ validate_hyp_weight_lt0 <- function(x) {
     )
 }
 
+# TODO do we guard this behind some_to_one_constraint?
 validate_hyp_weight_sum <- function(x) {
     hw <- x$hyp_weight
     # TODO do we want a check with tolerance?
