@@ -1586,7 +1586,7 @@ test_that("validate_trans_matrix_diagonal() with diag value 0", {
         list(
             check = "trans_matrix_diagonal",
             passed = TRUE,
-            message = "All values on the transition matrix diagonal are {.field 0}."
+            message = "All values on the `trans_matrix` diagonal are {.field 0}."
         )
     )
 })
@@ -1612,7 +1612,7 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
         list(
             check = "trans_matrix_diagonal",
             passed = FALSE,
-            message = "Some values on the transition matrix diagonal are not {.field 0}."
+            message = "Some values on the `trans_matrix` diagonal are not {.field 0}."
         )
     )
 })
@@ -1639,7 +1639,7 @@ test_that("validate_trans_matrix_complete works", {
         list(
             check = "trans_matrix_complete",
             passed = TRUE,
-            message = "No transition matrix rows contain missing values."
+            message = "No `trans_matrix` rows contain missing values."
         )
     )
 })
@@ -1664,7 +1664,7 @@ test_that("validate_trans_matrix_complete complains", {
         list(
             check = "trans_matrix_complete",
             passed = FALSE,
-            message = "One or more transition matrix rows contain missing values."
+            message = "One or more `trans_matrix` rows contain missing values."
         )
     )
 })
@@ -1691,7 +1691,7 @@ test_that("validate_trans_matrix_gt1 works", {
         list(
             check = "trans_matrix_gt1",
             passed = TRUE,
-            message = "All transition matrix values are less than or equal to {.field 1} (within tolerance)."
+            message = "All `trans_matrix` values are less than or equal to {.field 1} (within tolerance)."
         )
     )
 })
@@ -1718,7 +1718,7 @@ test_that("validate_trans_matrix_gt1 complains", {
         list(
             check = "trans_matrix_gt1",
             passed = FALSE,
-            message = "Some transition matrix values are greater than {.field 1}."
+            message = "Some `trans_matrix` values are greater than {.field 1}."
         )
     )
 })
@@ -1745,7 +1745,7 @@ test_that("validate_trans_matrix_lt0 works", {
         list(
             check = "trans_matrix_lt0",
             passed = TRUE,
-            message = "All transition matrix values are greater than or equal to {.field 0}."
+            message = "All `trans_matrix` values are greater than or equal to {.field 0}."
         )
     )
 })
@@ -1770,7 +1770,7 @@ test_that("validate_trans_matrix_lt0 complains", {
         list(
             check = "trans_matrix_lt0",
             passed = FALSE,
-            message = "Some transition matrix values are less than {.field 0}."
+            message = "Some `trans_matrix` values are less than {.field 0}."
         )
     )
 })
