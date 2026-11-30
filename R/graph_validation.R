@@ -111,6 +111,7 @@ validate_hyp_weight_lt0 <- function(x) {
     )
 }
 
+# TODO do we guard this behind some_to_one_constraint?
 validate_hyp_weight_sum <- function(x) {
     hw <- x$hyp_weight
     # TODO do we want a check with tolerance?
