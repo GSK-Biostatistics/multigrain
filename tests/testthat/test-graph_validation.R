@@ -909,3 +909,49 @@ test_that("is_valid_multigrain_graph", {
     attr(mg, "valid") <- logical()
     expect_false(is_valid_multigrain_graph(mg))
 })
+
+
+## validate_trans_matrix_diagonal ----------------------------------------
+
+test_that("validate_trans_matrix_diagonal() with diag value 0", {
+    x <- new_multigrain_graph(
+        trans_matrix = matrix(0, nrow = 3, ncol = 3)
+    )
+
+    result <- validate_trans_matrix_diagonal(x)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_diagonal",
+            passed = TRUE,
+            message = "All values on the transition matrix diagonal are {.field 0}."
+        )
+    )
+})
+
+
+test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
+    x <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0, 0.1
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_diagonal(x)
+
+    expect_equal(
+        result,
+        list(
+            check = "trans_matrix_diagonal",
+            passed = FALSE,
+            message = "Some values on the transition matrix diagonal are not {.field 0}."
+        )
+    )
+})
