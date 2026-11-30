@@ -63,6 +63,30 @@ is_valid_multigrain_graph <- function(x) {
 
 
 # hyp_weight validation --------------------------------------------------
+
+validate_hyp_weight_gt1 <- function(x) {
+    tm <- x$hyp_weight
+    tolerance <- graph_get_tolerance(x)
+
+    # TODO decide if we want comparison with or without tolerance here
+    # TODO if we do want with tolerance, ensure we test with different tolerance values
+    failed <- any(tm - 1 > tolerance)
+
+    if (failed) {
+        msg <- "Some `hyp_weight` values are greater than {.field 1}."
+    } else {
+        msg <- "All `hyp_weight` values are less than or equal to {.field 1} (within tolerance)."
+    }
+
+    check_result(
+        check = "hyp_weight_gt1",
+        passed = !failed,
+        message = msg
+    )
+}
+
+
+# hyp_weight validation --------------------------------------------------
 validate_hyp_weight_complete <- function(x) {
     hw <- x$hyp_weight
 
