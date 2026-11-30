@@ -24,11 +24,7 @@ validate_multigrain_graph <- function(
         )
     }
 
-    status <- tibble::tibble(
-        check = purrr::map_chr(checks, "check"),
-        passed = purrr::map_lgl(checks, "passed"),
-        message = purrr::map_chr(checks, "message")
-    )
+    status <- purrr::list_rbind(checks)
 
     attr(x, "validation_status") <- status
     attr(x, "valid") <- all(status$passed)

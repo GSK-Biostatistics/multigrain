@@ -9,7 +9,7 @@ test_that("validate_hyp_weight_gt1 passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "hyp_weight_gt1",
             passed = TRUE,
             message = paste0(
@@ -28,7 +28,7 @@ test_that("validate_hyp_weight_gt1 fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "hyp_weight_gt1",
             passed = FALSE,
             message = "Some `hyp_weight` values are greater than {.field 1}."
@@ -47,7 +47,7 @@ test_that("validate_hyp_weight_lt0 passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "hyp_weight_lt0",
             passed = TRUE,
             message = paste0(
@@ -67,7 +67,7 @@ test_that("validate_hyp_weight_lt0 fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "hyp_weight_lt0",
             passed = FALSE,
             message = "Some `hyp_weight` values are less than {.field 0}."
@@ -85,7 +85,7 @@ test_that("validate_hyp_weight_sum passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "hyp_weight_sum",
             passed = TRUE,
             message = "The sum of `hyp_weight` is {.field 1}."
@@ -101,7 +101,7 @@ test_that("validate_hyp_weight_sum fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "hyp_weight_sum",
             passed = FALSE,
             message = "The sum of `hyp_weight` is not {.field 1}."
@@ -120,7 +120,7 @@ test_that("validate_trans_matrix_square() passes for a square matrix", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_square",
             passed = TRUE,
             message = "The `trans_matrix` is square."
@@ -137,7 +137,7 @@ test_that("validate_trans_matrix_square() fails for a non-square matrix", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_square",
             passed = FALSE,
             message = "The `trans_matrix` is not square."
@@ -166,7 +166,7 @@ test_that("validate_trans_matrix_diagonal() with diag value 0", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_diagonal",
             passed = TRUE,
             # paste0() call not really needed, but lint
@@ -195,7 +195,7 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_diagonal",
             passed = FALSE,
             # paste0() call not really needed, but lint
@@ -225,7 +225,7 @@ test_that("validate_trans_matrix_complete passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_complete",
             passed = TRUE,
             message = "No `trans_matrix` rows contain missing values."
@@ -250,7 +250,7 @@ test_that("validate_trans_matrix_complete fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_complete",
             passed = FALSE,
             message = "One or more `trans_matrix` rows contain missing values."
@@ -277,7 +277,7 @@ test_that("validate_trans_matrix_gt1 passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_gt1",
             passed = TRUE,
             message = paste0(
@@ -307,7 +307,7 @@ test_that("validate_trans_matrix_gt1 fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_gt1",
             passed = FALSE,
             message = "Some `trans_matrix` values are greater than {.field 1}."
@@ -334,7 +334,7 @@ test_that("validate_trans_matrix_lt0 passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_lt0",
             passed = TRUE,
             message = paste0(
@@ -362,7 +362,7 @@ test_that("validate_trans_matrix_lt0 fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_lt0",
             passed = FALSE,
             message = "Some `trans_matrix` values are less than {.field 0}."
@@ -389,7 +389,7 @@ test_that("validate_trans_matrix_row_sums passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_row_sums",
             passed = TRUE,
             message = "All `trans_matrix` rows sum up to {.field 1}."
@@ -414,7 +414,7 @@ test_that("validate_trans_matrix_row_sums fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_row_sums",
             passed = FALSE,
             # paste0() call not really needed, but lint
@@ -445,7 +445,7 @@ test_that("validate_trans_matrix_consistency passes", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_consistency",
             passed = TRUE,
             # paste0() call not really needed, but lint
@@ -474,7 +474,7 @@ test_that("validate_trans_matrix_consistency fails", {
 
     expect_identical(
         result,
-        list(
+        tibble::tibble(
             check = "trans_matrix_consistency",
             passed = FALSE,
             message = paste0(
