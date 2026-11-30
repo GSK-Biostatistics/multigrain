@@ -634,7 +634,7 @@ test_that("validate_multigrain_graph with error_on_fail", {
         )
     )
 
-    # error_on_fail = FALSE
+    # with error_on_fail FALSE
     expect_snapshot(
         validate_multigrain_graph(
             mg,
