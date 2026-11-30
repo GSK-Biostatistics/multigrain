@@ -56,6 +56,7 @@ multigrain_graph <- function(
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
     validate_multigrain_graph(
+        sum_to_one_constraint = sum_to_one_constraint,
         new_multigrain_graph(
             hyp_weight = hyp_weight,
             trans_matrix = trans_matrix,
