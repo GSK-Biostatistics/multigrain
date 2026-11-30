@@ -343,3 +343,24 @@ test_that("multigrain_graph() works", {
         c("hyp_weight", "trans_matrix")
     )
 })
+
+
+## is_multigrain_graph ---------------------------------------------------
+test_that("is_multigrain_graph", {
+    mg <- multigrain_graph(
+        hyp_weight = rep(0, times = 4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_true(is_multigrain_graph(mg))
+    expect_false(is_multigrain_graph("foo"))
+})
