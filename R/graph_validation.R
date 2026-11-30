@@ -1,0 +1,125 @@
+validate_multigrain_graph <- function(
+    x,
+    diagnose = FALSE,
+    verbose = diagnose,
+    error_on_fail = TRUE,
+    call = rlang::caller_env()
+) {
+    checks <- list(
+        validate_trans_matrix_square(x),
+        validate_trans_matrix_diagonal(x),
+        validate_trans_matrix_complete(x),
+        validate_trans_matrix_row_sums(x)
+    )
+
+    status <- vctrs::new_data_frame(
+        list(
+            check = purrr::map_chr(checks, "check"),
+            passed = purrr::map_lgl(checks, "passed"),
+            message = purrr::map_chr(checks, "message")
+        )
+    )
+
+    attr(x, "validation_status") <- status
+    attr(x, "valid") <- all(status$passed)
+
+    if (diagnose && verbose) {
+        print_validation_status(status)
+    }
+
+    if (error_on_fail && !attr(x, "valid")) {
+        failed_messages <- status |>
+            dplyr::filter(!passed) |>
+            dplyr::pull(message)
+
+        cli::cli_abort(
+            c(
+                "The supplied {.arg hyp_weight} and {.arg trans_matrix} do \\
+                not build a valid graph.",
+                rlang::set_names(failed_messages, "x")
+            ),
+            call = call
+        )
+    }
+
+    x
+}
+
+is_valid_multigrain_graph <- function(x) {
+    check_multigrain_graph(x)
+
+    isTRUE(attr(x, "valid"))
+}
+
+
+# trans-matrix validation ------------------------------------------------
+validate_trans_matrix_square <- function(x) {
+    trans_matrix <- x$trans_matrix
+
+    passed <- dim(trans_matrix)[1] == dim(trans_matrix)[2]
+    msg_pass <- "The transition matrix is square."
+    msg_fail <- "The transition matrix is not square."
+
+    check_result(
+        check = "trans_matrix_square",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
+}
+
+validate_trans_matrix_diagonal <- function(x) {
+    trans_matrix <- x$trans_matrix
+
+    diagonal <- diag(trans_matrix)
+    passed <- !any(diagonal != 0)
+    msg <- if (passed) {
+        "All values on the transition matrix diagonal are {.field 0}."
+    } else {
+        "Some values on the transition matrix diagonal are not {.field 0}."
+    }
+
+    check_result(
+        check = "trans_matrix_diagonal",
+        passed = passed,
+        message = msg
+    )
+}
+
+validate_trans_matrix_complete <- function(x) {
+    trans_matrix <- x$trans_matrix
+    row_sums <- rowSums(trans_matrix)
+
+    passed <- !anyNA(row_sums)
+    msg <- if (passed) {
+        "No rows contain missing values."
+    } else {
+        "One or more rows contain missing values."
+    }
+
+    check_result(
+        check = "trans_matrix_complete",
+        passed = passed,
+        message = msg
+    )
+}
+
+
+# TODO maybe dispatch the diagnosis function on sum_to_one_constraint = TRUE
+validate_trans_matrix_row_sums <- function(x, sum_to_one_constraint = TRUE) {
+    trans_matrix <- x$trans_matrix
+    tolerance <- attr(x, "tolerance")
+
+    row_sums <- rowSums(trans_matrix)
+    passed <- isTRUE(check_equal(row_sums, 1, tolerance))
+    msg <- if (passed) {
+        "All transition matrix rows sum up to {.field 1}."
+    } else {
+        "At least one transition matrix row does not sum up to {.field 1}."
+    }
+
+    check_result(
+        check = "trans_matrix_row_sums",
+        passed = passed,
+        message = msg
+    )
+}
