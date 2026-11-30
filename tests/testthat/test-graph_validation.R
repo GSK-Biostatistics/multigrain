@@ -1,5 +1,8 @@
+# individual validators --------------------------------------------------
+
+## validate_trans_matrix_square ------------------------------------------
 test_that("validate_trans_matrix_square() passes for a square matrix", {
-    x <- list(
+    x <- new_multigrain_graph(
         trans_matrix = matrix(0, nrow = 3, ncol = 3)
     )
 
@@ -16,7 +19,9 @@ test_that("validate_trans_matrix_square() passes for a square matrix", {
 })
 
 test_that("validate_trans_matrix_square() fails for a non-square matrix", {
-    x <- list(trans_matrix = matrix(0, nrow = 3, ncol = 2))
+    x <- new_multigrain_graph(
+        trans_matrix = matrix(0, nrow = 3, ncol = 2)
+    )
 
     result <- validate_trans_matrix_square(x)
 
@@ -31,7 +36,9 @@ test_that("validate_trans_matrix_square() fails for a non-square matrix", {
 })
 
 test_that("validate_trans_matrix_square() handles a single row/column matrix", {
-    x <- list(trans_matrix = matrix(0, nrow = 1, ncol = 1))
+    x <- new_multigrain_graph(
+        trans_matrix = matrix(0, nrow = 1, ncol = 1)
+    )
 
     result <- validate_trans_matrix_square(x)
 
