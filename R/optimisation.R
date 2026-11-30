@@ -453,7 +453,17 @@ graph_optimise <- function(
     )
     sol <- repair_graph(sol$hyp_weight, sol$trans_matrix, graph_constraint)
 
-    is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
+    # is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
+
+    sol_graph <- multigrain_graph(
+        hyp_weight = sol$hyp_weight,
+        trans_matrix = sol$trans_matrix,
+        # TODO tolerance = ?,
+        error_on_fail = FALSE
+        # TODO verbosity should probably remain switched off
+    )
+
+    is_valid <- is_valid_multigrain_graph(sol_graph)
 
     local_subset_power <- NULL
     local_trial_success <- NULL
@@ -464,6 +474,7 @@ graph_optimise <- function(
                 "Evaluating trial success of locally optimised graph"
             )
         }
+        # TODO should calc_power_pvals just accept a multigrain_graph object?
         local_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_local samples
             hyp_weight = sol$hyp_weight,

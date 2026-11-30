@@ -31,7 +31,8 @@ multigrain_graph <- function(
     tolerance = sqrt(.Machine$double.eps),
     sum_to_one_constraint = TRUE,
     error_on_fail = TRUE,
-    verbose = "silent"
+    verbose = "silent",
+    call = rlang::caller_env()
 ) {
     check_double(hyp_weight)
     check_double_matrix(trans_matrix)
@@ -48,7 +49,8 @@ multigrain_graph <- function(
         ),
         sum_to_one_constraint = sum_to_one_constraint,
         error_on_fail = error_on_fail,
-        verbose = verbose
+        verbose = verbose,
+        call = call
     )
 }
 

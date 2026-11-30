@@ -4,10 +4,9 @@
       calc_power_pvals(pvals = pvals, hyp_weight = fs@weights, trans_matrix = fs@m,
       custom_power = list(custom_obj = custom_objective), sum_to_one_constraint = TRUE)
     Condition
-      Warning:
-      One or more rows of `trans_matrix` do not sum to 1 within tolerance.
-      Error:
+      Error in `calc_power_pvals()`:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
+      x At least one `trans_matrix` row does not sum up to 1.
 
 # calc_power_pvals complains when users passes anything via dots
 

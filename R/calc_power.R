@@ -137,27 +137,19 @@ calc_power_pvals <- function(
     rlang::check_number_decimal(alpha, min = 0)
     check_logical(sum_to_one_constraint)
 
-    if (
-        !is_graph_valid(
-            hyp_weight = hyp_weight,
-            trans_matrix = trans_matrix,
-            sum_to_one_constraint = sum_to_one_constraint
-        )
-    ) {
-        cli::cli_abort(
-            "The supplied {.arg hyp_weight} and {.arg trans_matrix} do not \\
-            build a valid graph.",
-            call = call
-        )
-    }
+    mg <- multigrain_graph(
+        hyp_weight = hyp_weight,
+        trans_matrix = trans_matrix,
+        sum_to_one_constraint = sum_to_one_constraint
+    )
 
     custom_power <- .auto_name_custom_power(custom_power)
 
     rej_mat <- graph_shortcut(
         pvals = pvals,
         alpha = alpha,
-        w = hyp_weight,
-        G = trans_matrix
+        w = mg$hyp_weight,
+        G = mg$trans_matrix
     )
 
     rej_counts <- rowSums(rej_mat)
