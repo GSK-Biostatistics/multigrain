@@ -2,9 +2,12 @@ validate_multigrain_graph <- function(
     x,
     sum_to_one_constraint = TRUE,
     verbose = "silent",
+    verbose = "silent",
     error_on_fail = TRUE,
     call = rlang::caller_env()
 ) {
+    verbose <- rlang::arg_match(verbose, values = verbosity_levels)
+
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
     checks <- list(
