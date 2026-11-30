@@ -31,14 +31,12 @@ multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
     sum_to_one_constraint = TRUE,
-    tolerance = sqrt(.Machine$double.eps),
-    diagnose = FALSE
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     check_double(hyp_weight)
     check_double_matrix(trans_matrix)
     check_logical(sum_to_one_constraint)
     rlang::check_number_decimal(tolerance, min = 0)
-    check_logical(diagnose, allow_na = FALSE)
 
     validate_multigrain_graph(
         new_multigrain_graph(
@@ -46,8 +44,7 @@ multigrain_graph <- function(
             trans_matrix = trans_matrix,
             sum_to_one_constraint = sum_to_one_constraint,
             tolerance = tolerance
-        ),
-        diagnose = diagnose
+        )
     )
 }
 
