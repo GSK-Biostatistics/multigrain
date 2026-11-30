@@ -94,6 +94,25 @@ validate_hyp_weight_lt0 <- function(x) {
     )
 }
 
+validate_hyp_weight_sum <- function(x) {
+    hw <- x$hyp_weight
+    # TODO do we want a check with tolerance?
+    tolerance <- graph_get_tolerance(x)
+
+    hw_sum <- sum(hw)
+    passed <- isTRUE(check_equal(hw_sum, 1, tolerance))
+    msg <- if (passed) {
+        "The sum of `hyp_weight` is {.field 1}."
+    } else {
+        "The sum of `hyp_weight` is not {.field 1}."
+    }
+
+    check_result(
+        check = "hyp_weight_sum",
+        passed = passed,
+        message = msg
+    )
+}
 
 # trans-matrix validation ------------------------------------------------
 validate_trans_matrix_square <- function(x) {
