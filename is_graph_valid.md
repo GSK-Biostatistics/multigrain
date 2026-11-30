@@ -13,5 +13,6 @@ Graph validation checklist (delete before merging):
     - [x] all `trans_matrix` elements are in [0, 1];
     - [] `trans_matrix` rows sum to 1
     - [] does `hyp_weight` length matches the dimensions of the matrix (`m`?);
-    - [] all `hyp_weight` elements are in [0, 1];
+    - [x] all `hyp_weight` elements are greater than or equal to 0;
+    - [x] all `hyp_weight` elements are less than or equal to 1;
     - [] `hyp_weight` sums to 1;

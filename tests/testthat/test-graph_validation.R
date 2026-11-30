@@ -46,7 +46,7 @@ test_that("validate_hyp_weight_gt1 passes", {
     )
 })
 
-test_that("validate_hyp_weight_gt1 fails", {
+test_that("validate_hyp_weight_gt1 fails ", {
     mg <- new_multigrain_graph(
         hyp_weight = c(0, 0, 1.1)
     )
@@ -206,6 +206,40 @@ test_that("validate_hyp_weight_sum with tolerance", {
     expect_identical(
         result$message,
         "The sum of {.arg hyp_weight} is {.field 1}."
+    )
+})
+
+
+## validate_hyp_weight_lt0 -----------------------------------------------
+
+test_that("validate_hyp_weight_lt0 passes", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 0)
+    )
+    result <- validate_hyp_weight_lt0(mg)
+
+    expect_equal(
+        result,
+        list(
+            check = "hyp_weight_lt0",
+            passed = TRUE,
+            message = "All `hyp_weight` values are greater than or equal to {.field 0}."
+        )
+    )
+})
+
+
+test_that("validate_hyp_weight_lt0 fails", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, -0.1)
+    )
+    result <- validate_hyp_weight_lt0(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some {.arg hyp_weight} values are greater than {.field 1}."
     )
 })
 
@@ -1619,7 +1653,7 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
 
 
 ## validate_trans_matrix_complete ----------------------------------------
-test_that("validate_trans_matrix_complete works", {
+test_that("validate_trans_matrix_complete passes", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
@@ -1644,7 +1678,7 @@ test_that("validate_trans_matrix_complete works", {
     )
 })
 
-test_that("validate_trans_matrix_complete complains", {
+test_that("validate_trans_matrix_complete fails", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
@@ -1671,7 +1705,7 @@ test_that("validate_trans_matrix_complete complains", {
 
 
 ## validate_trans_matrix_gt1 ---------------------------------------------
-test_that("validate_trans_matrix_gt1 works", {
+test_that("validate_trans_matrix_gt1 passes", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
@@ -1698,7 +1732,7 @@ test_that("validate_trans_matrix_gt1 works", {
 
 # TODO tolerance?
 
-test_that("validate_trans_matrix_gt1 complains", {
+test_that("validate_trans_matrix_gt1 fails", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
@@ -1725,7 +1759,7 @@ test_that("validate_trans_matrix_gt1 complains", {
 
 
 ## validate_trans_matrix_lt0 ---------------------------------------------
-test_that("validate_trans_matrix_lt0 works", {
+test_that("validate_trans_matrix_lt0 passes", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
@@ -1750,7 +1784,7 @@ test_that("validate_trans_matrix_lt0 works", {
     )
 })
 
-test_that("validate_trans_matrix_lt0 complains", {
+test_that("validate_trans_matrix_lt0 fails", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
