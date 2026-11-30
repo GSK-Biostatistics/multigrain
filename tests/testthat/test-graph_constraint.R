@@ -589,7 +589,7 @@ test_that("set methods inherit the original tolerance if unspecified", {
     )
 
     expect_identical(
-        attr(gc, "tolerance"),
+        graph_constraint_get_tolerance(gc),
         1e-2
     )
 
@@ -600,7 +600,7 @@ test_that("set methods inherit the original tolerance if unspecified", {
 
     # tolerance is unchanged (persists from the first gc definition)
     expect_identical(
-        attr(gc, "tolerance"),
+        graph_constraint_get_tolerance(gc),
         1e-2
     )
 
@@ -616,7 +616,7 @@ test_that("set methods inherit the original tolerance if unspecified", {
     )
 
     expect_identical(
-        attr(gc, "tolerance"),
+        graph_constraint_get_tolerance(gc),
         1e-5
     )
 
@@ -856,12 +856,12 @@ test_that("graph constraint attributes", {
     gc <- graph_constraint_free(5)
 
     expect_identical(
-        attr(gc, "m"),
+        graph_constraint_get_m(gc),
         5L
     )
 
     expect_identical(
-        attr(gc, "tolerance"),
+        graph_constraint_get_tolerance(gc),
         sqrt(.Machine$double.eps)
     )
 })
