@@ -176,7 +176,10 @@ validate_trans_matrix_gt1 <- function(x) {
     if (failed) {
         msg <- "Some `trans_matrix` values are greater than {.field 1}."
     } else {
-        msg <- "All `trans_matrix` values are less than or equal to {.field 1} (within tolerance)."
+        msg <- glue::glue(
+            "All `trans_matrix` values are less than or equal to {{.field 1}} \\
+            (within tolerance)."
+        )
     }
 
     check_result(
@@ -188,12 +191,12 @@ validate_trans_matrix_gt1 <- function(x) {
 
 validate_trans_matrix_lt0 <- function(x) {
     tm <- x$trans_matrix
-    tolerance <- graph_get_tolerance(x)
 
     passed <- all(tm >= 0)
 
     if (passed) {
-        msg <- "All `trans_matrix` values are greater than or equal to {.field 0}."
+        msg <-
+            "All `trans_matrix` values are greater than or equal to {.field 0}."
     } else {
         msg <- "Some `trans_matrix` values are less than {.field 0}."
     }
@@ -237,7 +240,8 @@ validate_trans_matrix_consistency <- function(x) {
     msg <- if (passed) {
         glue::glue(
             # doubling the delimiter - `{` or `}` - escapes it
-            "The `trans_matrix` has {{.field {m}}} rows and {{.field {m}}} columns."
+            "The `trans_matrix` has {{.field {m}}} rows and {{.field {m}}} \\
+            columns."
         )
     } else {
         glue::glue(

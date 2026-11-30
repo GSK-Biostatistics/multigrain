@@ -24,12 +24,6 @@ print_validation_status <- function(status) {
     invisible(status)
 }
 
-
-get_validation_status <- function(x) {
-    # check_multigrain_graph(x) || check_graph_constraint()
-    attr(x, "validation_status")
-}
-
 check_result <- function(check, passed, message) {
     list(
         check = check,

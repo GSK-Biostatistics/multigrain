@@ -9,10 +9,3 @@ test_that("print_validation_status works", {
         print_validation_status(status)
     )
 })
-
-test_that("get_validation_status works", {
-    a <- 1
-    attr(a, "validation_status") <- "foo"
-
-    expect_identical(get_validation_status(a), "foo")
-})
