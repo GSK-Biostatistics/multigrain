@@ -42,6 +42,7 @@
 #' @param sum_to_one_constraint A logical value controlling whether to allow
 #'   graphs where transition matrix rows are not constrained to sum to one,
 #'   for example in a fixed sequence. Defaults to `TRUE`.
+#' @inheritParams is_graph_valid tolerance
 #' @inheritParams rlang::args_error_context call
 #'
 #' @returns A list containing:
@@ -128,6 +129,7 @@ calc_power_pvals <- function(
     alpha = 0.025,
     custom_power = NULL,
     sum_to_one_constraint = TRUE,
+    tolerance = sqrt(.Machine$double.eps),
     call = rlang::caller_env()
 ) {
     check_double_matrix(pvals)
@@ -140,7 +142,8 @@ calc_power_pvals <- function(
     mg <- multigrain_graph(
         hyp_weight = hyp_weight,
         trans_matrix = trans_matrix,
-        sum_to_one_constraint = sum_to_one_constraint
+        sum_to_one_constraint = sum_to_one_constraint,
+        tolerance = tolerance
     )
 
     custom_power <- .auto_name_custom_power(custom_power)

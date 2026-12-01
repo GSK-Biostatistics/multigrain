@@ -12,6 +12,7 @@ calc_power_pvals(
   alpha = 0.025,
   custom_power = NULL,
   sum_to_one_constraint = TRUE,
+  tolerance = sqrt(.Machine$double.eps),
   call = rlang::caller_env()
 )
 }
@@ -55,6 +56,12 @@ object (or within a list as with the anonymous functions). See
 \item{sum_to_one_constraint}{A logical value controlling whether to allow
 graphs where transition matrix rows are not constrained to sum to one,
 for example in a fixed sequence. Defaults to \code{TRUE}.}
+
+\item{tolerance}{numeric >= 0. The tolerance when evaluating the sum-to-one
+constraints of the hypothesis weights and transition matrix rows. The
+default value is close to \code{1.5e-8} - i.e. \code{sqrt(.Machine$double.eps)} (the
+standard R definition of  "practically equal", as used by
+\code{\link[base:all.equal]{base::all.equal()}}).}
 
 \item{call}{The execution environment of a currently
 running function, e.g. \code{caller_env()}. The function will be
