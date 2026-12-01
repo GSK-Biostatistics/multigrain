@@ -64,6 +64,28 @@
 <li><label><input type="checkbox" checked>all <code>trans_matrix</code> elements are less than or equal to 1;</label></li>
 <li><label><input type="checkbox" checked><code>trans_matrix</code> rows sum to 1</label></li>
 </ul></li>
+</ul><p>To decide:</p>
+<ul><li>do we want users to supply a <code>multigrain_graph</code> object or they are still going to supply <code>hyp_weight</code> and <code>trans_matrix</code> separately?
+<ul><li>because we do not, the validation runs twice (not a huge cost)</li>
+</ul></li>
+<li>should we always compare sums to 1 with <code>tolerance</code>?</li>
+<li>should <code>sum_to_one_constraint</code> apply to both <code>hyp_weight</code> and <code>trans_matrix</code> or only to <code>trans_matrix</code> (current behaviour)?</li>
+<li>should we always use the <code>graph_constraint</code> tolerance when calling the constructor internally?</li>
+<li>should we make some of the validation functions generic (and apply them to both <code>trans_matrix</code> and <code>trans_constraint</code>)?</li>
+<li>should we take the same approach with <code>graph_constraint</code>?
+<ul><li>benefits:
+<ul><li>no duplicated logic (less code to maintain)</li>
+<li>no need to run the constructor twice (the second time with <code>diagnose = TRUE</code>)</li>
+<li>significant chunks of code to remove</li>
+</ul></li>
+<li>drawbacks:
+<ul><li>change in API</li>
+<li>code to write</li>
+</ul></li>
+</ul></li>
+<li>still TODO:
+<ul><li>review the cli messaging. Should we refer to it as <code>trans_matrix</code> or should we call it <code>transition matrix</code>. In the past we used <code>transition matrix</code> and <code>transition matrix constraint</code> to refer to <code>trans_constraint</code> - we should probably revisit those and make them all <code>transition matrix constraint</code>.</li>
+</ul></li>
 </ul></main></div>
 
 
