@@ -61,8 +61,7 @@ test_that("validate_hyp_weight_gt1 fails", {
 })
 
 test_that("validate_hyp_weight_gt1 with NAs passes", {
-    # NAs are out-of-scope for this check - they are handled by
-    # `validate_hyp_weight_complete()`
+    # NAs are out-of-scope here - handled by `validate_hyp_weight_complete()`
     mg <- new_multigrain_graph(
         hyp_weight = c(0, 0, 0, NA)
     )
@@ -123,8 +122,7 @@ test_that("validate_hyp_weight_lt0 passes", {
 })
 
 test_that("validate_hyp_weight_lt0 passes with NAs", {
-    # NAs are out-of-scope for this check - they are handled by
-    # `validate_hyp_weight_complete()`
+    # NAs are out-of-scope here - handled by `validate_hyp_weight_complete()`
     mg <- new_multigrain_graph(
         hyp_weight = c(0, 0, 0, NA)
     )
@@ -390,8 +388,7 @@ test_that("validate_trans_matrix_gt1 passes", {
 })
 
 test_that("validate_trans_matrix_gt1 passes with NAs", {
-    # NAs are out-of-scope for this check - they are handled by
-    # `validate_trans_matrix_complete()`
+    # NAs are out-of-scope here - handled by `validate_trans_matrix_complete()`
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
@@ -513,8 +510,7 @@ test_that("validate_trans_matrix_lt0 passes", {
 })
 
 test_that("validate_trans_matrix_lt0 passes with NAs", {
-    # NAs are out-of-scope for this check - they are handled by
-    # `validate_trans_matrix_complete()`
+    # NAs are out-of-scope here - handled by `validate_trans_matrix_complete()`
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
