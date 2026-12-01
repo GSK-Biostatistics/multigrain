@@ -76,7 +76,10 @@ validate_hyp_weight_gt1 <- function(x) {
     if (failed) {
         msg <- "Some {.arg hyp_weight} values are greater than {.field 1}."
     } else {
-        msg <- "All {.arg hyp_weight} values are less than or equal to {.field 1}."
+        msg <- glue::glue(
+            "All {{.arg hyp_weight}} values are less than or equal to \\
+            {{.field 1}}."
+        )
     }
 
     check_result(
