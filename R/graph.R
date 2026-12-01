@@ -89,7 +89,7 @@ check_multigrain_graph <- function(
 }
 
 
-# Extraction helpers -----------------------------------------------------
+# Accessors --------------------------------------------------------------
 
 #' Get the `multigrain_graph` dimensions
 #'

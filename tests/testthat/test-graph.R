@@ -144,7 +144,9 @@ test_that("check_multigrain_graph", {
     )
 })
 
-# Extraction helpers -----------------------------------------------------
+
+# Accessors --------------------------------------------------------------
+
 test_that("graph_get_m", {
     mg <- multigrain_graph(
         hyp_weight = c(0.1, 0.2, 0.3, 0.4),
