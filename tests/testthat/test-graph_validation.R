@@ -7,15 +7,12 @@ test_that("validate_hyp_weight_gt1 passes", {
     )
     result <- validate_hyp_weight_gt1(mg)
 
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_gt1",
-            passed = TRUE,
-            message = paste0(
-                "All `hyp_weight` values are less than or equal to ",
-                "{.field 1} (within tolerance)."
-            )
+        result$message,
+        paste0(
+            "All `hyp_weight` values are less than or equal to ",
+            "{.field 1} (within tolerance)."
         )
     )
 })
@@ -26,12 +23,45 @@ test_that("validate_hyp_weight_gt1 fails", {
     )
     result <- validate_hyp_weight_gt1(mg)
 
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some `hyp_weight` values are greater than {.field 1}."
+    )
+})
+
+test_that("validate_hyp_weight_gt1 with tolerance", {
+    # fails when using the default tolerance
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 1.0001)
+    )
+    result <- validate_hyp_weight_gt1(mg)
+
     expect_identical(
         result,
         tibble::tibble(
             check = "hyp_weight_gt1",
             passed = FALSE,
             message = "Some `hyp_weight` values are greater than {.field 1}."
+        )
+    )
+
+    # passes when we allow it to be more permissive
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 1.0001),
+        tolerance = 0.001
+    )
+    result <- validate_hyp_weight_gt1(mg)
+
+    expect_identical(
+        result,
+        tibble::tibble(
+            check = "hyp_weight_gt1",
+            passed = TRUE,
+            message = paste0(
+                "All `hyp_weight` values are less than or equal to",
+                " {.field 1} (within tolerance)."
+            )
         )
     )
 })
@@ -105,6 +135,39 @@ test_that("validate_hyp_weight_sum fails", {
             check = "hyp_weight_sum",
             passed = FALSE,
             message = "The sum of `hyp_weight` is not {.field 1}."
+        )
+    )
+})
+
+test_that("validate_hyp_weight_sum with tolerance", {
+    # fails with the default tolerance
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0.0001, 0.2, 0.3, 0.4, 0.1)
+    )
+    result <- validate_hyp_weight_sum(mg)
+
+    expect_identical(
+        result,
+        tibble::tibble(
+            check = "hyp_weight_sum",
+            passed = FALSE,
+            message = "The sum of `hyp_weight` is not {.field 1}."
+        )
+    )
+
+    # passes with more permissive tolerance
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0.0001, 0.2, 0.3, 0.4, 0.1),
+        tolerance = 0.0001
+    )
+    result <- validate_hyp_weight_sum(mg)
+
+    expect_identical(
+        result,
+        tibble::tibble(
+            check = "hyp_weight_sum",
+            passed = TRUE,
+            message = "The sum of `hyp_weight` is {.field 1}."
         )
     )
 })
@@ -288,8 +351,6 @@ test_that("validate_trans_matrix_gt1 passes", {
     )
 })
 
-# TODO test with tolerance?
-
 test_that("validate_trans_matrix_gt1 fails", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
@@ -315,6 +376,54 @@ test_that("validate_trans_matrix_gt1 fails", {
     )
 })
 
+
+test_that("validate_trans_matrix_gt1 with tolerance", {
+    # fails with the default tolerance
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1.0001,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_gt1(mg)
+
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some `trans_matrix` values are greater than {.field 1}."
+    )
+
+    # passes with more permissive tolerance
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1.0001,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        ),
+        tolerance = 0.0001
+    )
+
+    result <- validate_trans_matrix_gt1(mg)
+
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        paste0(
+            "All `trans_matrix` values are less than or equal to ",
+            "{.field 1} (within tolerance)."
+        )
+    )
+})
 
 ## validate_trans_matrix_lt0 ---------------------------------------------
 test_that("validate_trans_matrix_lt0 passes", {
@@ -422,6 +531,51 @@ test_that("validate_trans_matrix_row_sums fails", {
                 "At least one `trans_matrix` row does not sum up to {.field 1}."
             )
         )
+    )
+})
+
+test_that("validate_trans_matrix_row_sums with tolerance", {
+    # fails with the default tolerance
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0.0001, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_row_sums(mg)
+
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "At least one `trans_matrix` row does not sum up to {.field 1}."
+    )
+
+    # passes with more permissive tolerance
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0.0001, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        ),
+        tolerance = 0.0001
+    )
+
+    result <- validate_trans_matrix_row_sums(mg)
+
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All `trans_matrix` rows sum up to {.field 1}."
     )
 })
 
