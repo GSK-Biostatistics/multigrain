@@ -15,7 +15,8 @@ is_graph_valid(
   hyp_weight,
   trans_matrix,
   sum_to_one_constraint = TRUE,
-  tolerance = sqrt(.Machine$double.eps)
+  tolerance = sqrt(.Machine$double.eps),
+  verbose = "silent"
 )
 ```
 
@@ -46,6 +47,23 @@ is_graph_valid(
   default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)`
   (the standard R definition of "practically equal", as used by
   [`base::all.equal()`](https://rdrr.io/r/base/all.equal.html)).
+
+- verbose:
+
+  An optional string controlling verbosity (`"detail"` \> `"info"` \>
+  `"silent"`). Verbosity can also be set at package level with the
+  `multigrain.verbosity` option (see
+  [`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md)):
+
+  - `"info"`: similar to `"silent"` in this case, no information
+    regarding the graph validation will be shown.
+
+  - `"detail"`: will information about the steps of the graph
+    validation.
+
+  - `"silent"` (default): no information about graph validation is
+    printed to the console. Errors and warnings are still thrown
+    normally.
 
 ## Value
 
