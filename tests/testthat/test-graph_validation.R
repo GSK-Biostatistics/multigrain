@@ -3365,8 +3365,8 @@ test_that("validate_trans_matrix_row_sums with tolerance", {
 })
 
 
-## validate_trans_matrix_consistency -------------------------------------
-test_that("validate_trans_matrix_consistency passes", {
+## validate_tm_consistency -----------------------------------------------
+test_that("validate_tm_consistency passes", {
     mg <- new_multigrain_graph(
         hyp_weight = c(0.1, 0.2, 0.7),
         trans_matrix = matrix(
@@ -3380,7 +3380,7 @@ test_that("validate_trans_matrix_consistency passes", {
         )
     )
 
-    result <- validate_trans_matrix_consistency(mg)
+    result <- validate_tm_consistency(mg)
 
     expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
@@ -3390,7 +3390,7 @@ test_that("validate_trans_matrix_consistency passes", {
     )
 })
 
-test_that("validate_trans_matrix_consistency fails", {
+test_that("validate_tm_consistency fails", {
     mg <- new_multigrain_graph(
         hyp_weight = c(0.1, 0.2, 0.7, 0),
         trans_matrix = matrix(
@@ -3404,7 +3404,7 @@ test_that("validate_trans_matrix_consistency fails", {
         )
     )
 
-    result <- validate_trans_matrix_consistency(mg)
+    result <- validate_tm_consistency(mg)
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
