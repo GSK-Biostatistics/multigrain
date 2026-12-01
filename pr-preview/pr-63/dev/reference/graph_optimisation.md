@@ -182,22 +182,22 @@ result <- graph_optimise(
   num_threads = 2
 )
 #> ℹ Running global optimization
-#> ✔ Running global optimization [13.2s]
+#> ✔ Running global optimization [16.5s]
 #> 
 #> ℹ Evaluating trial success of globally optimised graph
-#> ✔ Evaluating trial success of globally optimised graph [14ms]
+#> ✔ Evaluating trial success of globally optimised graph [17ms]
 #> 
 #> ℹ Running local optimization
-#> ✔ Running local optimization [43ms]
+#> ✔ Running local optimization [54ms]
 #> 
 #> ℹ Evaluating trial success of locally optimised graph
-#> ✔ Evaluating trial success of locally optimised graph [13ms]
+#> ✔ Evaluating trial success of locally optimised graph [18ms]
 #> 
 #> ℹ Pruning redundant weights and edges
-#> ✔ Pruning redundant weights and edges [83ms]
+#> ✔ Pruning redundant weights and edges [110ms]
 #> 
 #> ℹ Evaluating trial success of pruned graph
-#> ✔ Evaluating trial success of pruned graph [8ms]
+#> ✔ Evaluating trial success of pruned graph [11ms]
 #> 
 # }
 ```
