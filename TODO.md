@@ -111,7 +111,6 @@ This text is not a task.
 - [ ] use the `@family` tag to group function docs in the same manner as the pkgdown website groups.
 - [ ] remove deprecated params? given this is going to be the first CRAN release?
 - [ ] `trial_success()` vignette
-- [ ] pkgdown website preview for PRs
 - [ ] Add a non-technical introduction to the logic / business need / approach behind {multigrain}
 
 
@@ -138,6 +137,10 @@ This text is not a task.
     - [x] `check_graph_optimal()`
 - [x] add a `multigrain_graph_optimal` constructor.
 - [x] ~~This task has been declined~~ (declined)
+
+## Documentation
+
+- [x] pkgdown website preview for PRs
 
 ## Documentation for OSS release
 
