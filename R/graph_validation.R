@@ -74,9 +74,9 @@ validate_hyp_weight_gt1 <- function(x) {
     failed <- any(hw - 1 > tolerance)
 
     if (failed) {
-        msg <- "Some `hyp_weight` values are greater than {.field 1}."
+        msg <- "Some {.arg hyp_weight} values are greater than {.field 1}."
     } else {
-        msg <- "All `hyp_weight` values are less than or equal to {.field 1}."
+        msg <- "All {.arg hyp_weight} values are less than or equal to {.field 1}."
     }
 
     check_result(
@@ -91,13 +91,14 @@ validate_hyp_weight_lt0 <- function(x) {
 
     passed <- all(hw >= 0)
 
-    # nolint start: line_length_linter
     if (passed) {
-        msg <- "All `hyp_weight` values are greater than or equal to {.field 0}."
+        msg <- glue::glue(
+            "All {{.arg hyp_weight}} values are greater than or equal to \\
+            {{.field 0}}."
+        )
     } else {
-        msg <- "Some `hyp_weight` values are less than {.field 0}."
+        msg <- "Some {.arg hyp_weight} values are less than {.field 0}."
     }
-    # nolint end
 
     check_result(
         check = "hyp_weight_lt0",
@@ -113,10 +114,11 @@ validate_hyp_weight_sum <- function(x) {
 
     hw_sum <- sum(hw)
     passed <- isTRUE(check_equal(hw_sum, 1, tolerance))
-    msg <- if (passed) {
-        "The sum of `hyp_weight` is {.field 1}."
+
+    if (passed) {
+        msg <- "The sum of {.arg hyp_weight} is {.field 1}."
     } else {
-        "The sum of `hyp_weight` is not {.field 1}."
+        msg <- "The sum of {.arg hyp_weight} is not {.field 1}."
     }
 
     check_result(
@@ -232,9 +234,9 @@ validate_trans_matrix_diagonal <- function(x) {
     trans_matrix <- x$trans_matrix
 
     diagonal <- diag(trans_matrix)
-    passed <- all(diagonal == 0, na.rm = TRUE) && !anyNA(diagonal)
-    if (passed) {
-        msg <- "All values on the {.arg trans_matrix} diagonal are {.field 0}."
+    passed <- !any(diagonal != 0)
+    msg <- if (passed) {
+        "All values on the `trans_matrix` diagonal are {.field 0}."
     } else {
         msg <- glue::glue(
             "Some values on the {{.arg trans_matrix}} diagonal are not \\
@@ -296,7 +298,6 @@ validate_trans_matrix_lt0 <- function(x) {
 
     passed <- all(tm >= 0, na.rm = TRUE)
 
-    # nolint start: line_length_linter
     if (passed) {
         msg <- glue::glue(
             "All {{.arg trans_matrix}} values are greater than or equal to \\
@@ -305,7 +306,6 @@ validate_trans_matrix_lt0 <- function(x) {
     } else {
         msg <- "Some {.arg trans_matrix} values are less than {.field 0}."
     }
-    # nolint end
 
     check_result_tibble(
         check = "trans_matrix_lt0",

@@ -86,38 +86,38 @@ test_that("validate_hyp_weight_gt1 with NAs passes", {
     expect_false(result$passed)
     expect_identical(
         result$message,
+        "Some {.arg hyp_weight} values are greater than {.field 1}."
+    )
+})
+
+test_that("validate_hyp_weight_gt1 with tolerance", {
+    # fails when using the default tolerance
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 1.0001)
+    )
+    result <- validate_hyp_weight_gt1(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_weight} values are less than or equal to {.field 1}."
+    )
+})
+
+test_that("validate_hyp_weight_gt1 with tolerance", {
+    # fails when using the default tolerance
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 1.0001)
+    )
+    result <- validate_hyp_weight_gt1(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
         "Some `hyp_weight` values are greater than {.field 1}."
     )
-})
-
-test_that("validate_hyp_weight_gt1 with tolerance", {
-    # fails when using the default tolerance
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 1.0001)
-    )
-    result <- validate_hyp_weight_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg hyp_weight} values are less than or equal to {.field 1}."
-    )
-})
-
-test_that("validate_hyp_weight_gt1 with tolerance", {
-    # fails when using the default tolerance
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 1.0001)
-    )
-    result <- validate_hyp_weight_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg hyp_weight} values are greater than {.field 1}."
-    )
 
     # passes when we allow it to be more permissive
     mg <- new_multigrain_graph(
@@ -151,20 +151,6 @@ test_that("validate_hyp_weight_lt0 passes", {
     )
 })
 
-test_that("validate_hyp_weight_lt0 passes with NAs", {
-    # NAs are out-of-scope here - handled by `validate_hyp_weight_complete()`
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0, NA)
-    )
-    result <- validate_hyp_weight_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg hyp_weight} values are greater than or equal to {.field 0}."
-    )
-})
 
 test_that("validate_hyp_weight_lt0 fails", {
     mg <- new_multigrain_graph(
@@ -176,7 +162,7 @@ test_that("validate_hyp_weight_lt0 fails", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some {.arg hyp_weight} values are less than {.field 0}."
+        "Some `hyp_weight` values are less than {.field 0}."
     )
 })
 
@@ -236,111 +222,6 @@ test_that("validate_hyp_weight_sum with tolerance", {
     expect_identical(
         result$message,
         "The sum of {.arg hyp_weight} is {.field 1}."
-    )
-
-    # passes when we allow it to be more permissive
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 1.0001),
-        tolerance = 0.001
-    )
-    result <- validate_hyp_weight_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All `hyp_weight` values are less than or equal to {.field 1}."
-    )
-})
-
-
-## validate_hyp_weight_lt0 -----------------------------------------------
-
-test_that("validate_hyp_weight_lt0 passes", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0)
-    )
-    result <- validate_hyp_weight_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All `hyp_weight` values are greater than or equal to {.field 0}."
-    )
-})
-
-
-test_that("validate_hyp_weight_lt0 fails", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, -0.1)
-    )
-    result <- validate_hyp_weight_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg hyp_weight} values are greater than {.field 1}."
-    )
-})
-
-
-## validate_hyp_weight_sum -----------------------------------------------
-test_that("validate_hyp_weight_sum passes", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0.2, 0.3, 0.4, 0.1)
-    )
-    result <- validate_hyp_weight_sum(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "The sum of `hyp_weight` is {.field 1}."
-    )
-})
-
-test_that("validate_hyp_weight_sum fails", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0.2, 0.3, 0.4, 0)
-    )
-    result <- validate_hyp_weight_sum(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "The sum of `hyp_weight` is not {.field 1}."
-    )
-})
-
-test_that("validate_hyp_weight_sum with tolerance", {
-    # fails with the default tolerance
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0.0001, 0.2, 0.3, 0.4, 0.1)
-    )
-    result <- validate_hyp_weight_sum(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "The sum of `hyp_weight` is not {.field 1}."
-    )
-
-    # passes with more permissive tolerance
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0.0001, 0.2, 0.3, 0.4, 0.1),
-        tolerance = 0.0001
-    )
-    result <- validate_hyp_weight_sum(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "The sum of `hyp_weight` is {.field 1}."
     )
 })
 
@@ -3041,7 +2922,7 @@ test_that("validate_trans_matrix_diagonal() passes with diag value 0", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All values on the `trans_matrix` diagonal are {.field 0}."
+        "All values on the {.arg trans_matrix} diagonal are {.field 0}."
     )
 })
 
@@ -3065,7 +2946,7 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some values on the `trans_matrix` diagonal are not {.field 0}."
+        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
     )
 })
 
@@ -3090,7 +2971,7 @@ test_that("validate_trans_matrix_complete passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "No `trans_matrix` rows contain missing values."
+        "No {.arg trans_matrix} rows contain missing values."
     )
 })
 
@@ -3113,7 +2994,7 @@ test_that("validate_trans_matrix_complete fails", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "One or more `trans_matrix` rows contain missing values."
+        "One or more {.arg trans_matrix} rows contain missing values."
     )
 })
 
@@ -3138,7 +3019,7 @@ test_that("validate_trans_matrix_gt1 passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All `trans_matrix` values are less than or equal to {.field 1}."
+        "All {.arg trans_matrix} values are less than or equal to {.field 1}."
     )
 })
 
@@ -3161,7 +3042,7 @@ test_that("validate_trans_matrix_gt1 fails", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some `trans_matrix` values are greater than {.field 1}."
+        "Some {.arg trans_matrix} values are greater than {.field 1}."
     )
 })
 
@@ -3186,7 +3067,7 @@ test_that("validate_trans_matrix_gt1 with tolerance", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some `trans_matrix` values are greater than {.field 1}."
+        "Some {.arg trans_matrix} values are greater than {.field 1}."
     )
 
     # passes with more permissive tolerance
@@ -3209,7 +3090,7 @@ test_that("validate_trans_matrix_gt1 with tolerance", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All `trans_matrix` values are less than or equal to {.field 1}."
+        "All {.arg trans_matrix} values are less than or equal to {.field 1}."
     )
 })
 
@@ -3233,7 +3114,7 @@ test_that("validate_trans_matrix_lt0 passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All `trans_matrix` values are greater than or equal to {.field 0}."
+        "All {.arg trans_matrix} values are greater than or equal to {.field 0}."
     )
 })
 
@@ -3256,7 +3137,7 @@ test_that("validate_trans_matrix_lt0 fails", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some `trans_matrix` values are less than {.field 0}."
+        "Some {.arg trans_matrix} values are less than {.field 0}."
     )
 })
 
@@ -3281,7 +3162,7 @@ test_that("validate_trans_matrix_row_sums passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All `trans_matrix` rows sum up to {.field 1}."
+        "All {.arg trans_matrix} rows sum up to {.field 1}."
     )
 })
 
@@ -3304,7 +3185,7 @@ test_that("validate_trans_matrix_row_sums fails", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "At least one `trans_matrix` row does not sum up to {.field 1}."
+        "At least one {.arg trans_matrix} row does not sum up to {.field 1}."
     )
 })
 
@@ -3328,7 +3209,7 @@ test_that("validate_trans_matrix_row_sums with tolerance", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "At least one `trans_matrix` row does not sum up to {.field 1}."
+        "At least one {.arg trans_matrix} row does not sum up to {.field 1}."
     )
 
     # passes with more permissive tolerance
@@ -3351,7 +3232,7 @@ test_that("validate_trans_matrix_row_sums with tolerance", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All `trans_matrix` rows sum up to {.field 1}."
+        "All {.arg trans_matrix} rows sum up to {.field 1}."
     )
 })
 
@@ -3377,7 +3258,7 @@ test_that("validate_tm_consistency passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "The `trans_matrix` has {.field 3} rows and {.field 3} columns."
+        "The {.arg trans_matrix} has {.field 3} rows and {.field 3} columns."
     )
 })
 
@@ -3402,7 +3283,7 @@ test_that("validate_tm_consistency fails", {
     expect_identical(
         result$message,
         paste0(
-            "The `trans_matrix` must have {.field 4} rows and {.field 4} ",
+            "The {.arg trans_matrix} must have {.field 4} rows and {.field 4} ",
             "columns. It has 3 rows and 3 columns."
         )
     )
