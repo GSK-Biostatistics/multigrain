@@ -249,8 +249,7 @@ test_that("works for a valid fixed-sequence style graph", {
         valid <- is_graph_valid(
             hyp_weight,
             trans_matrix,
-            sum_to_one_constraint = TRUE,
-            verbose = "detail"
+            sum_to_one_constraint = FALSE
         )
     })
     expect_false(valid)
