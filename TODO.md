@@ -113,7 +113,8 @@ This text is not a task.
 - [ ] remove deprecated params? given this is going to be the first CRAN release?
 - [ ] `trial_success()` vignette
 - [ ] Add a non-technical introduction to the logic / business need / approach behind {multigrain}
-
+- [ ] Adopt consistent terminology:
+    * "transition matrix" and "transition weight constraint matrix"
 
 # Backlog (postponed tasks)
 
