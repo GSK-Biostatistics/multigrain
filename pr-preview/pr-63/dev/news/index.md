@@ -13,6 +13,11 @@
 
 ### Minor improvements and bug fixes
 
+- [`is_graph_valid()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/is_graph_valid.md)
+  now prints a detailed, per-check breakdown of why a graph is invalid
+  (rather than a single warning), and errors (rather than warning and
+  returning `FALSE`) when `hyp_weight` is not numeric or `trans_matrix`
+  is not a double matrix.
 - The graphical shortcut used to score candidate graphs (in
   [`graph_optimise()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/graph_optimisation.md),
   [`calc_power_pvals()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/calc_power_pvals.md)

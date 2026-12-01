@@ -99,6 +99,8 @@ it to 15)
 
 Investigate if we can end up with contradictions in tolerance
 
+Revisit `verbose` (ensure it behaves as expected)
+
 ## Performance
 
 Port benchmarking suite
