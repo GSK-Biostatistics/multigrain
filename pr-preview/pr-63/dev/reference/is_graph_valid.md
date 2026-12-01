@@ -88,6 +88,7 @@ trans_matrix <- matrix(
 )
 
 is_graph_valid(hyp_weight, trans_matrix)
+#> ✔ `hyp_weight` does not contain missing values.
 #> ✔ All `hyp_weight` values are less than or equal to 1.
 #> ✔ All `hyp_weight` values are greater than or equal to 0.
 #> ✔ The sum of `hyp_weight` is 1.
