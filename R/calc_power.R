@@ -143,7 +143,8 @@ calc_power_pvals <- function(
         hyp_weight = hyp_weight,
         trans_matrix = trans_matrix,
         sum_to_one_constraint = sum_to_one_constraint,
-        tolerance = tolerance
+        tolerance = tolerance,
+        call = call
     )
 
     custom_power <- .auto_name_custom_power(custom_power)

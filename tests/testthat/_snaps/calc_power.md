@@ -4,7 +4,7 @@
       calc_power_pvals(pvals = pvals, hyp_weight = fs@weights, trans_matrix = fs@m,
       custom_power = list(custom_obj = custom_objective), sum_to_one_constraint = TRUE)
     Condition
-      Error in `calc_power_pvals()`:
+      Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
       x At least one `trans_matrix` row does not sum up to 1.
 
