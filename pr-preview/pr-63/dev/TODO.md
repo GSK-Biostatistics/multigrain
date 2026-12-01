@@ -94,8 +94,10 @@ revisit the idea of redesigning `graph_constraint`
   ...
   ```
 
-revisit cyclomatic complexity (the linter is set at 22 for now, reduce
+revisit cyclomatic complexity (the linter is set at 20 for now, reduce
 it to 15)
+
+Investigate if we can end up with contradictions in tolerance
 
 ## Performance
 
@@ -226,6 +228,10 @@ vignette
 
 Add a non-technical introduction to the logic / business need / approach
 behind {multigrain}
+
+Adopt consistent terminology:
+
+- “transition matrix” and “transition weight constraint matrix”
 
 # Backlog (postponed tasks)
 
