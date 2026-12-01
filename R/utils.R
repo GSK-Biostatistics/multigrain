@@ -91,21 +91,22 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #'   [base::all.equal()]).
 #'
 #' @returns A logical value: `TRUE` if the graph is valid, otherwise `FALSE`.
-#' The function issues warnings if any of the validity checks fail.
+#' A message is issued for each validity check (indicating whether it passed or
+#' failed).
 #'
 #' @details
 #' The function performs the following checks to determine graph validity:
-#'   * `trans_matrix` is a square matrix.
-#'   * the length of `hyp_weight` matches the number of rows and columns in
-#'   `trans_matrix`.
-#'   * all diagonal elements of `trans_matrix` are 0.
+#'   * both `hyp_weight` and `trans_matrix` are complete (they do not contain
+#'   any missing values).
 #'   * all elements of `hyp_weight` and `trans_matrix` lie in the interval
 #'   \[0, 1\].
 #'   * the sum of `hyp_weight` equals 1.
+#'   * `trans_matrix` is a square matrix.
+#'   * the dimensions of `trans_matrix` match the length of `hyp_weight`.
+#'   * all diagonal elements of `trans_matrix` are 0.
 #'   * each row of `trans_matrix` sums to 1.
 #'
-#' If any of these conditions are not satisfied, the function returns `FALSE`
-#' and issues the corresponding warning message.
+#' If any of these conditions are not satisfied, the function returns `FALSE`.
 #'
 #' @export
 #'

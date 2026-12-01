@@ -32,7 +32,8 @@ standard R definition of  "practically equal", as used by
 }
 \value{
 A logical value: \code{TRUE} if the graph is valid, otherwise \code{FALSE}.
-The function issues warnings if any of the validity checks fail.
+A message is issued for each validity check (indicating whether it passed or
+failed).
 }
 \description{
 Check that a given weight vector and transition matrix satisfy several
@@ -46,18 +47,18 @@ row summing to 1.
 \details{
 The function performs the following checks to determine graph validity:
 \itemize{
-\item \code{trans_matrix} is a square matrix.
-\item the length of \code{hyp_weight} matches the number of rows and columns in
-\code{trans_matrix}.
-\item all diagonal elements of \code{trans_matrix} are 0.
+\item both \code{hyp_weight} and \code{trans_matrix} are complete (they do not contain
+any missing values).
 \item all elements of \code{hyp_weight} and \code{trans_matrix} lie in the interval
 [0, 1].
 \item the sum of \code{hyp_weight} equals 1.
+\item \code{trans_matrix} is a square matrix.
+\item the dimensions of \code{trans_matrix} match the length of \code{hyp_weight}.
+\item all diagonal elements of \code{trans_matrix} are 0.
 \item each row of \code{trans_matrix} sums to 1.
 }
 
-If any of these conditions are not satisfied, the function returns \code{FALSE}
-and issues the corresponding warning message.
+If any of these conditions are not satisfied, the function returns \code{FALSE}.
 }
 \examples{
 hyp_weight <- c(0.4, 0.3, 0.3)

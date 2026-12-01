@@ -5,7 +5,7 @@
 #'
 #' @param status A data frame with `check` (character), `passed` (logical),
 #'   and `message` (character) columns, such as the one returned by
-#'   `validation_status()`.
+#'   `graph_get_validation_status()`.
 #'
 #' @return `status`, invisibly.
 #'
