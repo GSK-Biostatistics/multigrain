@@ -82,7 +82,7 @@ validate_hyp_weight_gt1 <- function(x) {
         )
     }
 
-    check_result(
+    check_result_tibble(
         check = "hyp_weight_gt1",
         passed = !failed,
         message = msg
@@ -103,7 +103,7 @@ validate_hyp_weight_lt0 <- function(x) {
         msg <- "Some {.arg hyp_weight} values are less than {.field 0}."
     }
 
-    check_result(
+    check_result_tibble(
         check = "hyp_weight_lt0",
         passed = passed,
         message = msg
@@ -124,7 +124,7 @@ validate_hyp_weight_sum <- function(x) {
         msg <- "The sum of {.arg hyp_weight} is not {.field 1}."
     }
 
-    check_result(
+    check_result_tibble(
         check = "hyp_weight_sum",
         passed = passed,
         message = msg
