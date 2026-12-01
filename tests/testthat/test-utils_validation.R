@@ -10,9 +10,9 @@ test_that("print_validation_status works", {
     )
 })
 
-test_that("check_result", {
+test_that("check_result_tibble", {
     expect_identical(
-        check_result(
+        check_result_tibble(
             check = c("a", "b", "c"),
             passed = c(TRUE, FALSE, FALSE),
             message = c("ok", "not ok", "another one bites the dust")
@@ -24,7 +24,7 @@ test_that("check_result", {
         )
     )
 
-    result <- check_result(
+    result <- check_result_tibble(
         check = "foo",
         passed = TRUE,
         message = "not ok"
