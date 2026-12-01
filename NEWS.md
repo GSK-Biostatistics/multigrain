@@ -8,6 +8,8 @@
 
 ## Minor improvements and bug fixes
 
+* `calc_power_pvals()` now validates `hyp_weight` and `trans_matrix` with an
+  optional `tolerance` (similar to `is_graph_valid()`).
 * `is_graph_valid()` now prints a detailed, per-check breakdown of why a
   graph is invalid (rather than a single warning), and errors (rather than
   warning and returning `FALSE`) when `hyp_weight` is not numeric or
