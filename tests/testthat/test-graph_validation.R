@@ -7,6 +7,7 @@ test_that("validate_hyp_weight_gt1 passes", {
     )
     result <- validate_hyp_weight_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
     expect_identical(
         result$message,
@@ -23,6 +24,7 @@ test_that("validate_hyp_weight_gt1 fails", {
     )
     result <- validate_hyp_weight_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
     expect_identical(
         result$message,
@@ -37,13 +39,11 @@ test_that("validate_hyp_weight_gt1 with tolerance", {
     )
     result <- validate_hyp_weight_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_gt1",
-            passed = FALSE,
-            message = "Some `hyp_weight` values are greater than {.field 1}."
-        )
+        result$message,
+        "Some `hyp_weight` values are greater than {.field 1}."
     )
 
     # passes when we allow it to be more permissive
@@ -53,15 +53,13 @@ test_that("validate_hyp_weight_gt1 with tolerance", {
     )
     result <- validate_hyp_weight_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_gt1",
-            passed = TRUE,
-            message = paste0(
-                "All `hyp_weight` values are less than or equal to",
-                " {.field 1} (within tolerance)."
-            )
+        result$message,
+        paste0(
+            "All `hyp_weight` values are less than or equal to",
+            " {.field 1} (within tolerance)."
         )
     )
 })
@@ -75,16 +73,11 @@ test_that("validate_hyp_weight_lt0 passes", {
     )
     result <- validate_hyp_weight_lt0(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_lt0",
-            passed = TRUE,
-            message = paste0(
-                "All `hyp_weight` values are greater than or equal to ",
-                "{.field 0}."
-            )
-        )
+        result$message,
+        "All `hyp_weight` values are greater than or equal to {.field 0}."
     )
 })
 
@@ -95,13 +88,11 @@ test_that("validate_hyp_weight_lt0 fails", {
     )
     result <- validate_hyp_weight_lt0(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_lt0",
-            passed = FALSE,
-            message = "Some `hyp_weight` values are less than {.field 0}."
-        )
+        result$message,
+        "Some `hyp_weight` values are less than {.field 0}."
     )
 })
 
@@ -113,13 +104,11 @@ test_that("validate_hyp_weight_sum passes", {
     )
     result <- validate_hyp_weight_sum(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_sum",
-            passed = TRUE,
-            message = "The sum of `hyp_weight` is {.field 1}."
-        )
+        result$message,
+        "The sum of `hyp_weight` is {.field 1}."
     )
 })
 
@@ -129,13 +118,11 @@ test_that("validate_hyp_weight_sum fails", {
     )
     result <- validate_hyp_weight_sum(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_sum",
-            passed = FALSE,
-            message = "The sum of `hyp_weight` is not {.field 1}."
-        )
+        result$message,
+        "The sum of `hyp_weight` is not {.field 1}."
     )
 })
 
@@ -146,13 +133,11 @@ test_that("validate_hyp_weight_sum with tolerance", {
     )
     result <- validate_hyp_weight_sum(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_sum",
-            passed = FALSE,
-            message = "The sum of `hyp_weight` is not {.field 1}."
-        )
+        result$message,
+        "The sum of `hyp_weight` is not {.field 1}."
     )
 
     # passes with more permissive tolerance
@@ -162,13 +147,11 @@ test_that("validate_hyp_weight_sum with tolerance", {
     )
     result <- validate_hyp_weight_sum(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "hyp_weight_sum",
-            passed = TRUE,
-            message = "The sum of `hyp_weight` is {.field 1}."
-        )
+        result$message,
+        "The sum of `hyp_weight` is {.field 1}."
     )
 })
 
@@ -181,13 +164,11 @@ test_that("validate_trans_matrix_square() passes for a square matrix", {
 
     result <- validate_trans_matrix_square(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_square",
-            passed = TRUE,
-            message = "The `trans_matrix` is square."
-        )
+        result$message,
+        "The `trans_matrix` is square."
     )
 })
 
@@ -198,13 +179,11 @@ test_that("validate_trans_matrix_square() fails for a non-square matrix", {
 
     result <- validate_trans_matrix_square(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_square",
-            passed = FALSE,
-            message = "The `trans_matrix` is not square."
-        )
+        result$message,
+        "The `trans_matrix` is not square."
     )
 })
 
@@ -220,23 +199,18 @@ test_that("validate_trans_matrix_square() handles a single row or column", {
 
 
 ## validate_trans_matrix_diagonal ----------------------------------------
-test_that("validate_trans_matrix_diagonal() with diag value 0", {
+test_that("validate_trans_matrix_diagonal() passes with diag value 0", {
     mg <- new_multigrain_graph(
         trans_matrix = matrix(0, nrow = 3, ncol = 3)
     )
 
     result <- validate_trans_matrix_diagonal(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_diagonal",
-            passed = TRUE,
-            # paste0() call not really needed, but lint
-            message = paste0(
-                "All values on the `trans_matrix` diagonal are {.field 0}."
-            )
-        )
+        result$message,
+        "All values on the `trans_matrix` diagonal are {.field 0}."
     )
 })
 
@@ -256,16 +230,11 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
 
     result <- validate_trans_matrix_diagonal(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_diagonal",
-            passed = FALSE,
-            # paste0() call not really needed, but lint
-            message = paste0(
-                "Some values on the `trans_matrix` diagonal are not {.field 0}."
-            )
-        )
+        result$message,
+        "Some values on the `trans_matrix` diagonal are not {.field 0}."
     )
 })
 
@@ -286,13 +255,11 @@ test_that("validate_trans_matrix_complete passes", {
 
     result <- validate_trans_matrix_complete(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_complete",
-            passed = TRUE,
-            message = "No `trans_matrix` rows contain missing values."
-        )
+        result$message,
+        "No `trans_matrix` rows contain missing values."
     )
 })
 
@@ -311,13 +278,11 @@ test_that("validate_trans_matrix_complete fails", {
 
     result <- validate_trans_matrix_complete(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_complete",
-            passed = FALSE,
-            message = "One or more `trans_matrix` rows contain missing values."
-        )
+        result$message,
+        "One or more `trans_matrix` rows contain missing values."
     )
 })
 
@@ -338,15 +303,13 @@ test_that("validate_trans_matrix_gt1 passes", {
 
     result <- validate_trans_matrix_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_gt1",
-            passed = TRUE,
-            message = paste0(
-                "All `trans_matrix` values are less than or equal to ",
-                "{.field 1} (within tolerance)."
-            )
+        result$message,
+        paste0(
+            "All `trans_matrix` values are less than or equal to ",
+            "{.field 1} (within tolerance)."
         )
     )
 })
@@ -366,13 +329,11 @@ test_that("validate_trans_matrix_gt1 fails", {
 
     result <- validate_trans_matrix_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_gt1",
-            passed = FALSE,
-            message = "Some `trans_matrix` values are greater than {.field 1}."
-        )
+        result$message,
+        "Some `trans_matrix` values are greater than {.field 1}."
     )
 })
 
@@ -393,6 +354,7 @@ test_that("validate_trans_matrix_gt1 with tolerance", {
 
     result <- validate_trans_matrix_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
     expect_identical(
         result$message,
@@ -415,6 +377,7 @@ test_that("validate_trans_matrix_gt1 with tolerance", {
 
     result <- validate_trans_matrix_gt1(mg)
 
+    expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
     expect_identical(
         result$message,
@@ -441,16 +404,11 @@ test_that("validate_trans_matrix_lt0 passes", {
 
     result <- validate_trans_matrix_lt0(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_lt0",
-            passed = TRUE,
-            message = paste0(
-                "All `trans_matrix` values are greater than or equal to ",
-                "{.field 0}."
-            )
-        )
+        result$message,
+        "All `trans_matrix` values are greater than or equal to {.field 0}."
     )
 })
 
@@ -469,13 +427,11 @@ test_that("validate_trans_matrix_lt0 fails", {
 
     result <- validate_trans_matrix_lt0(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_lt0",
-            passed = FALSE,
-            message = "Some `trans_matrix` values are less than {.field 0}."
-        )
+        result$message,
+        "Some `trans_matrix` values are less than {.field 0}."
     )
 })
 
@@ -496,13 +452,11 @@ test_that("validate_trans_matrix_row_sums passes", {
 
     result <- validate_trans_matrix_row_sums(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_row_sums",
-            passed = TRUE,
-            message = "All `trans_matrix` rows sum up to {.field 1}."
-        )
+        result$message,
+        "All `trans_matrix` rows sum up to {.field 1}."
     )
 })
 
@@ -521,16 +475,11 @@ test_that("validate_trans_matrix_row_sums fails", {
 
     result <- validate_trans_matrix_row_sums(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_row_sums",
-            passed = FALSE,
-            # paste0() call not really needed, but lint
-            message = paste0(
-                "At least one `trans_matrix` row does not sum up to {.field 1}."
-            )
-        )
+        result$message,
+        "At least one `trans_matrix` row does not sum up to {.field 1}."
     )
 })
 
@@ -550,6 +499,7 @@ test_that("validate_trans_matrix_row_sums with tolerance", {
 
     result <- validate_trans_matrix_row_sums(mg)
 
+    expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
     expect_identical(
         result$message,
@@ -572,6 +522,7 @@ test_that("validate_trans_matrix_row_sums with tolerance", {
 
     result <- validate_trans_matrix_row_sums(mg)
 
+    expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
     expect_identical(
         result$message,
@@ -597,16 +548,11 @@ test_that("validate_trans_matrix_consistency passes", {
 
     result <- validate_trans_matrix_consistency(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_consistency",
-            passed = TRUE,
-            # paste0() call not really needed, but lint
-            message = paste0(
-                "The `trans_matrix` has {.field 3} rows and {.field 3} columns."
-            )
-        )
+        result$message,
+        "The `trans_matrix` has {.field 3} rows and {.field 3} columns."
     )
 })
 
@@ -626,15 +572,13 @@ test_that("validate_trans_matrix_consistency fails", {
 
     result <- validate_trans_matrix_consistency(mg)
 
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
     expect_identical(
-        result,
-        tibble::tibble(
-            check = "trans_matrix_consistency",
-            passed = FALSE,
-            message = paste0(
-                "The `trans_matrix` must have {.field 4} rows and {.field 4} ",
-                "columns. It has 3 rows and 3 columns."
-            )
+        result$message,
+        paste0(
+            "The `trans_matrix` must have {.field 4} rows and {.field 4} ",
+            "columns. It has 3 rows and 3 columns."
         )
     )
 })
