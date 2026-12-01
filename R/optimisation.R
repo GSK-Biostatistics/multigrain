@@ -323,7 +323,7 @@ graph_optimise <- function(
     sol_graph <- multigrain_graph(
         hyp_weight = sol$hyp_weight,
         trans_matrix = sol$trans_matrix,
-        # TODO tolerance = ?,
+        # TODO tolerance = ? we should probably extract it from the constraint
         error_on_fail = FALSE
         # TODO verbosity should probably remain switched off
     )
@@ -454,7 +454,7 @@ graph_optimise <- function(
     sol_graph <- multigrain_graph(
         hyp_weight = sol$hyp_weight,
         trans_matrix = sol$trans_matrix,
-        # TODO tolerance = ?,
+        # TODO tolerance = ? we should probably extract it from the constraint
         error_on_fail = FALSE
         # TODO verbosity should probably remain switched off
     )
