@@ -40,8 +40,8 @@ multigrain_graph <- function(
     check_double(hyp_weight)
     check_double_matrix(trans_matrix)
     rlang::check_number_decimal(tolerance, min = 0)
-    check_logical(sum_to_one_constraint)
-    check_logical(error_on_fail)
+    check_logical(sum_to_one_constraint, allow_na = FALSE)
+    check_logical(error_on_fail, allow_na = FALSE)
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
     validate_multigrain_graph(
