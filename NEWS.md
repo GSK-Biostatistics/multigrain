@@ -8,6 +8,10 @@
 
 ## Minor improvements and bug fixes
 
+* `is_graph_valid()` now prints a detailed, per-check breakdown of why a
+  graph is invalid (rather than a single warning), and errors (rather than
+  warning and returning `FALSE`) when `hyp_weight` is not numeric or
+  `trans_matrix` is not a double matrix.
 * The graphical shortcut used to score candidate graphs (in `graph_optimise()`,
   `calc_power_pvals()` and pruning) now pre-computes the local critical values
   for every intersection once per graph and looks them up in each simulated
