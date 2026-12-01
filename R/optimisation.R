@@ -339,12 +339,17 @@ graph_optimise <- function(
             )
         }
 
+        # TODO issue with `calc_power_pvals()`: it basically re-validates with a
+        # tighter tolerance as it is not aware of the `graph_constraint`
+        # tolerance (but `multigrain_graph` is)
         ga_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_global samples
             hyp_weight = sol$hyp_weight,
             trans_matrix = sol$trans_matrix,
             alpha = alpha,
-            custom_power = list(trial_success = trial_success)
+            custom_power = list(
+                trial_success = trial_success
+            )
         )
 
         rej_mat <- graph_shortcut(
@@ -475,7 +480,9 @@ graph_optimise <- function(
             hyp_weight = sol$hyp_weight,
             trans_matrix = sol$trans_matrix,
             alpha = alpha,
-            custom_power = list(trial_success = trial_success)
+            custom_power = list(
+                trial_success = trial_success
+            )
         )
 
         rej_mat <- graph_shortcut(
