@@ -224,8 +224,6 @@ release?
 [`trial_success()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/trial_success.md)
 vignette
 
-pkgdown website preview for PRs
-
 Add a non-technical introduction to the logic / business need / approach
 behind {multigrain}
 
@@ -275,6 +273,10 @@ move the following functions and their tests to `R/graph_optimal` and
 add a `multigrain_graph_optimal` constructor.
 
 ~~This task has been declined~~ (declined)
+
+## Documentation
+
+pkgdown website preview for PRs
 
 ## Documentation for OSS release
 
