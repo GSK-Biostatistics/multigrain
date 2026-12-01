@@ -22,24 +22,26 @@ test_that("trans_matrix must be a matrix", {
     hyp_weight <- c(10.5, 0.5)
     not_a_matrix <- c(1, 0, 0, 1)
 
-    expect_warning(
+    expect_error(
         is_graph_valid(hyp_weight, not_a_matrix),
-        regexp = "not a matrix"
+        "`trans_matrix` must be a double matrix, not a double vector.",
+        fixed = TRUE
     )
-    expect_false(is_graph_valid(hyp_weight, not_a_matrix)) |>
-        suppressWarnings()
 })
 
 test_that("trans_matrix must be square", {
     hyp_weight <- c(0.5, 0.5)
     trans_matrix <- matrix(0, nrow = 2, ncol = 3)
 
-    expect_warning(
-        is_graph_valid(hyp_weight, trans_matrix),
-        regexp = "not a square"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight,
+            trans_matrix,
+            verbose = "detail"
+        )
     )
-    expect_false(is_graph_valid(hyp_weight, trans_matrix)) |>
-        suppressWarnings()
+
+    expect_false(is_graph_valid(hyp_weight, trans_matrix))
 })
 
 test_that("hyp_weight length must match matrix dimension", {
@@ -50,12 +52,15 @@ test_that("hyp_weight length must match matrix dimension", {
         byrow = TRUE
     )
 
-    expect_warning(
-        is_graph_valid(hyp_weight, trans_matrix),
-        regexp = "Length of `hyp_weight`"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight,
+            trans_matrix,
+            verbose = "detail"
+        )
     )
-    expect_false(is_graph_valid(hyp_weight, trans_matrix)) |>
-        suppressWarnings()
+
+    expect_false(is_graph_valid(hyp_weight, trans_matrix))
 })
 
 test_that("diagonal entries of trans_matrix must be zero", {
@@ -69,12 +74,15 @@ test_that("diagonal entries of trans_matrix must be zero", {
         byrow = TRUE
     )
 
-    expect_warning(
-        is_graph_valid(hyp_weight, trans_matrix),
-        regexp = "Diagonals of `trans_matrix` are not all zero"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight,
+            trans_matrix,
+            verbose = "detail"
+        )
     )
-    expect_false(is_graph_valid(hyp_weight, trans_matrix)) |>
-        suppressWarnings()
+
+    expect_false(is_graph_valid(hyp_weight, trans_matrix))
 })
 
 test_that("hyp_weight elements must lie in [0, 1]", {
@@ -88,12 +96,15 @@ test_that("hyp_weight elements must lie in [0, 1]", {
         byrow = TRUE
     )
 
-    expect_warning(
-        is_graph_valid(hyp_weight, trans_matrix),
-        regexp = "hyp_weight.*outside the interval \\[0, 1\\]"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight,
+            trans_matrix,
+            verbose = "detail"
+        )
     )
-    expect_false(is_graph_valid(hyp_weight, trans_matrix)) |>
-        suppressWarnings()
+
+    expect_false(is_graph_valid(hyp_weight, trans_matrix))
 })
 
 
@@ -108,12 +119,15 @@ test_that("trans_matrix elements must lie in [0, 1]", {
         byrow = TRUE
     )
 
-    expect_warning(
-        is_graph_valid(hyp_weight, trans_matrix),
-        regexp = "trans_matrix.*outside the interval \\[0, 1\\]"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight,
+            trans_matrix,
+            verbose = "detail"
+        )
     )
-    expect_false(is_graph_valid(hyp_weight, trans_matrix)) |>
-        suppressWarnings()
+
+    expect_false(is_graph_valid(hyp_weight, trans_matrix))
 })
 
 
@@ -128,12 +142,15 @@ test_that("hyp_weight must sum to 1 within tolerance", {
         byrow = TRUE
     )
 
-    expect_warning(
-        is_graph_valid(hyp_weight_bad, trans_matrix),
-        regexp = "`hyp_weight` does not sum to 1"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight_bad,
+            trans_matrix,
+            verbose = "detail"
+        )
     )
-    expect_false(is_graph_valid(hyp_weight_bad, trans_matrix)) |>
-        suppressWarnings()
+
+    expect_false(is_graph_valid(hyp_weight_bad, trans_matrix))
 })
 
 test_that("row sums must be 1 when sum_to_one_constraint = TRUE", {
@@ -147,18 +164,22 @@ test_that("row sums must be 1 when sum_to_one_constraint = TRUE", {
         byrow = TRUE
     )
 
-    expect_warning(
-        is_graph_valid(hyp_weight, trans_matrix, sum_to_one_constraint = TRUE),
-        regexp = "rows of `trans_matrix` do not sum to 1"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight,
+            trans_matrix,
+            sum_to_one_constraint = TRUE,
+            verbose = "detail"
+        )
     )
+
     expect_false(
         is_graph_valid(
             hyp_weight,
             trans_matrix,
             sum_to_one_constraint = TRUE
         )
-    ) |>
-        suppressWarnings()
+    )
 })
 
 
@@ -195,18 +216,22 @@ test_that("works for a valid fixed-sequence style graph", {
         is_graph_valid(hyp_weight, trans_matrix, sum_to_one_constraint = FALSE)
     )
 
-    expect_warning(
-        is_graph_valid(hyp_weight, trans_matrix, sum_to_one_constraint = TRUE),
-        regexp = "rows of `trans_matrix` do not sum to 1"
+    expect_snapshot(
+        is_graph_valid(
+            hyp_weight,
+            trans_matrix,
+            sum_to_one_constraint = TRUE,
+            verbose = "detail"
+        )
     )
+
     expect_false(
         is_graph_valid(
             hyp_weight,
             trans_matrix,
             sum_to_one_constraint = TRUE
         )
-    ) |>
-        suppressWarnings()
+    )
 })
 
 

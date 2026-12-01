@@ -89,6 +89,14 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #'   default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)` (the
 #'   standard R definition of  "practically equal", as used by
 #'   [base::all.equal()]).
+#' @param verbose An optional string controlling verbosity (`"detail"` >
+#'   `"info"` > `"silent"`). Verbosity can also be set at package level with the
+#'   `multigrain.verbosity` option (see [multigrain_verbosity()]):
+#'     * `"info"`: similar to `"silent"` in this case, no information regarding
+#'     the graph validation will be shown.
+#'     * `"detail"`: will information about the steps of the graph validation.
+#'     * `"silent"` (default): no information about graph validation is
+#'     printed to the console. Errors and warnings are still thrown normally.
 #'
 #' @returns A logical value: `TRUE` if the graph is valid, otherwise `FALSE`.
 #' The function issues warnings if any of the validity checks fail.
@@ -127,84 +135,24 @@ is_graph_valid <- function(
     hyp_weight,
     trans_matrix,
     sum_to_one_constraint = TRUE,
-    tolerance = sqrt(.Machine$double.eps)
+    tolerance = sqrt(.Machine$double.eps),
+    verbose = "silent"
 ) {
-    check_logical(sum_to_one_constraint)
+    check_double(hyp_weight)
+    check_double_matrix(trans_matrix)
+    check_logical(sum_to_one_constraint, allow_na = FALSE)
     rlang::check_number_decimal(tolerance, min = 0)
 
-    # Check if the matrix is square
-    if (!is.matrix(trans_matrix)) {
-        warning(
-            "trans_matrix is not a matrix.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-    if (nrow(trans_matrix) != ncol(trans_matrix)) {
-        warning(
-            "`trans_matrix` is not a square matrix.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
+    mg <- multigrain_graph(
+        hyp_weight = hyp_weight,
+        trans_matrix = trans_matrix,
+        sum_to_one_constraint = sum_to_one_constraint,
+        tolerance = tolerance,
+        error_on_fail = FALSE,
+        verbose = verbose
+    )
 
-    # Check if the length of the weight vector matches the matrix dimensions
-    if (length(hyp_weight) != nrow(trans_matrix)) {
-        warning(
-            "Length of `hyp_weight` does not match the dimensions of `trans_matrix`.", # nolint
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    # Check if matrix diagonals are all 0
-    if (any(diag(trans_matrix) != 0)) {
-        warning(
-            "Diagonals of `trans_matrix` are not all zero.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    # Check if all elements of the weight vector are in [0, 1]
-    if (any(hyp_weight < 0 | hyp_weight > 1)) {
-        warning(
-            "`hyp_weight` contains elements outside the interval [0, 1].",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    # Check if all elements of the matrix are in [0, 1]
-    if (any(trans_matrix < 0 | trans_matrix > 1)) {
-        warning(
-            "`trans_matrix` contains elements outside the interval [0, 1].",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    s <- sum(hyp_weight)
-    if (is.na(s) || abs(s - 1) > tolerance) {
-        warning(
-            "`hyp_weight` does not sum to 1 within tolerance.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    if (sum_to_one_constraint) {
-        row_sums <- rowSums(trans_matrix)
-        if (anyNA(row_sums) || any(abs(row_sums - 1) > tolerance)) {
-            warning(
-                "One or more rows of `trans_matrix` do not sum to 1 within tolerance.", # nolint: line_length_linter
-                call. = FALSE
-            )
-            return(FALSE)
-        }
-    }
-
-    TRUE
+    is_valid_multigrain_graph(mg)
 }
 
 

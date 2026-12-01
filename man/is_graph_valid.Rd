@@ -8,7 +8,8 @@ is_graph_valid(
   hyp_weight,
   trans_matrix,
   sum_to_one_constraint = TRUE,
-  tolerance = sqrt(.Machine$double.eps)
+  tolerance = sqrt(.Machine$double.eps),
+  verbose = "silent"
 )
 }
 \arguments{
@@ -29,6 +30,17 @@ constraints of the hypothesis weights and transition matrix rows. The
 default value is close to \code{1.5e-8} - i.e. \code{sqrt(.Machine$double.eps)} (the
 standard R definition of  "practically equal", as used by
 \code{\link[base:all.equal]{base::all.equal()}}).}
+
+\item{verbose}{An optional string controlling verbosity (\code{"detail"} >
+\code{"info"} > \code{"silent"}). Verbosity can also be set at package level with the
+\code{multigrain.verbosity} option (see \code{\link[=multigrain_verbosity]{multigrain_verbosity()}}):
+\itemize{
+\item \code{"info"}: similar to \code{"silent"} in this case, no information regarding
+the graph validation will be shown.
+\item \code{"detail"}: will information about the steps of the graph validation.
+\item \code{"silent"} (default): no information about graph validation is
+printed to the console. Errors and warnings are still thrown normally.
+}}
 }
 \value{
 A logical value: \code{TRUE} if the graph is valid, otherwise \code{FALSE}.
