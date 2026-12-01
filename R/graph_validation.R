@@ -29,13 +29,15 @@ validate_multigrain_graph <- function(
     status <- purrr::list_rbind(checks)
 
     attr(x, "validation_status") <- status
-    attr(x, "valid") <- all(status$passed)
+
+    valid_graph <- all(status$passed)
+    attr(x, "valid") <- valid_graph
 
     if (verbose == "detail") {
         print_validation_status(status)
     }
 
-    if (error_on_fail && !attr(x, "valid")) {
+    if (error_on_fail && !valid_graph) {
         failed_messages <- status |>
             dplyr::filter(!.data$passed) |>
             dplyr::pull(message)
@@ -66,8 +68,7 @@ validate_hyp_weight_gt1 <- function(x) {
     tolerance <- graph_get_tolerance(x)
 
     # TODO decide if we want comparison with or without tolerance here
-    # TODO if we do want with tolerance, ensure we test with different tolerance
-    # values
+    # TODO if we do want with tolerance, ensure we test with different values
     failed <- any(hw - 1 > tolerance)
 
     if (failed) {
@@ -108,7 +109,7 @@ validate_hyp_weight_lt0 <- function(x) {
     )
 }
 
-# TODO do we guard this behind some_to_one_constraint?
+# TODO do we guard this behind some_to_one_constraint too?
 validate_hyp_weight_sum <- function(x) {
     hw <- x$hyp_weight
     # TODO do we want a check with tolerance?
