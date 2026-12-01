@@ -70,14 +70,9 @@ validate_hyp_weight_gt1 <- function(x) {
     failed <- any(hw - 1 > tolerance)
 
     if (failed) {
-        msg <- glue::glue(
-            "Some `hyp_weight` values are greater than {{.field 1}}."
-        )
+        msg <- "Some `hyp_weight` values are greater than {.field 1}."
     } else {
-        msg <- glue::glue(
-            "All `hyp_weight` values are less than or equal to {{.field 1}} \\
-            (within tolerance)."
-        )
+        msg <- "All `hyp_weight` values are less than or equal to {.field 1}."
     }
 
     check_result(
@@ -93,9 +88,7 @@ validate_hyp_weight_lt0 <- function(x) {
     passed <- all(hw >= 0)
 
     if (passed) {
-        msg <- glue::glue(
-            "All `hyp_weight` values are greater than or equal to {{.field 0}}."
-        )
+        msg <- "All `hyp_weight` values are greater than or equal to {.field 0}."
     } else {
         msg <- "Some `hyp_weight` values are less than {.field 0}."
     }
@@ -187,10 +180,7 @@ validate_trans_matrix_gt1 <- function(x) {
     if (failed) {
         msg <- "Some `trans_matrix` values are greater than {.field 1}."
     } else {
-        msg <- glue::glue(
-            "All `trans_matrix` values are less than or equal to {{.field 1}} \\
-            (within tolerance)."
-        )
+        msg <- "All `trans_matrix` values are less than or equal to {.field 1}."
     }
 
     check_result(
@@ -206,8 +196,7 @@ validate_trans_matrix_lt0 <- function(x) {
     passed <- all(tm >= 0)
 
     if (passed) {
-        msg <-
-            "All `trans_matrix` values are greater than or equal to {.field 0}."
+        msg <- "All `trans_matrix` values are greater than or equal to {.field 0}."
     } else {
         msg <- "Some `trans_matrix` values are less than {.field 0}."
     }
@@ -225,10 +214,11 @@ validate_trans_matrix_row_sums <- function(x) {
 
     row_sums <- rowSums(trans_matrix)
     passed <- isTRUE(check_equal(row_sums, 1, tolerance))
-    msg <- if (passed) {
-        "All `trans_matrix` rows sum up to {.field 1}."
+
+    if (passed) {
+        msg <- "All `trans_matrix` rows sum up to {.field 1}."
     } else {
-        "At least one `trans_matrix` row does not sum up to {.field 1}."
+        msg <- "At least one `trans_matrix` row does not sum up to {.field 1}."
     }
 
     check_result(
@@ -247,14 +237,14 @@ validate_tm_consistency <- function(x) {
 
     passed <- tm_dims[1] == m && tm_dims[2] == m
 
-    msg <- if (passed) {
-        glue::glue(
+    if (passed) {
+        msg <- glue::glue(
             # doubling the delimiter - `{` or `}` - escapes it
             "The `trans_matrix` has {{.field {m}}} rows and {{.field {m}}} \\
             columns."
         )
     } else {
-        glue::glue(
+        msg <- glue::glue(
             "The `trans_matrix` must have {{.field {m}}} rows and \\
             {{.field {m}}} columns. It has {cli::col_red(tm_dims[1])} rows \\
             and {cli::col_red(tm_dims[2])} columns."

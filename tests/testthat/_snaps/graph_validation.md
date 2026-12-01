@@ -5,14 +5,14 @@
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 0), nrow = 3, byrow = TRUE)),
       verbose = "detail")
     Message
-      v All `hyp_weight` values are less than or equal to 1 (within tolerance).
+      v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
       v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
-      v All `trans_matrix` values are less than or equal to 1 (within tolerance).
+      v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       v All `trans_matrix` rows sum up to 1.
     Output
@@ -63,7 +63,7 @@
         0.1), trans_matrix = matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 0.9, -0.1, 0), nrow = 3,
       byrow = TRUE)), verbose = "detail")
     Message
-      v All `hyp_weight` values are less than or equal to 1 (within tolerance).
+      v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       x The sum of `hyp_weight` is not 1.
       v The `trans_matrix` is square.
@@ -89,14 +89,14 @@
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0, 0), nrow = 3, byrow = TRUE)),
       sum_to_one_constraint = FALSE, verbose = "detail")
     Message
-      v All `hyp_weight` values are less than or equal to 1 (within tolerance).
+      v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
       v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
-      v All `trans_matrix` values are less than or equal to 1 (within tolerance).
+      v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
     Output
       <multigrain_graph>
@@ -116,14 +116,14 @@
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0, 0), nrow = 3, byrow = TRUE)),
       sum_to_one_constraint = TRUE, verbose = "detail")
     Message
-      v All `hyp_weight` values are less than or equal to 1 (within tolerance).
+      v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
       v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
-      v All `trans_matrix` values are less than or equal to 1 (within tolerance).
+      v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x At least one `trans_matrix` row does not sum up to 1.
     Condition
@@ -136,14 +136,14 @@
     Code
       validate_multigrain_graph(mg, verbose = "detail")
     Message
-      v All `hyp_weight` values are less than or equal to 1 (within tolerance).
+      v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
       v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
-      v All `trans_matrix` values are less than or equal to 1 (within tolerance).
+      v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x At least one `trans_matrix` row does not sum up to 1.
     Condition
@@ -156,14 +156,14 @@
     Code
       validate_multigrain_graph(mg, verbose = "detail", error_on_fail = FALSE)
     Message
-      v All `hyp_weight` values are less than or equal to 1 (within tolerance).
+      v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
       v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
-      v All `trans_matrix` values are less than or equal to 1 (within tolerance).
+      v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x At least one `trans_matrix` row does not sum up to 1.
     Output
