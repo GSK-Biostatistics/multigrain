@@ -26,17 +26,18 @@ print_validation_status <- function(status) {
 
 #' Build a tibble of check results
 #'
-#' @param check (string) check name
-#' @param passed (boolean) whether the check passed or failed
-#' @param message (string) message to display in the console
+#' @param check The name of the check as a character
+#' @param passed Has the check passed (`TRUE`) or failed (`FALSE`)
+#' @param message The console message
 #'
-#' @return A`tibble` with 3 columns: `check`, `passed`, and `message`.
+#' @return A`tibble` with the 3 inputs (`check`, `passed`, and `message`) as
+#' columns.
 #'
 #' @noRd
 check_result_tibble <- function(check, passed, message) {
     tibble::tibble(
         check = check,
         passed = passed,
-        message = message
+        message = as.character(message)
     )
 }
