@@ -3,6 +3,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -19,6 +20,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -35,6 +37,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -51,6 +54,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -67,6 +71,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix)
     Message
+      v `hyp_weight` does not contain missing values.
       x Some `hyp_weight` values are greater than 1.
       x Some `hyp_weight` values are less than 0.
       v The sum of `hyp_weight` is 1.
@@ -83,6 +88,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -99,6 +105,7 @@
     Code
       valid <- is_graph_valid(hyp_weight_bad, trans_matrix)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       x The sum of `hyp_weight` is not 1.
@@ -115,6 +122,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix, sum_to_one_constraint = TRUE)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -131,6 +139,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix, sum_to_one_constraint = FALSE)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -146,6 +155,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix, sum_to_one_constraint = FALSE)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -161,6 +171,7 @@
     Code
       valid <- is_graph_valid(hyp_weight, trans_matrix, sum_to_one_constraint = TRUE)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.

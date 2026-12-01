@@ -1,6 +1,37 @@
 # individual validators --------------------------------------------------
 
+## validate_hyp_weight_complete ------------------------------------------
+
+test_that("validate_hyp_weight_complete passes", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 0)
+    )
+    result <- validate_hyp_weight_complete(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "{.arg hyp_weight} does not contain missing values."
+    )
+})
+
+test_that("validate_hyp_weight_complete fails", {
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 0, NA)
+    )
+    result <- validate_hyp_weight_complete(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "{.arg hyp_weight} contains missing values."
+    )
+})
+
 ## validate_hyp_weight_gt1 -----------------------------------------------
+
 test_that("validate_hyp_weight_gt1 passes", {
     mg <- new_multigrain_graph(
         hyp_weight = c(0, 0, 0)
@@ -26,6 +57,22 @@ test_that("validate_hyp_weight_gt1 fails", {
     expect_identical(
         result$message,
         "Some {.arg hyp_weight} values are greater than {.field 1}."
+    )
+})
+
+test_that("validate_hyp_weight_gt1 with NAs passes", {
+    # NAs are out-of-scope for this check - they are handled by
+    # `validate_hyp_weight_complete()`
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 0, NA)
+    )
+    result <- validate_hyp_weight_gt1(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_weight} values are less than or equal to {.field 1}."
     )
 })
 
@@ -75,6 +122,21 @@ test_that("validate_hyp_weight_lt0 passes", {
     )
 })
 
+test_that("validate_hyp_weight_lt0 passes with NAs", {
+    # NAs are out-of-scope for this check - they are handled by
+    # `validate_hyp_weight_complete()`
+    mg <- new_multigrain_graph(
+        hyp_weight = c(0, 0, 0, NA)
+    )
+    result <- validate_hyp_weight_lt0(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_weight} values are greater than or equal to {.field 0}."
+    )
+})
 
 test_that("validate_hyp_weight_lt0 fails", {
     mg <- new_multigrain_graph(
@@ -232,6 +294,28 @@ test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
     )
 })
 
+test_that("validate_trans_matrix_diagonal() with NAs on the diagonal fails", {
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 0,
+                0, 0, 0,
+                0, 0, NA
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_diagonal(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
+    )
+})
 
 ## validate_trans_matrix_complete ----------------------------------------
 test_that("validate_trans_matrix_complete passes", {
@@ -288,6 +372,31 @@ test_that("validate_trans_matrix_gt1 passes", {
             c(
                 0, 0, 1,
                 0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_gt1(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg trans_matrix} values are less than or equal to {.field 1}."
+    )
+})
+
+test_that("validate_trans_matrix_gt1 passes with NAs", {
+    # NAs are out-of-scope for this check - they are handled by
+    # `validate_trans_matrix_complete()`
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, NA,
                 0.9, 0.1, 0
             ),
             nrow = 3,
@@ -383,6 +492,34 @@ test_that("validate_trans_matrix_lt0 passes", {
             c(
                 0, 0, 1,
                 0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    result <- validate_trans_matrix_lt0(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        paste0(
+            "All {.arg trans_matrix} values are greater than or equal to",
+            " {.field 0}."
+        )
+    )
+})
+
+test_that("validate_trans_matrix_lt0 passes with NAs", {
+    # NAs are out-of-scope for this check - they are handled by
+    # `validate_trans_matrix_complete()`
+    mg <- new_multigrain_graph(
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, NA,
                 0.9, 0.1, 0
             ),
             nrow = 3,

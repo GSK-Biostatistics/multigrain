@@ -8,6 +8,7 @@ validate_multigrain_graph <- function(
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
     checks <- list(
+        hyp_weight_complete = validate_hyp_weight_complete(x),
         hyp_weight_gt1 = validate_hyp_weight_gt1(x),
         hyp_weight_lt0 = validate_hyp_weight_lt0(x),
         hyp_weight_sum = validate_hyp_weight_sum(x),
@@ -63,11 +64,28 @@ is_valid_multigrain_graph <- function(x) {
 
 
 # hyp_weight validation --------------------------------------------------
+validate_hyp_weight_complete <- function(x) {
+    hw <- x$hyp_weight
+
+    passed <- !anyNA(hw)
+    if (passed) {
+        msg <- "{.arg hyp_weight} does not contain missing values."
+    } else {
+        msg <- "{.arg hyp_weight} contains missing values."
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_complete",
+        passed = passed,
+        message = msg
+    )
+}
+
 validate_hyp_weight_gt1 <- function(x) {
     hw <- x$hyp_weight
     tolerance <- graph_get_tolerance(x)
 
-    failed <- any(hw - 1 > tolerance)
+    failed <- any(hw - 1 > tolerance, na.rm = TRUE)
 
     if (failed) {
         msg <- "Some {.arg hyp_weight} values are greater than {.field 1}."
@@ -88,7 +106,7 @@ validate_hyp_weight_gt1 <- function(x) {
 validate_hyp_weight_lt0 <- function(x) {
     hw <- x$hyp_weight
 
-    passed <- all(hw >= 0)
+    passed <- all(hw >= 0, na.rm = TRUE)
 
     if (passed) {
         msg <- glue::glue(
@@ -146,7 +164,7 @@ validate_trans_matrix_diagonal <- function(x) {
     trans_matrix <- x$trans_matrix
 
     diagonal <- diag(trans_matrix)
-    passed <- !any(diagonal != 0)
+    passed <- all(diagonal == 0, na.rm = TRUE) && !anyNA(diagonal)
     if (passed) {
         msg <- "All values on the {.arg trans_matrix} diagonal are {.field 0}."
     } else {
@@ -185,7 +203,7 @@ validate_trans_matrix_gt1 <- function(x) {
     tm <- x$trans_matrix
     tolerance <- graph_get_tolerance(x)
 
-    failed <- any(tm - 1 > tolerance)
+    failed <- any(tm - 1 > tolerance, na.rm = TRUE)
 
     if (failed) {
         msg <- "Some {.arg trans_matrix} values are greater than {.field 1}."
@@ -206,7 +224,7 @@ validate_trans_matrix_gt1 <- function(x) {
 validate_trans_matrix_lt0 <- function(x) {
     tm <- x$trans_matrix
 
-    passed <- all(tm >= 0)
+    passed <- all(tm >= 0, na.rm = TRUE)
 
     if (passed) {
         msg <- glue::glue(

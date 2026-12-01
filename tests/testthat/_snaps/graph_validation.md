@@ -5,6 +5,7 @@
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 0), nrow = 3, byrow = TRUE)),
       verbose = "detail")
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -63,6 +64,7 @@
         0.1), trans_matrix = matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 0.9, -0.1, 0), nrow = 3,
       byrow = TRUE)), verbose = "detail")
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       x The sum of `hyp_weight` is not 1.
@@ -89,6 +91,7 @@
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0, 0), nrow = 3, byrow = TRUE)),
       sum_to_one_constraint = FALSE, verbose = "detail")
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -116,6 +119,7 @@
       trans_matrix = matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0, 0), nrow = 3, byrow = TRUE)),
       sum_to_one_constraint = TRUE, verbose = "detail")
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -136,6 +140,7 @@
     Code
       validate_multigrain_graph(mg, verbose = "detail")
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
@@ -156,6 +161,7 @@
     Code
       validate_multigrain_graph(mg, verbose = "detail", error_on_fail = FALSE)
     Message
+      v `hyp_weight` does not contain missing values.
       v All `hyp_weight` values are less than or equal to 1.
       v All `hyp_weight` values are greater than or equal to 0.
       v The sum of `hyp_weight` is 1.
