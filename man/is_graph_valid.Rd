@@ -9,7 +9,7 @@ is_graph_valid(
   trans_matrix,
   sum_to_one_constraint = TRUE,
   tolerance = sqrt(.Machine$double.eps),
-  verbose = multigrain_verbosity()
+  verbose = "silent"
 )
 }
 \arguments{
@@ -26,20 +26,20 @@ where both the transition matrix rows are not constrained to sum-to-one,
 for example in a fixed sequence. Defaults to \code{TRUE}.}
 
 \item{tolerance}{numeric >= 0. The tolerance when evaluating the sum-to-one
-and upper-bound constraints of the hypothesis weights and transition
-matrix rows. The default value is close to \code{1.5e-8} - i.e.
-\code{sqrt(.Machine$double.eps)} (the standard R definition of
-"practically equal", as used by \code{\link[base:all.equal]{base::all.equal()}}).}
+constraints of the hypothesis weights and transition matrix rows. The
+default value is close to \code{1.5e-8} - i.e. \code{sqrt(.Machine$double.eps)} (the
+standard R definition of  "practically equal", as used by
+\code{\link[base:all.equal]{base::all.equal()}}).}
 
 \item{verbose}{An optional string controlling verbosity (\code{"detail"} >
 \code{"info"} > \code{"silent"}). Verbosity can also be set at package level with the
 \code{multigrain.verbosity} option (see \code{\link[=multigrain_verbosity]{multigrain_verbosity()}}):
 \itemize{
-\item \code{"info"} (default): for this function it has the same effect as
-\code{"silent"} (no information about the granular checks is printed).
-\item \code{"detail"}: will show detail information about individual checks.
-\item \code{"silent"}: no information about the granular checks is printed to the
-console.
+\item \code{"info"}: similar to \code{"silent"} in this case, no information regarding
+the graph validation will be shown.
+\item \code{"detail"}: will information about the steps of the graph validation.
+\item \code{"silent"} (default): no information about graph validation is
+printed to the console. Errors and warnings are still thrown normally.
 }}
 }
 \value{
