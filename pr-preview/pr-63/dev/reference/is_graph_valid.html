@@ -105,20 +105,21 @@ standard R definition of  "practically equal", as used by
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A logical value: <code>TRUE</code> if the graph is valid, otherwise <code>FALSE</code>.
-The function issues warnings if any of the validity checks fail.</p>
+A message is issued for each validity check (indicating whether it passed or
+failed).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The function performs the following checks to determine graph validity:</p><ul><li><p><code>trans_matrix</code> is a square matrix.</p></li>
-<li><p>the length of <code>hyp_weight</code> matches the number of rows and columns in
-<code>trans_matrix</code>.</p></li>
-<li><p>all diagonal elements of <code>trans_matrix</code> are 0.</p></li>
+    <p>The function performs the following checks to determine graph validity:</p><ul><li><p>both <code>hyp_weight</code> and <code>trans_matrix</code> are complete (they do not contain
+any missing values).</p></li>
 <li><p>all elements of <code>hyp_weight</code> and <code>trans_matrix</code> lie in the interval
 [0, 1].</p></li>
 <li><p>the sum of <code>hyp_weight</code> equals 1.</p></li>
+<li><p><code>trans_matrix</code> is a square matrix.</p></li>
+<li><p>the dimensions of <code>trans_matrix</code> match the length of <code>hyp_weight</code>.</p></li>
+<li><p>all diagonal elements of <code>trans_matrix</code> are 0.</p></li>
 <li><p>each row of <code>trans_matrix</code> sums to 1.</p></li>
-</ul><p>If any of these conditions are not satisfied, the function returns <code>FALSE</code>
-and issues the corresponding warning message.</p>
+</ul><p>If any of these conditions are not satisfied, the function returns <code>FALSE</code>.</p>
     </div>
 
     <div class="section level2">
