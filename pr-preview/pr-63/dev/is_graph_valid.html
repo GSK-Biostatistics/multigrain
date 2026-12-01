@@ -69,7 +69,7 @@
 <ul><li>because we do not, the validation runs twice (not a huge cost)</li>
 </ul></li>
 <li>should we always compare sums to 1 with <code>tolerance</code>?</li>
-<li>should <code>sum_to_one_constraint</code> apply to both <code>hyp_weight</code> and <code>trans_matrix</code> or only to <code>trans_matrix</code> (current behaviour)?</li>
+<li>should <code>sum_to_one_constraint</code> apply to both <code>hyp_weight</code> and <code>trans_matrix</code> or only to <code>trans_matrix</code> (current behaviour)? stick with current behaviour (does not apply to hyp_weight)</li>
 <li>should we always use the <code>graph_constraint</code> tolerance when calling the constructor internally?</li>
 <li>should we make some of the validation functions generic (and apply them to both <code>trans_matrix</code> and <code>trans_constraint</code>)?</li>
 <li>should we take the same approach with <code>graph_constraint</code>?
@@ -85,7 +85,10 @@
 </ul></li>
 <li>still TODO:
 <ul><li>review the cli messaging. Should we refer to it as <code>trans_matrix</code> or should we call it <code>transition matrix</code>. In the past we used <code>transition matrix</code> and <code>transition matrix constraint</code> to refer to <code>trans_constraint</code> - we should probably revisit those and make them all <code>transition matrix constraint</code>.</li>
+<li>remove <code><a href="reference/is_graph_valid.html">is_graph_valid()</a></code> and its unit tests</li>
+<li>names = transition matrix / transition weight constraint matrix</li>
 </ul></li>
+<li>can we end up with contradictions in tolerance?</li>
 </ul></main></div>
 
 

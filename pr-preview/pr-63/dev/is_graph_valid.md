@@ -46,7 +46,8 @@ To decide:
   - because we do not, the validation runs twice (not a huge cost)
 - should we always compare sums to 1 with `tolerance`?
 - should `sum_to_one_constraint` apply to both `hyp_weight` and
-  `trans_matrix` or only to `trans_matrix` (current behaviour)?
+  `trans_matrix` or only to `trans_matrix` (current behaviour)? stick
+  with current behaviour (does not apply to hyp_weight)
 - should we always use the `graph_constraint` tolerance when calling the
   constructor internally?
 - should we make some of the validation functions generic (and apply
@@ -66,3 +67,8 @@ To decide:
     `transition matrix` and `transition matrix constraint` to refer to
     `trans_constraint` - we should probably revisit those and make them
     all `transition matrix constraint`.
+  - remove
+    [`is_graph_valid()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/is_graph_valid.md)
+    and its unit tests
+  - names = transition matrix / transition weight constraint matrix
+- can we end up with contradictions in tolerance?
