@@ -38,3 +38,5 @@ To decide:
 
 * still TODO:
     * review the cli messaging. Should we refer to it as `trans_matrix` or should we call it `transition matrix`. In the past we used `transition matrix` and `transition matrix constraint` to refer to `trans_constraint` - we should probably revisit those and make them all `transition matrix constraint`.
+    * remove `is_graph_valid()` and its unit tests
+    *
