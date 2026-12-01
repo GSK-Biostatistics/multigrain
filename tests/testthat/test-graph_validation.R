@@ -249,10 +249,7 @@ test_that("validate_hyp_weight_sum with tolerance", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        paste0(
-            "All `hyp_weight` values are less than or equal to",
-            " {.field 1} (within tolerance)."
-        )
+        "All `hyp_weight` values are less than or equal to {.field 1}."
     )
 })
 
@@ -3141,10 +3138,7 @@ test_that("validate_trans_matrix_gt1 passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        paste0(
-            "All `trans_matrix` values are less than or equal to ",
-            "{.field 1} (within tolerance)."
-        )
+        "All `trans_matrix` values are less than or equal to {.field 1}."
     )
 })
 
@@ -3215,10 +3209,7 @@ test_that("validate_trans_matrix_gt1 with tolerance", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        paste0(
-            "All `trans_matrix` values are less than or equal to ",
-            "{.field 1} (within tolerance)."
-        )
+        "All `trans_matrix` values are less than or equal to {.field 1}."
     )
 })
 
