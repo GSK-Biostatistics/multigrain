@@ -16,6 +16,7 @@ calc_power_pvals(
   alpha = 0.025,
   custom_power = NULL,
   sum_to_one_constraint = TRUE,
+  tolerance = sqrt(.Machine$double.eps),
   call = rlang::caller_env()
 )
 ```
@@ -78,6 +79,14 @@ calc_power_pvals(
   A logical value controlling whether to allow graphs where transition
   matrix rows are not constrained to sum to one, for example in a fixed
   sequence. Defaults to `TRUE`.
+
+- tolerance:
+
+  numeric \>= 0. The tolerance when evaluating the sum-to-one
+  constraints of the hypothesis weights and transition matrix rows. The
+  default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)`
+  (the standard R definition of "practically equal", as used by
+  [`base::all.equal()`](https://rdrr.io/r/base/all.equal.html)).
 
 - call:
 
