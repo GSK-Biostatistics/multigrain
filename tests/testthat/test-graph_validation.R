@@ -396,7 +396,10 @@ test_that("validate_trans_matrix_lt0 passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All {.arg trans_matrix} values are greater than or equal to {.field 0}."
+        paste0(
+            "All {.arg trans_matrix} values are greater than or equal to",
+            " {.field 0}."
+        )
     )
 })
 
