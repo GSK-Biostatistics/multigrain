@@ -87,11 +87,13 @@ validate_hyp_weight_lt0 <- function(x) {
 
     passed <- all(hw >= 0)
 
+    # nolint start: line_length_linter
     if (passed) {
         msg <- "All `hyp_weight` values are greater than or equal to {.field 0}."
     } else {
         msg <- "Some `hyp_weight` values are less than {.field 0}."
     }
+    # nolint end
 
     check_result(
         check = "hyp_weight_lt0",
@@ -195,11 +197,13 @@ validate_trans_matrix_lt0 <- function(x) {
 
     passed <- all(tm >= 0)
 
+    # nolint start: line_length_linter
     if (passed) {
         msg <- "All `trans_matrix` values are greater than or equal to {.field 0}."
     } else {
         msg <- "Some `trans_matrix` values are less than {.field 0}."
     }
+    # nolint end
 
     check_result(
         check = "trans_matrix_lt0",
