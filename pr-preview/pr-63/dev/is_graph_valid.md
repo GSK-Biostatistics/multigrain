@@ -72,3 +72,21 @@ To decide:
     and its unit tests
   - names = transition matrix / transition weight constraint matrix
 - can we end up with contradictions in tolerance?
+
+## Phase 1
+
+- `multigrain_graph` class - not exported
+- `tolerance`: inherited and used in all comparisons to 1
+- `sum_to_one_constraint`: only applies to transition matrices
+- terminology: “transition matrix” and “transition weight constraint
+  matrix”
+
+## Phase 2
+
+- replicate the validation approach taken with `multigrain_graph` with
+  `graph_constraint`
+
+## Phase 3
+
+- decide if we want users to supply a `multigrain_graph` to
+  `calc_power_pvals` (!!! breaking change)

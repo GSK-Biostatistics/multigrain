@@ -89,7 +89,29 @@
 <li>names = transition matrix / transition weight constraint matrix</li>
 </ul></li>
 <li>can we end up with contradictions in tolerance?</li>
-</ul></main></div>
+</ul><div class="section level2">
+<h2 id="phase-1">Phase 1<a class="anchor" aria-label="anchor" href="#phase-1"></a></h2>
+<ul><li>
+<code>multigrain_graph</code> class - not exported</li>
+<li>
+<code>tolerance</code>: inherited and used in all comparisons to 1</li>
+<li>
+<code>sum_to_one_constraint</code>: only applies to transition matrices</li>
+<li>terminology: “transition matrix” and “transition weight constraint matrix”</li>
+</ul></div>
+<div class="section level2">
+<h2 id="phase-2">Phase 2<a class="anchor" aria-label="anchor" href="#phase-2"></a></h2>
+<ul><li>replicate the validation approach taken with <code>multigrain_graph</code> with <code>graph_constraint</code>
+</li>
+</ul></div>
+<div class="section level2">
+<h2 id="phase-3">Phase 3<a class="anchor" aria-label="anchor" href="#phase-3"></a></h2>
+<ul><li>decide if we want users to supply a <code>multigrain_graph</code> to <code>calc_power_pvals</code> (!!! breaking change)</li>
+</ul></div>
+
+
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
