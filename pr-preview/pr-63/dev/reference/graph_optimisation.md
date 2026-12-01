@@ -182,13 +182,13 @@ result <- graph_optimise(
   num_threads = 2
 )
 #> ℹ Running global optimization
-#> ✔ Running global optimization [21.5s]
+#> ✔ Running global optimization [18.5s]
 #> 
 #> ℹ Evaluating trial success of globally optimised graph
-#> ✔ Evaluating trial success of globally optimised graph [22ms]
+#> ✔ Evaluating trial success of globally optimised graph [21ms]
 #> 
 #> ℹ Running local optimization
-#> ✔ Running local optimization [73ms]
+#> ✔ Running local optimization [64ms]
 #> 
 #> ℹ Evaluating trial success of locally optimised graph
 #> ✔ Evaluating trial success of locally optimised graph [21ms]
