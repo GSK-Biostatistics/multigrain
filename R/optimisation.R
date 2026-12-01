@@ -338,9 +338,7 @@ graph_optimise <- function(
                 "Evaluating trial success of globally optimised graph"
             )
         }
-        # TODO we are effectively running the graph validation twice
-        # 1. we need to create a multigrain_graph instead of is_valid
-        # 2. inside `calc_power_pvals()`
+
         ga_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_global samples
             hyp_weight = sol$hyp_weight,
@@ -453,9 +451,8 @@ graph_optimise <- function(
     sol_graph <- multigrain_graph(
         hyp_weight = sol$hyp_weight,
         trans_matrix = sol$trans_matrix,
-        # TODO tolerance = ? we should probably extract it from the constraint
+        tolerance = graph_constraint_get_tolerance(graph_constraint),
         error_on_fail = FALSE
-        # TODO verbosity should probably remain switched off
     )
 
     is_valid <- is_valid_multigrain_graph(sol_graph)
@@ -469,7 +466,7 @@ graph_optimise <- function(
                 "Evaluating trial success of locally optimised graph"
             )
         }
-        # TODO should calc_power_pvals just accept a multigrain_graph object?
+
         local_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_local samples
             hyp_weight = sol$hyp_weight,
