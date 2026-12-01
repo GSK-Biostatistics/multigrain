@@ -89,14 +89,6 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #'   default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)` (the
 #'   standard R definition of  "practically equal", as used by
 #'   [base::all.equal()]).
-#' @param verbose An optional string controlling verbosity (`"detail"` >
-#'   `"info"` > `"silent"`). Verbosity can also be set at package level with the
-#'   `multigrain.verbosity` option (see [multigrain_verbosity()]):
-#'     * `"info"`: similar to `"silent"` in this case, no information regarding
-#'     the graph validation will be shown.
-#'     * `"detail"`: will information about the steps of the graph validation.
-#'     * `"silent"` (default): no information about graph validation is
-#'     printed to the console. Errors and warnings are still thrown normally.
 #'
 #' @returns A logical value: `TRUE` if the graph is valid, otherwise `FALSE`.
 #' The function issues warnings if any of the validity checks fail.
@@ -135,8 +127,7 @@ is_graph_valid <- function(
     hyp_weight,
     trans_matrix,
     sum_to_one_constraint = TRUE,
-    tolerance = sqrt(.Machine$double.eps),
-    verbose = "silent"
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     check_double(hyp_weight)
     check_double_matrix(trans_matrix)
@@ -149,7 +140,8 @@ is_graph_valid <- function(
         sum_to_one_constraint = sum_to_one_constraint,
         tolerance = tolerance,
         error_on_fail = FALSE,
-        verbose = verbose
+        # the assumption is the user calls this function for a diagnosis
+        verbose = "detail"
     )
 
     is_valid_multigrain_graph(mg)
