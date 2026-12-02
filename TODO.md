@@ -51,7 +51,6 @@ This text is not a task.
     ...
     ```
 - [ ] revisit cyclomatic complexity (the linter is set at 20 for now, reduce it to 15)
-- [ ] Investigate if we can end up with contradictions in tolerance
 - [ ] Revisit `verbose` (ensure it behaves as expected)
 
 
@@ -123,6 +122,7 @@ This text is not a task.
 
 # Done ✓
 
+- [x] Solve issues of contradictions in tolerance (tolerance not extracted or not passed down).
 - [x] do not inform about the diagnosis mode when running with `diagnosis = TRUE`.
     - e.g. in tests `gc[["trans_constraint", tolerance = 0, diagnose = TRUE]] <- tolerance_tc`
 - [x] add package-level verbosity control
