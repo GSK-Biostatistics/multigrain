@@ -9,8 +9,11 @@
 #'
 #' @noRd
 safe_as_double <- function(x) {
-    check_numeric(x, allow_na = TRUE)
-    storage.mode(x) <- "double"
+    check_numeric(x, allow_na = TRUE, allow_null = TRUE)
+
+    if (!is.null(x)) {
+        storage.mode(x) <- "double"
+    }
 
     x
 }

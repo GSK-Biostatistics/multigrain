@@ -84,3 +84,7 @@ test_that("safe_as_double works with NAs", {
         attributes(safe_as_double(a))
     )
 })
+
+test_that("safe_as_double works with NULLs", {
+    expect_null(safe_as_double(NULL))
+})
