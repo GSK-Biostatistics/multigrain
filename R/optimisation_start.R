@@ -119,12 +119,13 @@
 
         arg_name_g <- glue::glue("start_graph[[{i}]]$trans_matrix")
 
-        check_double_matrix(
+        check_numeric_matrix(
             G,
             allow_null = TRUE,
             arg = arg_name_g,
             call = call
         )
+        G <- safe_as_double(G)
 
         check_dim(
             G,
