@@ -85,6 +85,11 @@ validate_hyp_weight_gt1 <- function(x) {
     hw <- x$hyp_weight
     tolerance <- graph_get_tolerance(x)
 
+    # `tolerance` only applies to the upper bound (comparisons to 1): values
+    # a hair above 1 are floating-point noise around an expected equality.
+    # The lower bound (>= 0, see `validate_hyp_weight_lt0()`) is a hard
+    # constraint with no equivalent "expected equality" to be tolerant of,
+    # so negative values are never accepted regardless of tolerance.
     failed <- any(hw - 1 > tolerance, na.rm = TRUE)
 
     if (failed) {
@@ -203,6 +208,8 @@ validate_trans_matrix_gt1 <- function(x) {
     tm <- x$trans_matrix
     tolerance <- graph_get_tolerance(x)
 
+    # See the comment in `validate_hyp_weight_gt1()`: tolerance applies only
+    # to the upper bound, not to the lower bound (`validate_trans_matrix_lt0()`).
     failed <- any(tm - 1 > tolerance, na.rm = TRUE)
 
     if (failed) {
