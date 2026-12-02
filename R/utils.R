@@ -89,6 +89,15 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #'   default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)` (the
 #'   standard R definition of  "practically equal", as used by
 #'   [base::all.equal()]).
+#' @param verbose An optional string controlling verbosity (`"detail"` >
+#'   `"info"` > `"silent"`). Verbosity can also be set at package level with the
+#'   `multigrain.verbosity` option (see [multigrain_verbosity()]):
+#'     * `"info"` (default): for this function it has the same effect as
+#'     `"detail"` (no detail information about the granular checks is printed).
+#'     highlighting the progress of the optimisation at coarse-grained level.
+#'     * `"detail"`: will show detail information about individual checks.
+#'     * `"silent"`: no information about the granular checks is printed to the
+#'     console.
 #'
 #' @returns A logical value: `TRUE` if the graph is valid, otherwise `FALSE`.
 #' A message is issued for each validity check (indicating whether it passed or
@@ -128,7 +137,8 @@ is_graph_valid <- function(
     hyp_weight,
     trans_matrix,
     sum_to_one_constraint = TRUE,
-    tolerance = sqrt(.Machine$double.eps)
+    tolerance = sqrt(.Machine$double.eps),
+    verbose = multigrain_verbosity()
 ) {
     check_double(hyp_weight)
     check_double_matrix(trans_matrix)
@@ -141,8 +151,7 @@ is_graph_valid <- function(
         sum_to_one_constraint = sum_to_one_constraint,
         tolerance = tolerance,
         error_on_fail = FALSE,
-        # the assumption is the user calls this function for a diagnosis
-        verbose = "detail"
+        verbose = verbose
     )
 
     is_valid_multigrain_graph(mg)
