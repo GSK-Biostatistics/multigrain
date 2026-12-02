@@ -70,7 +70,10 @@ control_prepare <- function(
     call = rlang::caller_env()
 ) {
     check_control(ctrl, call = call)
-    check_double_matrix(pvals, call = call)
+
+    check_numeric_matrix(pvals, call = call)
+    pvals <- safe_as_double(pvals)
+
     rlang::check_string(verbose, call = call)
 
     default_ctrl <- default_control()
