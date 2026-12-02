@@ -156,8 +156,7 @@ is_graph_valid <- function(
         sum_to_one_constraint = sum_to_one_constraint,
         tolerance = tolerance,
         error_on_fail = FALSE,
-        # the assumption is the user calls this function for a diagnosis
-        verbose = "detail"
+        verbose = verbose
     )
 
     is_valid_multigrain_graph(mg)
