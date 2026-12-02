@@ -125,3 +125,30 @@ check_numeric <- function(
         call = call
     )
 }
+
+check_numeric_matrix <- function(
+    x,
+    ...,
+    allow_null = FALSE,
+    arg = rlang::caller_arg(x),
+    call = rlang::caller_env()
+) {
+    if (!missing(x)) {
+        if (is.numeric(x) && is.matrix(x)) {
+            return(invisible(NULL))
+        }
+        if (allow_null && rlang::is_null(x)) {
+            return(invisible(NULL))
+        }
+    }
+
+    rlang::stop_input_type(
+        x,
+        "a numeric matrix",
+        ...,
+        allow_na = FALSE,
+        allow_null = allow_null,
+        arg = arg,
+        call = call
+    )
+}

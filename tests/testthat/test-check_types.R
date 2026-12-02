@@ -181,3 +181,54 @@ test_that("check_numeric", {
     # or for integerish
     expect_no_error(check_numeric(c(0, 0, 1)))
 })
+
+
+test_that("check_numeric_matrix", {
+    expect_no_error(
+        check_numeric_matrix(
+            matrix(c(0.1, 0.2, 0.3, 0.4))
+        )
+    )
+
+    expect_no_error(
+        check_numeric_matrix(
+            NULL,
+            allow_null = TRUE
+        )
+    )
+
+    expect_error(
+        check_numeric_matrix(
+            NULL,
+            allow_null = FALSE
+        )
+    )
+
+    # works with integers
+    expect_no_error(
+        check_numeric_matrix(
+            matrix(1:4)
+        )
+    )
+
+    expect_error(
+        check_numeric_matrix(1:4),
+        "`1:4` must be a numeric matrix, not an integer vector."
+    )
+
+    expect_error(
+        check_numeric_matrix("foo"),
+        '`"foo"` must be a numeric matrix, not the string "foo".'
+    )
+
+    expect_error(
+        check_numeric_matrix(
+            matrix(
+                letters[1:9],
+                nrow = 3
+            )
+        ),
+        "`matrix(letters[1:9], nrow = 3)` must be a numeric matrix",
+        fixed = TRUE
+    )
+})
