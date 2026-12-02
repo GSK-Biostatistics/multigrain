@@ -11,7 +11,7 @@ linters: all_linters(
       "G_num_end" = "G[0-9]$" # object names that end with G followed by a number, e.g.G0, G1
     )
   ),
-  cyclocomp_linter(20),
+  cyclocomp_linter(18),
   nzchar_linter = NULL,
   undesirable_function_linter(
     fun = modify_defaults(
