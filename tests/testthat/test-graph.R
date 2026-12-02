@@ -451,6 +451,21 @@ test_that("graph_get_tolerance", {
     expect_identical(tolerance, 0.01)
 })
 
+test_that("multigrain_graph accepts an integer tolerance", {
+    expect_no_error(
+        mg <- multigrain_graph(
+            hyp_weight = c(0.5, 0.5),
+            trans_matrix = matrix(
+                c(0, 1, 1, 0),
+                nrow = 2
+            ),
+            tolerance = 0L
+        )
+    )
+
+    expect_identical(graph_get_tolerance(mg), 0)
+})
+
 
 # Print method -----------------------------------------------------------
 test_that("multigrain_graph print method works", {
