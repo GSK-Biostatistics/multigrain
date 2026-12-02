@@ -58,21 +58,22 @@ check_equal <- function(
     tolerance = sqrt(.Machine$double.eps),
     check_attributes = FALSE
 ) {
-    output <- all.equal(
-        vec,
-        rep(compare_to, length(vec)),
-        tolerance = tolerance,
-        check.attributes = check_attributes
+    all(
+        vec_check_equal(
+            vec = vec,
+            compare_to = compare_to,
+            tolerance = tolerance,
+            check_attributes = check_attributes
+        )
     )
-
-    if (is.character(output)) {
-        output <- FALSE
-    }
-
-    output
 }
 
-# a vectorised version of check_equal
+# Compares each element of `vec` to `compare_to` individually (rather than
+# passing the whole vector to a single `all.equal()` call), so that
+# `all.equal()`'s mean relative/absolute difference is computed per-element.
+# Otherwise a single out-of-tolerance entry can be masked by averaging against
+# many in-tolerance entries (e.g. `c(1 + 3e-8, 1 - 1e-10, 1 - 1e-10)` passing
+# at the default tolerance even though the first entry exceeds it).
 vec_check_equal <- function(
     vec,
     compare_to = 1,
@@ -81,10 +82,20 @@ vec_check_equal <- function(
 ) {
     purrr::map_lgl(
         vec,
-        check_equal,
-        compare_to = compare_to,
-        tolerance = tolerance,
-        check_attributes = check_attributes
+        \(x) {
+            output <- all.equal(
+                x,
+                compare_to,
+                tolerance = tolerance,
+                check.attributes = check_attributes
+            )
+
+            if (is.character(output)) {
+                output <- FALSE
+            }
+
+            output
+        }
     )
 }
 
@@ -102,7 +113,7 @@ check_not_equal <- function(
     )
 }
 
-# a vectorised version of check_not_equal
+# an element-wise check of inequality with tolerance
 vec_check_not_equal <- function(
     vec,
     compare_to = 1,
