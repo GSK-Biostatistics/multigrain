@@ -30,7 +30,7 @@ test_that("check_equal() and check_not_equal() work", {
     )
 })
 
-test_that("check_equal() applies tolerance elementwise, not as a mean difference", {
+test_that("check_equal() applies tolerance element-wise, not as a mean diff", {
     # all.equal() computes a single mean relative/absolute difference across
     # all non-identical entries, so a single out-of-tolerance entry (3e-8) can
     # be masked by averaging against entries that are well within tolerance
