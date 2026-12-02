@@ -12,8 +12,6 @@
 #' @param tolerance numeric >= 0. The tolerance to use for the comparison. If
 #'   unspecified the base R default (`sqrt(.Machine$double.eps)`) will be used.
 #'   Passed down to `all.equal()`.
-#' @param check_attributes (logical) indicates whether to include attributes in
-#'   the check.
 #'
 #' @returns
 #'   * `check_equal()` returns a logical scalar (vector of length one)
@@ -55,15 +53,13 @@
 check_equal <- function(
     vec,
     compare_to = 1,
-    tolerance = sqrt(.Machine$double.eps),
-    check_attributes = FALSE
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     all(
         vec_check_equal(
             vec = vec,
             compare_to = compare_to,
-            tolerance = tolerance,
-            check_attributes = check_attributes
+            tolerance = tolerance
         )
     )
 }
@@ -77,8 +73,7 @@ check_equal <- function(
 vec_check_equal <- function(
     vec,
     compare_to = 1,
-    tolerance = sqrt(.Machine$double.eps),
-    check_attributes = FALSE
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     purrr::map_lgl(
         vec,
@@ -87,7 +82,7 @@ vec_check_equal <- function(
                 x,
                 compare_to,
                 tolerance = tolerance,
-                check.attributes = check_attributes
+                check.attributes = FALSE
             )
 
             if (is.character(output)) {
@@ -102,14 +97,12 @@ vec_check_equal <- function(
 check_not_equal <- function(
     vec,
     compare_to = 1,
-    tolerance = sqrt(.Machine$double.eps),
-    check_attributes = FALSE
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     !check_equal(
         vec = vec,
         compare_to = compare_to,
-        tolerance = tolerance,
-        check_attributes = check_attributes
+        tolerance = tolerance
     )
 }
 
@@ -117,13 +110,11 @@ check_not_equal <- function(
 vec_check_not_equal <- function(
     vec,
     compare_to = 1,
-    tolerance = sqrt(.Machine$double.eps),
-    check_attributes = FALSE
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     !vec_check_equal(
         vec = vec,
         compare_to = compare_to,
-        tolerance = tolerance,
-        check_attributes = check_attributes
+        tolerance = tolerance
     )
 }
