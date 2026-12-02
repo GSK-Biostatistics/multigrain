@@ -852,6 +852,17 @@ test_that("get graph constraint tolerance", {
     )
 })
 
+test_that("graph_constraint accepts an integer tolerance", {
+    expect_no_error(
+        gc <- graph_constraint(
+            hyp_constraint = c(NA, NA, 0.4),
+            tolerance = 0L
+        )
+    )
+
+    expect_identical(graph_constraint_get_tolerance(gc), 0)
+})
+
 test_that("graph constraint attributes", {
     gc <- graph_constraint_free(5)
 
