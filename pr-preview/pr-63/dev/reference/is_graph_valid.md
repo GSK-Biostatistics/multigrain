@@ -56,9 +56,7 @@ is_graph_valid(
   [`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md)):
 
   - `"info"` (default): for this function it has the same effect as
-    `"detail"` (no detail information about the granular checks is
-    printed). highlighting the progress of the optimisation at
-    coarse-grained level.
+    `"detail"` (no information about the granular checks is printed).
 
   - `"detail"`: will show detail information about individual checks.
 
