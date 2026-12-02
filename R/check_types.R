@@ -4,6 +4,9 @@
 #     * can handle vectors of unoptimised weights (all NAs)
 #   * `check_integerish()`: checks an input is an integer-like *vector*
 #   * `check_double_matrix()`: checks an input is a double matrix
+#   * `check_numeric`: checks the input is a numeric vector. Can handle a vector
+#   of unoptimised weights (all NAs)
+#   * `check_numeric_matrix()`: checks the input is a numeric matrix
 
 check_double <- function(
     x,
@@ -120,6 +123,33 @@ check_numeric <- function(
         "a numeric",
         ...,
         allow_na = allow_na,
+        allow_null = allow_null,
+        arg = arg,
+        call = call
+    )
+}
+
+check_numeric_matrix <- function(
+    x,
+    ...,
+    allow_null = FALSE,
+    arg = rlang::caller_arg(x),
+    call = rlang::caller_env()
+) {
+    if (!missing(x)) {
+        if (is.numeric(x) && is.matrix(x)) {
+            return(invisible(NULL))
+        }
+        if (allow_null && rlang::is_null(x)) {
+            return(invisible(NULL))
+        }
+    }
+
+    rlang::stop_input_type(
+        x,
+        "a numeric matrix",
+        ...,
+        allow_na = FALSE,
         allow_null = allow_null,
         arg = arg,
         call = call
