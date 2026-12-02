@@ -68,3 +68,19 @@ test_that("safe_as_double preserves random attributes", {
         attributes(safe_as_double(a))
     )
 })
+
+test_that("safe_as_double works with NAs", {
+    a <- c(foo = NA, bar = NA, baz = NA)
+
+    expect_type(a, "logical")
+    expect_identical(
+        attributes(a),
+        list(names = c("foo", "bar", "baz"))
+    )
+
+    expect_type(safe_as_double(a), "double")
+    expect_identical(
+        attributes(a),
+        attributes(safe_as_double(a))
+    )
+})
