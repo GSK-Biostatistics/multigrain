@@ -319,7 +319,7 @@ test_that("calc_power_pvals validates input types", {
     )
 })
 
-test_that("calc_power_pvals accepts integer hyp_weight/trans_matrix", {
+test_that("calc_power_pvals accepts integer hyp_weight or trans_matrix", {
     pvals <- matrix(runif(30), nrow = 10)
 
     expect_no_error(
