@@ -127,6 +127,9 @@ graph_optimise <- function(
         verbose <- rlang::arg_match(verbose, values = verbosity_levels)
     }
 
+    # extract tolerance
+    tolerance <- graph_constraint_get_tolerance(graph_constraint)
+
     # Create objective functions
     if (trial_success$m != ncol(pvals)) {
         stop(
@@ -212,7 +215,8 @@ graph_optimise <- function(
         hyp_weight = clean_graph$hyp_weight,
         trans_matrix = clean_graph$trans_matrix,
         alpha = alpha,
-        custom_power = list(trial_success = trial_success)
+        custom_power = list(trial_success = trial_success),
+        tolerance = tolerance
     )
 
     # Apply hypothesis names
