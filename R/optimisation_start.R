@@ -101,12 +101,13 @@
 
         arg_name_w <- glue::glue("start_graph[[{i}]]$hyp_weight")
 
-        check_double(
+        check_numeric(
             w,
             allow_null = TRUE,
             arg = arg_name_w,
             call = call
         )
+        w <- safe_as_double(w)
 
         check_length(
             w,
