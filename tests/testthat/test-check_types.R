@@ -147,7 +147,7 @@ test_that("check_numeric", {
         )
     )
 
-    expect_no_error(check_numeric(1:4), )
+    expect_no_error(check_numeric(1:4))
 
     expect_error(
         check_numeric("foo"),
