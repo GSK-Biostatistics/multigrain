@@ -15,7 +15,8 @@ is_graph_valid(
   hyp_weight,
   trans_matrix,
   sum_to_one_constraint = TRUE,
-  tolerance = sqrt(.Machine$double.eps)
+  tolerance = sqrt(.Machine$double.eps),
+  verbose = multigrain_verbosity()
 )
 ```
 
@@ -46,6 +47,23 @@ is_graph_valid(
   default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)`
   (the standard R definition of "practically equal", as used by
   [`base::all.equal()`](https://rdrr.io/r/base/all.equal.html)).
+
+- verbose:
+
+  An optional string controlling verbosity (`"detail"` \> `"info"` \>
+  `"silent"`). Verbosity can also be set at package level with the
+  `multigrain.verbosity` option (see
+  [`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md)):
+
+  - `"info"` (default): for this function it has the same effect as
+    `"detail"` (no detail information about the granular checks is
+    printed). highlighting the progress of the optimisation at
+    coarse-grained level.
+
+  - `"detail"`: will show detail information about individual checks.
+
+  - `"silent"`: no information about the granular checks is printed to
+    the console.
 
 ## Value
 
@@ -91,16 +109,5 @@ trans_matrix <- matrix(
 )
 
 is_graph_valid(hyp_weight, trans_matrix)
-#> ✔ `hyp_weight` does not contain missing values.
-#> ✔ All `hyp_weight` values are less than or equal to 1.
-#> ✔ All `hyp_weight` values are greater than or equal to 0.
-#> ✔ The sum of `hyp_weight` is 1.
-#> ✔ The `trans_matrix` is square.
-#> ✔ The `trans_matrix` has 3 rows and 3 columns.
-#> ✔ All values on the `trans_matrix` diagonal are 0.
-#> ✔ No `trans_matrix` rows contain missing values.
-#> ✔ All `trans_matrix` values are less than or equal to 1.
-#> ✔ All `trans_matrix` values are greater than or equal to 0.
-#> ✔ All `trans_matrix` rows sum up to 1.
 #> [1] TRUE
 ```

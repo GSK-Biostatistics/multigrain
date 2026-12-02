@@ -97,8 +97,6 @@ revisit the idea of redesigning `graph_constraint`
 revisit cyclomatic complexity (the linter is set at 20 for now, reduce
 it to 15)
 
-Investigate if we can end up with contradictions in tolerance
-
 Revisit `verbose` (ensure it behaves as expected)
 
 ## Performance
@@ -240,6 +238,9 @@ Adopt consistent terminology:
 add a GHA workflow for formatting with Air
 
 # Done ✓
+
+Solve issues of contradictions in tolerance (tolerance not extracted or
+not passed down).
 
 do not inform about the diagnosis mode when running with
 `diagnosis = TRUE`.

@@ -22,6 +22,11 @@
   (rather than a single warning), and errors (rather than warning and
   returning `FALSE`) when `hyp_weight` is not numeric or `trans_matrix`
   is not a double matrix.
+- `tolerance` is applied only to the upper-bound checks (`hyp_weight`/
+  `trans_matrix` values compared to `1`), not to the lower-bound checks
+  (values compared to `0`), since negative values are never valid and
+  there is no equivalent floating-point “expected equality” to be
+  tolerant of.
 - The graphical shortcut used to score candidate graphs (in
   [`graph_optimise()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/graph_optimisation.md),
   [`calc_power_pvals()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/calc_power_pvals.md)

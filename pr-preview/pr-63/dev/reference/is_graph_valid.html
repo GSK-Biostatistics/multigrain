@@ -68,7 +68,8 @@ row summing to 1.</p>
 <span>  <span class="va">hyp_weight</span>,</span>
 <span>  <span class="va">trans_matrix</span>,</span>
 <span>  sum_to_one_constraint <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  tolerance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">.Machine</span><span class="op">$</span><span class="va">double.eps</span><span class="op">)</span></span>
+<span>  tolerance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">.Machine</span><span class="op">$</span><span class="va">double.eps</span><span class="op">)</span>,</span>
+<span>  verbose <span class="op">=</span> <span class="fu"><a href="multigrain_verbosity.html">multigrain_verbosity</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -100,6 +101,18 @@ constraints of the hypothesis weights and transition matrix rows. The
 default value is close to <code>1.5e-8</code> - i.e. <code>sqrt(.Machine$double.eps)</code> (the
 standard R definition of  "practically equal", as used by
 <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">base::all.equal()</a></code>).</p></dd>
+
+
+<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
+<dd><p>An optional string controlling verbosity (<code>"detail"</code> &gt;
+<code>"info"</code> &gt; <code>"silent"</code>). Verbosity can also be set at package level with the
+<code>multigrain.verbosity</code> option (see <code><a href="multigrain_verbosity.html">multigrain_verbosity()</a></code>):</p><ul><li><p><code>"info"</code> (default): for this function it has the same effect as
+<code>"detail"</code> (no detail information about the granular checks is printed).
+highlighting the progress of the optimisation at coarse-grained level.</p></li>
+<li><p><code>"detail"</code>: will show detail information about individual checks.</p></li>
+<li><p><code>"silent"</code>: no information about the granular checks is printed to the
+console.</p></li>
+</ul></dd>
 
 </dl></div>
     <div class="section level2">
@@ -136,17 +149,6 @@ any missing values).</p></li>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">is_graph_valid</span><span class="op">(</span><span class="va">hyp_weight</span>, <span class="va">trans_matrix</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> `hyp_weight` does not contain missing values.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All `hyp_weight` values are less than or equal to <span style="color: #00BB00;">1</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All `hyp_weight` values are greater than or equal to <span style="color: #00BB00;">0</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> The sum of `hyp_weight` is <span style="color: #00BB00;">1</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> The `trans_matrix` is square.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> The `trans_matrix` has <span style="color: #00BB00;">3</span> rows and <span style="color: #00BB00;">3</span> columns.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All values on the `trans_matrix` diagonal are <span style="color: #00BB00;">0</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> No `trans_matrix` rows contain missing values.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All `trans_matrix` values are less than or equal to <span style="color: #00BB00;">1</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All `trans_matrix` values are greater than or equal to <span style="color: #00BB00;">0</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> All `trans_matrix` rows sum up to <span style="color: #00BB00;">1</span>.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
