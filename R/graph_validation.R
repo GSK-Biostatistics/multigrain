@@ -71,6 +71,169 @@ validate_hyp_weight_gt1 <- function(x) {
     hw <- x$hyp_weight
     tolerance <- graph_get_tolerance(x)
 
+    # `tolerance` only applies to the upper bound (comparisons to 1): values
+    # a hair above 1 are floating-point noise around an expected equality.
+    # The lower bound (>= 0, see `validate_hyp_weight_lt0()`) is a hard
+    # constraint with no equivalent "expected equality" to be tolerant of,
+    # so negative values are never accepted regardless of tolerance.
+    failed <- any(hw - 1 > tolerance, na.rm = TRUE)
+
+    if (failed) {
+        msg <- "Some {.arg hyp_weight} values are greater than {.field 1}."
+    } else {
+        msg <- glue::glue(
+            "All {{.arg hyp_weight}} values are less than or equal to \\
+            {{.field 1}}."
+        )
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_gt1",
+        passed = !failed,
+        message = msg
+    )
+}
+
+validate_hyp_weight_lt0 <- function(x) {
+    hw <- x$hyp_weight
+
+    passed <- all(hw >= 0, na.rm = TRUE)
+
+    if (passed) {
+        msg <- glue::glue(
+            "All {{.arg hyp_weight}} values are greater than or equal to \\
+            {{.field 0}}."
+        )
+    } else {
+        msg <- "Some {.arg hyp_weight} values are less than {.field 0}."
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_lt0",
+        passed = passed,
+        message = msg
+    )
+}
+
+
+validate_hyp_weight_sum <- function(x) {
+    hw <- x$hyp_weight
+    tolerance <- graph_get_tolerance(x)
+
+    hw_sum <- sum(hw)
+    passed <- isTRUE(check_equal(hw_sum, 1, tolerance))
+
+    if (passed) {
+        msg <- "The sum of {.arg hyp_weight} is {.field 1}."
+    } else {
+        msg <- "The sum of {.arg hyp_weight} is not {.field 1}."
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_sum",
+        passed = passed,
+        message = msg
+    )
+}
+
+# hyp_weight validation --------------------------------------------------
+validate_hyp_weight_complete <- function(x) {
+    hw <- x$hyp_weight
+
+    passed <- !anyNA(hw)
+    if (passed) {
+        msg <- "{.arg hyp_weight} does not contain missing values."
+    } else {
+        msg <- "{.arg hyp_weight} contains missing values."
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_complete",
+        passed = passed,
+        message = msg
+    )
+}
+
+validate_hyp_weight_gt1 <- function(x) {
+    hw <- x$hyp_weight
+    tolerance <- graph_get_tolerance(x)
+
+    # `tolerance` only applies to the upper bound (comparisons to 1): values
+    # a hair above 1 are floating-point noise around an expected equality.
+    # The lower bound (>= 0, see `validate_hyp_weight_lt0()`) is a hard
+    # constraint with no equivalent "expected equality" to be tolerant of,
+    # so negative values are never accepted regardless of tolerance.
+    failed <- any(hw - 1 > tolerance, na.rm = TRUE)
+
+    if (failed) {
+        msg <- "Some {.arg hyp_weight} values are greater than {.field 1}."
+    } else {
+        msg <- glue::glue(
+            "All {{.arg hyp_weight}} values are less than or equal to \\
+            {{.field 1}}."
+        )
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_gt1",
+        passed = !failed,
+        message = msg
+    )
+}
+
+validate_hyp_weight_lt0 <- function(x) {
+    hw <- x$hyp_weight
+
+    passed <- all(hw >= 0, na.rm = TRUE)
+
+    if (passed) {
+        msg <- glue::glue(
+            "All {{.arg hyp_weight}} values are greater than or equal to \\
+            {{.field 0}}."
+        )
+    } else {
+        msg <- "Some {.arg hyp_weight} values are less than {.field 0}."
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_lt0",
+        passed = passed,
+        message = msg
+    )
+}
+
+
+validate_hyp_weight_sum <- function(x) {
+    hw <- x$hyp_weight
+    tolerance <- graph_get_tolerance(x)
+
+    hw_sum <- sum(hw)
+    passed <- isTRUE(check_equal(hw_sum, 1, tolerance))
+
+    if (passed) {
+        msg <- "The sum of {.arg hyp_weight} is {.field 1}."
+    } else {
+        msg <- "The sum of {.arg hyp_weight} is not {.field 1}."
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_sum",
+        passed = passed,
+        message = msg
+    )
+}
+
+# hyp_weight validation --------------------------------------------------
+
+validate_hyp_weight_gt1 <- function(x) {
+    hw <- x$hyp_weight
+    tolerance <- graph_get_tolerance(x)
+
+    # `tolerance` only applies to the upper bound (comparisons to 1): values
+    # a hair above 1 are floating-point noise around an expected equality.
+    # The lower bound (>= 0, see `validate_hyp_weight_lt0()`) is a hard
+    # constraint with no equivalent "expected equality" to be tolerant of,
+    # so negative values are never accepted regardless of tolerance.
     failed <- any(hw - 1 > tolerance, na.rm = TRUE)
 
     if (failed) {
