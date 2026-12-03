@@ -182,6 +182,25 @@ test_that("check_numeric", {
     expect_no_error(check_numeric(c(0, 0, 1)))
 })
 
+test_that("check_integerish", {
+    # integer-ish is less strict
+    expect_no_error(check_integerish(100))
+    expect_no_error(check_integerish(100L))
+    expect_error(
+        check_integerish("foo"),
+        '`"foo"` must be integer-like, not the string "foo".'
+    )
+    expect_error(
+        check_integerish(TRUE),
+        "`TRUE` must be integer-like, not `TRUE`."
+    )
+
+    # the max integer value supported in R is 2^31 - 1
+    # integer-like, but cannot actually be cast or coerced to integer
+    expect_no_error(check_integerish(2^31))
+
+    expect_no_error(check_integerish(NULL, allow_null = TRUE))
+})
 
 test_that("check_numeric_matrix", {
     expect_no_error(
