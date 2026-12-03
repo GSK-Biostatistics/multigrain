@@ -58,7 +58,9 @@ test_that("check_numeric_matrix", {
     expect_no_error(
         check_numeric_matrix(
             matrix(
-                c(0.1, 0.2, 0.3, 0.4)
+                c(
+                    0.1, 0.2, 0.3, 0.4
+                )
             )
         )
     )
