@@ -152,3 +152,31 @@ check_numeric_matrix <- function(
         call = call
     )
 }
+
+check_integerish <- function(
+    x,
+    ...,
+    allow_na = FALSE,
+    allow_null = FALSE,
+    arg = rlang::caller_arg(x),
+    call = rlang::caller_env()
+) {
+    if (!missing(x)) {
+        if (rlang::is_integerish(x)) {
+            return(invisible(NULL))
+        }
+        if (allow_null && rlang::is_null(x)) {
+            return(invisible(NULL))
+        }
+    }
+
+    rlang::stop_input_type(
+        x,
+        "integer-like",
+        ...,
+        allow_na = allow_na,
+        allow_null = allow_null,
+        arg = arg,
+        call = call
+    )
+}
