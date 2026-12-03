@@ -20,6 +20,8 @@
 * When `graph_constraint(..., diagnose = TRUE)` encounters an invalid
   constraint, the resulting error message no longer includes the suggestion
   to re-run with `diagnose = TRUE`, since that mode is already active.
+* Fixed a bug in `check_equal()` that was affecting equality checks with
+  tolerance for vectors of length > 1. (#64, @dragosmg)
 
 # multigrain 1.0.0
 
