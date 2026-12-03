@@ -209,7 +209,7 @@ validate_trans_matrix_gt1 <- function(x) {
     tolerance <- graph_get_tolerance(x)
 
     # See the comment in `validate_hyp_weight_gt1()`: tolerance applies only
-    # to the upper bound, not to the lower bound (`validate_trans_matrix_lt0()`).
+    # to the upper bound, not to the lower bound (`validate_trans_matrix_lt0()`)
     failed <- any(tm - 1 > tolerance, na.rm = TRUE)
 
     if (failed) {
