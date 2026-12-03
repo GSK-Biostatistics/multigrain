@@ -109,7 +109,9 @@ graph_optimise <- function(
     control = multigrain_control(),
     verbose = multigrain_verbosity()
 ) {
-    check_double_matrix(pvals)
+    check_numeric_matrix(pvals)
+    pvals <- safe_cast_to_double(pvals)
+
     check_graph_constraint(graph_constraint)
     check_trial_success(trial_success)
     rlang::check_dots_empty()

@@ -1,6 +1,6 @@
 Package: multigrain
 Title: Optimise Graphical Approaches to Multiple Testing Procedures
-Version: 1.0.0.9004
+Version: 1.0.0.9005
 Authors@R: c(
     person("Alex", "Spiers", , "alex.d.spiers@gsk.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-8874-085X")),
@@ -56,7 +56,7 @@ LinkingTo:
     RcppParallel
 Config/Needs/website: rmarkdown, gMCP, graphicalMCP, gridExtra
 Config/roxygen2/markdown: TRUE
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/testthat/start-first: optimisation*

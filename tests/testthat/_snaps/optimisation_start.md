@@ -13,7 +13,7 @@
       .validate_start_graphs(list(list(hyp_weight = hyp_w, trans_matrix = hyp_w)), m = 5)
     Condition
       Error:
-      ! `start_graph[[1]]$trans_matrix` must be a double matrix or `NULL`, not a double vector.
+      ! `start_graph[[1]]$trans_matrix` must be a numeric matrix or `NULL`, not a double vector.
 
 ---
 

@@ -1,57 +1,62 @@
-test_that("check_double", {
+test_that("check_numeric", {
     expect_no_error(
-        check_double(c(0.1, 0.2, 0.3, NA, NA))
+        check_numeric(c(0.1, 0.2, 0.3, NA, NA))
     )
 
     expect_no_error(
-        check_double(
+        check_numeric(
             NULL,
             allow_null = TRUE
         )
     )
 
     expect_error(
-        check_double(
+        check_numeric(
             NULL,
             allow_null = FALSE
         )
     )
 
-    expect_error(
-        check_double(1:4),
-        "`1:4` must be a double, not an integer vector."
+    expect_no_error(
+        check_numeric(1:4)
     )
 
     expect_error(
-        check_double("foo"),
-        '`"foo"` must be a double, not the string "foo".'
+        check_numeric("foo"),
+        '`"foo"` must be a numeric, not the string "foo".'
     )
 
     # allow a vector of NAs
     expect_no_error(
-        check_double(
+        check_numeric(
             c(NA, NA),
             allow_na = TRUE
         )
     )
 
     expect_no_error(
-        check_double(
+        check_numeric(
             c(0.5, NA, NA),
             allow_na = TRUE
         )
     )
 
     expect_error(
-        check_double(c(NA, NA)),
-        "`c(NA, NA)` must be a double, not a logical vector.",
+        check_numeric(c(NA, NA)),
+        "`c(NA, NA)` must be a numeric, not a logical vector.",
         fixed = TRUE
     )
+
+    # check_numeric does not error for integers
+    expect_no_error(check_numeric(c(0L, 0L, 1L)))
+
+    # or for integerish
+    expect_no_error(check_numeric(c(0, 0, 1)))
 })
 
-test_that("check_double_matrix", {
+test_that("check_numeric_matrix", {
     expect_no_error(
-        check_double_matrix(
+        check_numeric_matrix(
             matrix(
                 c(
                     0.1, 0.2, 0.3, 0.4
@@ -61,37 +66,44 @@ test_that("check_double_matrix", {
     )
 
     expect_no_error(
-        check_double_matrix(
+        check_numeric_matrix(
             NULL,
             allow_null = TRUE
         )
     )
 
     expect_error(
-        check_double_matrix(
+        check_numeric_matrix(
             NULL,
             allow_null = FALSE
         )
     )
 
-    expect_error(
-        check_double_matrix(1:4),
-        "`1:4` must be a double matrix, not an integer vector."
+    # works with integers
+    expect_no_error(
+        check_numeric_matrix(
+            matrix(1:4)
+        )
     )
 
     expect_error(
-        check_double_matrix("foo"),
-        '`"foo"` must be a double matrix, not the string "foo".'
+        check_numeric_matrix(1:4),
+        "`1:4` must be a numeric matrix, not an integer vector."
     )
 
     expect_error(
-        check_double_matrix(
+        check_numeric_matrix("foo"),
+        '`"foo"` must be a numeric matrix, not the string "foo".'
+    )
+
+    expect_error(
+        check_numeric_matrix(
             matrix(
                 letters[1:9],
                 nrow = 3
             )
         ),
-        "`matrix(letters[1:9], nrow = 3)` must be a double matrix",
+        "`matrix(letters[1:9], nrow = 3)` must be a numeric matrix",
         fixed = TRUE
     )
 })
