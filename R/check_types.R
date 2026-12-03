@@ -1,9 +1,9 @@
 # these `check_()` functions complement the rlang standalone checks:
-#   * `check_numeric`: checks an input is a numeric vector.
+#   * `check_numeric`: checks an input is a numeric *vector*
 #     * `rlang::check_number_decimal()` checks for scalars, not vectors
 #     * can handle a vector of unoptimised weights (all NAs)
-#   * `check_numeric_matrix()`: checks the input is a numeric matrix
 #   * `check_integerish()`: checks an input is an integer-like *vector*
+#   * `check_numeric_matrix()`: checks the input is a numeric matrix
 
 check_numeric <- function(
     x,
