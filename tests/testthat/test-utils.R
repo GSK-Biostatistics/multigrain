@@ -45,7 +45,7 @@ test_that("trans_matrix must be a matrix", {
 
     expect_error(
         is_graph_valid(hyp_weight, not_a_matrix),
-        "`trans_matrix` must be a double matrix, not a double vector.",
+        "`trans_matrix` must be a numeric matrix, not a double vector.",
         fixed = TRUE
     )
 })

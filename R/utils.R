@@ -141,8 +141,12 @@ is_graph_valid <- function(
     tolerance = sqrt(.Machine$double.eps),
     verbose = multigrain_verbosity()
 ) {
-    check_double(hyp_weight)
-    check_double_matrix(trans_matrix)
+    check_numeric(hyp_weight)
+    hyp_weight <- safe_cast_to_double(hyp_weight)
+
+    check_numeric_matrix(trans_matrix)
+    trans_matrix <- safe_cast_to_double(trans_matrix)
+
     check_logical(sum_to_one_constraint, allow_na = FALSE)
     rlang::check_number_decimal(tolerance, min = 0)
 
