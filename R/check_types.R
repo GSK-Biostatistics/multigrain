@@ -1,36 +1,8 @@
 # these `check_()` functions complement the rlang standalone checks:
-#   * `check_integerish()`: checks an input is an integer-like *vector*
 #   * `check_numeric`: checks the input is a numeric vector. Can handle a vector
 #   of unoptimised weights (all NAs)
 #   * `check_numeric_matrix()`: checks the input is a numeric matrix
-
-check_integerish <- function(
-    x,
-    ...,
-    allow_na = FALSE,
-    allow_null = FALSE,
-    arg = rlang::caller_arg(x),
-    call = rlang::caller_env()
-) {
-    if (!missing(x)) {
-        if (rlang::is_integerish(x)) {
-            return(invisible(NULL))
-        }
-        if (allow_null && rlang::is_null(x)) {
-            return(invisible(NULL))
-        }
-    }
-
-    rlang::stop_input_type(
-        x,
-        "integer-like",
-        ...,
-        allow_na = allow_na,
-        allow_null = allow_null,
-        arg = arg,
-        call = call
-    )
-}
+#   * `check_integerish()`: checks an input is an integer-like *vector*
 
 check_numeric <- function(
     x,
@@ -86,6 +58,34 @@ check_numeric_matrix <- function(
         "a numeric matrix",
         ...,
         allow_na = FALSE,
+        allow_null = allow_null,
+        arg = arg,
+        call = call
+    )
+}
+
+check_integerish <- function(
+    x,
+    ...,
+    allow_na = FALSE,
+    allow_null = FALSE,
+    arg = rlang::caller_arg(x),
+    call = rlang::caller_env()
+) {
+    if (!missing(x)) {
+        if (rlang::is_integerish(x)) {
+            return(invisible(NULL))
+        }
+        if (allow_null && rlang::is_null(x)) {
+            return(invisible(NULL))
+        }
+    }
+
+    rlang::stop_input_type(
+        x,
+        "integer-like",
+        ...,
+        allow_na = allow_na,
         allow_null = allow_null,
         arg = arg,
         call = call
