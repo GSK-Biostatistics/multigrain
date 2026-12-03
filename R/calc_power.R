@@ -131,13 +131,13 @@ calc_power_pvals <- function(
     call = rlang::caller_env()
 ) {
     check_numeric_matrix(pvals)
-    pvals <- safe_as_double(pvals)
+    pvals <- safe_cast_to_double(pvals)
 
     check_numeric(hyp_weight)
-    hyp_weight <- safe_as_double(hyp_weight)
+    hyp_weight <- safe_cast_to_double(hyp_weight)
 
     check_numeric_matrix(trans_matrix)
-    trans_matrix <- safe_as_double(trans_matrix)
+    trans_matrix <- safe_cast_to_double(trans_matrix)
 
     rlang::check_dots_empty()
     rlang::check_number_decimal(alpha, min = 0)

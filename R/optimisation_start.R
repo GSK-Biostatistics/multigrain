@@ -73,7 +73,8 @@
 
     start_mat <- do.call(rbind, seeds)
     start_mat <- unique(start_mat, MARGIN = 1)
-    storage.mode(start_mat) <- "double"
+    start_mat <- safe_cast_to_double(start_mat)
+
     start_mat
 }
 
@@ -107,7 +108,7 @@
             arg = arg_name_w,
             call = call
         )
-        w <- safe_as_double(w)
+        w <- safe_cast_to_double(w)
 
         check_length(
             w,
@@ -125,7 +126,7 @@
             arg = arg_name_g,
             call = call
         )
-        G <- safe_as_double(G)
+        G <- safe_cast_to_double(G)
 
         check_dim(
             G,

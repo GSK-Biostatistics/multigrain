@@ -72,7 +72,7 @@ control_prepare <- function(
     check_control(ctrl, call = call)
 
     check_numeric_matrix(pvals, call = call)
-    pvals <- safe_as_double(pvals)
+    pvals <- safe_cast_to_double(pvals)
 
     rlang::check_string(verbose, call = call)
 

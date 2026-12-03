@@ -43,10 +43,10 @@ graph_optimal <- function(
     start_graph = NULL
 ) {
     check_numeric(hyp_weight)
-    hyp_weight <- safe_as_double(hyp_weight)
+    hyp_weight <- safe_cast_to_double(hyp_weight)
 
     check_numeric_matrix(trans_matrix)
-    trans_matrix <- safe_as_double(trans_matrix)
+    trans_matrix <- safe_cast_to_double(trans_matrix)
 
     check_graph_constraint(constraints, allow_null = TRUE)
     check_trial_success(trial_success, allow_null = TRUE)

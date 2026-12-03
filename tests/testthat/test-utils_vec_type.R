@@ -1,4 +1,4 @@
-test_that("safe_as_double cast to double and preserves attributes", {
+test_that("safe_cast_to_double cast to double and preserves attributes", {
     # preserves matrix dimensions
     a <- matrix(1:9, nrow = 3, byrow = TRUE)
 
@@ -8,10 +8,10 @@ test_that("safe_as_double cast to double and preserves attributes", {
         list(dim = c(3L, 3L))
     )
 
-    expect_type(safe_as_double(a), "double")
+    expect_type(safe_cast_to_double(a), "double")
     expect_identical(
         attributes(a),
-        attributes(safe_as_double(a))
+        attributes(safe_cast_to_double(a))
     )
 
     # preserves vector names
@@ -23,10 +23,10 @@ test_that("safe_as_double cast to double and preserves attributes", {
         list(names = c("foo", "bar"))
     )
 
-    expect_type(safe_as_double(b), "double")
+    expect_type(safe_cast_to_double(b), "double")
     expect_identical(
         attributes(b),
-        attributes(safe_as_double(b))
+        attributes(safe_cast_to_double(b))
     )
 
     # for a named matrix preserves both dims and dimnames
@@ -45,14 +45,14 @@ test_that("safe_as_double cast to double and preserves attributes", {
         )
     )
 
-    expect_type(safe_as_double(g), "double")
+    expect_type(safe_cast_to_double(g), "double")
     expect_identical(
         attributes(g),
-        attributes(safe_as_double(g))
+        attributes(safe_cast_to_double(g))
     )
 })
 
-test_that("safe_as_double preserves random attributes", {
+test_that("safe_cast_to_double preserves random attributes", {
     a <- 1:9
     attr(a, "foo") <- "bar"
 
@@ -62,14 +62,14 @@ test_that("safe_as_double preserves random attributes", {
         list(foo = "bar")
     )
 
-    expect_type(safe_as_double(a), "double")
+    expect_type(safe_cast_to_double(a), "double")
     expect_identical(
         attributes(a),
-        attributes(safe_as_double(a))
+        attributes(safe_cast_to_double(a))
     )
 })
 
-test_that("safe_as_double works with NAs", {
+test_that("safe_cast_to_double works with NAs", {
     a <- c(foo = NA, bar = NA, baz = NA)
 
     expect_type(a, "logical")
@@ -78,13 +78,13 @@ test_that("safe_as_double works with NAs", {
         list(names = c("foo", "bar", "baz"))
     )
 
-    expect_type(safe_as_double(a), "double")
+    expect_type(safe_cast_to_double(a), "double")
     expect_identical(
         attributes(a),
-        attributes(safe_as_double(a))
+        attributes(safe_cast_to_double(a))
     )
 })
 
-test_that("safe_as_double works with NULLs", {
-    expect_null(safe_as_double(NULL))
+test_that("safe_cast_to_double works with NULLs", {
+    expect_null(safe_cast_to_double(NULL))
 })

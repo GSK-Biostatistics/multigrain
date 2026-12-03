@@ -64,13 +64,13 @@ simulate_pvalues <- function(
     nsim = 1e5
 ) {
     check_numeric(power_nominal)
-    power_nominal <- safe_as_double(power_nominal)
+    power_nominal <- safe_cast_to_double(power_nominal)
 
     rlang::check_dots_empty()
     rlang::check_number_decimal(alpha, min = 0, max = 1)
 
     check_numeric_matrix(corr_matrix)
-    corr_matrix <- safe_as_double(corr_matrix)
+    corr_matrix <- safe_cast_to_double(corr_matrix)
 
     rlang::check_number_whole(nsim)
 

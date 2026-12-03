@@ -8,7 +8,7 @@
 #' @returns A double vector or matrix with preserved attributes.
 #'
 #' @noRd
-safe_as_double <- function(x) {
+safe_cast_to_double <- function(x) {
     check_numeric(x, allow_na = TRUE, allow_null = TRUE)
 
     if (!is.null(x)) {
