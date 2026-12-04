@@ -12,7 +12,7 @@ validate_multigrain_graph <- function(
 
     checks <- list(
         hyp_weight = validate_hyp_weight(x),
-        hyp_weight_sum = validate_hyp_weight_sum(x),
+
         trans_matrix_square = validate_trans_matrix_square(x),
         trans_matrix_consistency = validate_tm_consistency(x),
         trans_matrix_diagonal = validate_trans_matrix_diagonal(x),
@@ -65,7 +65,6 @@ is_valid_multigrain_graph <- function(x) {
 
 # hyp_weight validation --------------------------------------------------
 validate_hyp_weight <- function(x) {
-    # browser()
     tolerance <- graph_get_tolerance(x)
     arg_name <- "hyp_weight"
 
@@ -83,6 +82,12 @@ validate_hyp_weight <- function(x) {
     hyp_weight_lt0 <- validate_vec_lt0(
         x$hyp_weight,
         arg_name = arg_name
+    )
+
+    hyp_weight_sum <- validate_vec_sum(
+        x$hyp_weight,
+        arg_name = arg_name,
+        tolerance = tolerance
     )
 
     dplyr::bind_rows(
@@ -428,6 +433,7 @@ validate_hyp_weight_sum <- function(x) {
         message = msg
     )
 }
+
 
 # trans-matrix validation ------------------------------------------------
 validate_trans_matrix_square <- function(x) {
