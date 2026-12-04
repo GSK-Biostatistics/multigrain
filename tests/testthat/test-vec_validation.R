@@ -32,7 +32,7 @@ test_that("validate_vec_gt1 passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All {.arg hyp_constraint} values are less than or equal to {.field 1}."
+        "All {.arg hyp_constraint} values are less than or equal to {.val 1}."
     )
 })
 
@@ -43,7 +43,7 @@ test_that("validate_vec_gt1 fails", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some {.arg hyp_constraint} values are greater than {.field 1}."
+        "Some {.arg hyp_constraint} values are greater than {.val 1}."
     )
 })
 
@@ -56,7 +56,7 @@ test_that("validate_vec_gt1 with NAs passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All {.arg hyp_constraint} values are less than or equal to {.field 1}."
+        "All {.arg hyp_constraint} values are less than or equal to {.val 1}."
     )
 })
 
@@ -68,7 +68,7 @@ test_that("validate_vec_gt1 with tolerance", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some {.arg hyp_constraint} values are greater than {.field 1}."
+        "Some {.arg hyp_constraint} values are greater than {.val 1}."
     )
 
     # passes when we allow it to be more permissive
@@ -81,6 +81,6 @@ test_that("validate_vec_gt1 with tolerance", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All {.arg hyp_constraint} values are less than or equal to {.field 1}."
+        "All {.arg hyp_constraint} values are less than or equal to {.val 1}."
     )
 })
