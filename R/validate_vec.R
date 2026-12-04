@@ -47,6 +47,7 @@ validate_vec_complete <- function(
     )
 }
 
+# TODO use upper-bound instead of gt
 
 # Values not greater than an upper bound ---------------------------------
 
@@ -83,6 +84,7 @@ validate_vec_upper_bound <- function(
     )
 }
 
+# TODO use lower-bound instead of lt
 
 # Values are not negative ------------------------------------------------
 
