@@ -11,7 +11,6 @@ validate_multigrain_graph <- function(
         hyp_weight = validate_hyp_weight(x),
         trans_matrix = validate_trans_matrix(x),
 
-        trans_matrix_gt1 = validate_trans_matrix_gt1(x),
         trans_matrix_lt0 = validate_trans_matrix_lt0(x)
     )
 
@@ -121,38 +120,21 @@ validate_trans_matrix <- function(x) {
         arg_name = arg_name
     )
 
+    tm_gt1 <- validate_matrix_gt1(
+        tm,
+        tolerance = tolerance,
+        arg_name = arg_name
+    )
+
     dplyr::bind_rows(
         tm_square,
         tm_dims,
         tm_complete,
-        tm_diagonal
+        tm_diagonal,
+        tm_gt1
     )
 }
 
-
-validate_trans_matrix_gt1 <- function(x) {
-    tm <- x$trans_matrix
-    tolerance <- graph_get_tolerance(x)
-
-    # See the comment in `validate_vec_gt1()`: tolerance applies only
-    # to the upper bound, not to the lower bound (`validate_trans_matrix_lt0()`)
-    failed <- any(tm - 1 > tolerance, na.rm = TRUE)
-
-    if (failed) {
-        msg <- "Some {.arg trans_matrix} values are greater than {.field 1}."
-    } else {
-        msg <- glue::glue(
-            "All {{.arg trans_matrix}} values are less than or equal to \\
-            {{.field 1}}."
-        )
-    }
-
-    check_result_tibble(
-        check = "trans_matrix_gt1",
-        passed = !failed,
-        message = msg
-    )
-}
 
 validate_trans_matrix_lt0 <- function(x) {
     tm <- x$trans_matrix
