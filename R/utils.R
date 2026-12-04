@@ -87,10 +87,10 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #'   where both the transition matrix rows are not constrained to sum-to-one,
 #'   for example in a fixed sequence. Defaults to `TRUE`.
 #' @param tolerance numeric >= 0. The tolerance when evaluating the sum-to-one
-#'   constraints of the hypothesis weights and transition matrix rows. The
-#'   default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)` (the
-#'   standard R definition of  "practically equal", as used by
-#'   [base::all.equal()]).
+#'   and upper-bound constraints of the hypothesis weights and transition
+#'   matrix rows. The default value is close to `1.5e-8` - i.e.
+#'   `sqrt(.Machine$double.eps)` (the standard R definition of
+#'   "practically equal", as used by [base::all.equal()]).
 #' @param verbose An optional string controlling verbosity (`"detail"` >
 #'   `"info"` > `"silent"`). Verbosity can also be set at package level with the
 #'   `multigrain.verbosity` option (see [multigrain_verbosity()]):
