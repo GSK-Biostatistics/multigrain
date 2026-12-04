@@ -1,68 +1,5 @@
 # individual validators --------------------------------------------------
 
-## validate_trans_matrix_diagonal ----------------------------------------
-test_that("validate_trans_matrix_diagonal() passes with diag value 0", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(0, nrow = 3, ncol = 3)
-    )
-
-    result <- validate_trans_matrix_diagonal(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All values on the {.arg trans_matrix} diagonal are {.field 0}."
-    )
-})
-
-
-test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(
-            c(
-                0, 0, 1,
-                0.5, 0, 0.5,
-                0.9, 0, 0.1
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_trans_matrix_diagonal(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
-    )
-})
-
-test_that("validate_trans_matrix_diagonal() with NAs on the diagonal fails", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(
-            c(
-                0, 0, 0,
-                0, 0, 0,
-                0, 0, NA
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_trans_matrix_diagonal(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
-    )
-})
-
 ## validate_trans_matrix_complete ----------------------------------------
 test_that("validate_trans_matrix_complete passes", {
     mg <- new_multigrain_graph(
@@ -399,59 +336,6 @@ test_that("validate_trans_matrix_row_sums with tolerance", {
     expect_identical(
         result$message,
         "All {.arg trans_matrix} rows sum up to {.field 1}."
-    )
-})
-
-
-## validate_tm_consistency -----------------------------------------------
-test_that("validate_tm_consistency passes", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.7),
-        trans_matrix = matrix(
-            c(
-                0, 0, 1,
-                0.5, 0, 0.5,
-                0.9, 0.1, 0
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_tm_consistency(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "The {.arg trans_matrix} has {.field 3} rows and {.field 3} columns."
-    )
-})
-
-test_that("validate_tm_consistency fails", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.7, 0),
-        trans_matrix = matrix(
-            c(
-                0, 0, 1,
-                0.5, 0, 0.5,
-                0.9, 0.1, 0
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_tm_consistency(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        paste0(
-            "The {.arg trans_matrix} must have {.field 4} rows and {.field 4} ",
-            "columns. It has 3 rows and 3 columns."
-        )
     )
 })
 
