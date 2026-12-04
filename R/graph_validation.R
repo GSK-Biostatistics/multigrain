@@ -95,36 +95,37 @@ validate_hyp_weight <- function(x) {
 
 # trans-matrix validation ------------------------------------------------
 validate_trans_matrix <- function(x) {
+    tm <- x$trans_matrix
     tolerance <- graph_get_tolerance(x)
     m <- graph_get_m(x)
     arg_name <- "trans_matrix"
 
-    trans_matrix_square <- validate_matrix_square(
-        x$trans_matrix,
+    tm_square <- validate_matrix_square(
+        tm,
         arg_name = arg_name
     )
 
-    trans_matrix_dims <- validate_matrix_dims(
-        x$trans_matrix,
+    tm_dims <- validate_matrix_dims(
+        tm,
         m = m,
         arg_name = arg_name
     )
 
-    trans_matrix_complete <- validate_matrix_complete(
-        x$trans_matrix,
+    tm_complete <- validate_matrix_complete(
+        tm,
         arg_name = arg_name
     )
 
-    trans_matrix_diagonal <- validate_matrix_diagonal(
-        x$trans_matrix,
+    tm_diagonal <- validate_matrix_diagonal(
+        tm,
         arg_name = arg_name
     )
 
     dplyr::bind_rows(
-        trans_matrix_square,
-        trans_matrix_dims,
-        trans_matrix_complete,
-        trans_matrix_diagonal
+        tm_square,
+        tm_dims,
+        tm_complete,
+        tm_diagonal
     )
 }
 
