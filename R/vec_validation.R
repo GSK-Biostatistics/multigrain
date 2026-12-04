@@ -41,12 +41,12 @@ validate_vec_gt1 <- function(
 
     if (failed) {
         msg <- glue::glue(
-            "Some {{.arg {arg_name}}} values are greater than {{.val 1}}."
+            "Some {{.arg {arg_name}}} values are greater than {{.field 1}}."
         )
     } else {
         msg <- glue::glue(
             "All {{.arg {arg_name}}} values are less than or equal to \\
-            {{.val 1}}."
+            {{.field 1}}."
         )
     }
 
@@ -69,11 +69,11 @@ validate_vec_lt0 <- function(
     if (passed) {
         msg <- glue::glue(
             "All {{.arg {arg_name}}} values are greater than or equal to \\
-            {{.val 0}}."
+            {{.field 0}}."
         )
     } else {
         msg <- glue::glue(
-            "Some {{.arg {arg_name}}} values are less than {{.val 0}}."
+            "Some {{.arg {arg_name}}} values are less than {{.field 0}}."
         )
     }
 
