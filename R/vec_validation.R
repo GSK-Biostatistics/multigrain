@@ -64,6 +64,7 @@ validate_vec_lt0 <- function(
     arg_name = c("hyp_constraint", "hyp_weight")
 ) {
     arg_name <- rlang::arg_match(arg_name)
+
     passed <- all(x >= 0, na.rm = TRUE)
 
     if (passed) {
@@ -79,6 +80,44 @@ validate_vec_lt0 <- function(
 
     check_result_tibble(
         check = "vec_lt0",
+        passed = passed,
+        message = msg
+    )
+}
+
+
+# Validate the vector sum ------------------------------------------------
+
+validate_vec_sum <- function(
+    x,
+    compare_to = 1,
+    arg_name = c("hyp_constraint", "hyp_weight"),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    vec_sum <- sum(x)
+
+    passed <- isTRUE(
+        check_equal(
+            vec_sum,
+            compare_to = compare_to,
+            tolerance = tolerance
+        )
+    )
+
+    if (passed) {
+        msg <- glue::glue(
+            "The sum of {{.arg {arg_name}}} is {{.field {compare_to}}}."
+        )
+    } else {
+        msg <- glue::glue(
+            "The sum of {{.arg {arg_name}}} is not {{.field {compare_to}}}."
+        )
+    }
+
+    check_result_tibble(
+        check = "hyp_weight_sum",
         passed = passed,
         message = msg
     )

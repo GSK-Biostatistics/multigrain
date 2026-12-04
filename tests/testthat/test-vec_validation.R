@@ -128,3 +128,52 @@ test_that("validate_vec_lt0 fails", {
         "Some {.arg hyp_constraint} values are less than {.field 0}."
     )
 })
+
+
+# validate_vec_sum -------------------------------------------------------
+test_that("validate_vec_sum passes", {
+    result <- validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1))
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "The sum of {.arg hyp_constraint} is {.field 1}."
+    )
+})
+
+test_that("validate_vec_sum fails", {
+    result <- validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0))
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "The sum of {.arg hyp_constraint} is not {.field 1}."
+    )
+})
+
+test_that("validate_vec_sum with tolerance", {
+    # fails with the default tolerance
+    result <- validate_vec_sum(c(0.0001, 0.2, 0.3, 0.4, 0.1))
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "The sum of {.arg hyp_constraint} is not {.field 1}."
+    )
+
+    # passes with more permissive tolerance
+    result <- validate_vec_sum(
+        c(0.0001, 0.2, 0.3, 0.4, 0.1),
+        tolerance = 0.0001
+    )
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "The sum of {.arg hyp_constraint} is {.field 1}."
+    )
+})
