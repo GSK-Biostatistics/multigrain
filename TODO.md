@@ -50,7 +50,8 @@ This text is not a task.
     graph_constraint_prepare() |>
     ...
     ```
-- [ ] revisit cyclomatic complexity (the linter is set at 22 for now, reduce it to 15)
+- [ ] revisit cyclomatic complexity (the linter is set at 18 for now, reduce it to 15)
+- [ ] Revisit `verbose` (ensure it behaves as expected)
 
 
 ## Performance
@@ -111,9 +112,9 @@ This text is not a task.
 - [ ] use the `@family` tag to group function docs in the same manner as the pkgdown website groups.
 - [ ] remove deprecated params? given this is going to be the first CRAN release?
 - [ ] `trial_success()` vignette
-- [ ] pkgdown website preview for PRs
 - [ ] Add a non-technical introduction to the logic / business need / approach behind {multigrain}
-
+- [ ] Adopt consistent terminology:
+    * "transition matrix" and "transition weight constraint matrix"
 
 # Backlog (postponed tasks)
 
@@ -121,6 +122,7 @@ This text is not a task.
 
 # Done ✓
 
+- [x] Solve issues of contradictions in tolerance (tolerance not extracted or not passed down).
 - [x] do not inform about the diagnosis mode when running with `diagnosis = TRUE`.
     - e.g. in tests `gc[["trans_constraint", tolerance = 0, diagnose = TRUE]] <- tolerance_tc`
 - [x] add package-level verbosity control
@@ -138,6 +140,10 @@ This text is not a task.
     - [x] `check_graph_optimal()`
 - [x] add a `multigrain_graph_optimal` constructor.
 - [x] ~~This task has been declined~~ (declined)
+
+## Documentation
+
+- [x] pkgdown website preview for PRs
 
 ## Documentation for OSS release
 
