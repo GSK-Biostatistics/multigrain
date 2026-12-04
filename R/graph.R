@@ -45,6 +45,7 @@ multigrain_graph <- function(
 
     rlang::check_number_decimal(tolerance, min = 0)
     tolerance <- as.double(tolerance)
+
     check_logical(sum_to_one_constraint, allow_na = FALSE)
     check_logical(error_on_fail, allow_na = FALSE)
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
