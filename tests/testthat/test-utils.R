@@ -39,6 +39,20 @@ test_that("trans_matrix as integer matrix is not rejected", {
     expect_no_error(is_graph_valid(hyp_weight, trans_matrix))
 })
 
+test_that("hyp_weight as integer is not rejected", {
+    hyp_weight <- c(0L, 1L)
+    trans_matrix <- matrix(c(0, 1, 1, 0), nrow = 2)
+
+    expect_no_error(is_graph_valid(hyp_weight, trans_matrix))
+})
+
+test_that("trans_matrix as integer matrix is not rejected", {
+    hyp_weight <- c(0.5, 0.5)
+    trans_matrix <- matrix(c(0L, 1L, 1L, 0L), nrow = 2)
+
+    expect_no_error(is_graph_valid(hyp_weight, trans_matrix))
+})
+
 test_that("trans_matrix must be a matrix", {
     hyp_weight <- c(10.5, 0.5)
     not_a_matrix <- c(1, 0, 0, 1)
