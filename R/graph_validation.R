@@ -9,8 +9,8 @@ validate_multigrain_graph <- function(
 
     checks <- list(
         hyp_weight = validate_hyp_weight(x),
+        trans_matrix = validate_trans_matrix(x),
 
-        trans_matrix_square = validate_trans_matrix_square(x),
         trans_matrix_consistency = validate_tm_consistency(x),
         trans_matrix_diagonal = validate_trans_matrix_diagonal(x),
         trans_matrix_complete = validate_trans_matrix_complete(x),
@@ -97,19 +97,20 @@ validate_hyp_weight <- function(x) {
 
 
 # trans-matrix validation ------------------------------------------------
-validate_trans_matrix_square <- function(x) {
-    trans_matrix <- x$trans_matrix
+validate_trans_matrix <- function(x) {
+    tolerance <- graph_get_tolerance(x)
+    arg_name <- "trans_matrix"
 
-    passed <- dim(trans_matrix)[1] == dim(trans_matrix)[2]
-    msg_pass <- "The {.arg trans_matrix} is square."
-    msg_fail <- "The {.arg trans_matrix} is not square."
+    trans_matrix_square <- validate_matrix_square(
+        x$trans_matrix,
+        arg_name = arg_name
+    )
 
-    check_result_tibble(
-        check = "trans_matrix_square",
-        passed = passed,
-        message = if (passed) msg_pass else msg_fail
+    dplyr::bind_rows(
+        trans_matrix_square
     )
 }
+
 
 validate_trans_matrix_diagonal <- function(x) {
     trans_matrix <- x$trans_matrix

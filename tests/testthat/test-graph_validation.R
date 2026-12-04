@@ -1,47 +1,5 @@
 # individual validators --------------------------------------------------
 
-## validate_trans_matrix_square ------------------------------------------
-test_that("validate_trans_matrix_square() passes for a square matrix", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(0, nrow = 3, ncol = 3)
-    )
-
-    result <- validate_trans_matrix_square(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "The {.arg trans_matrix} is square."
-    )
-})
-
-test_that("validate_trans_matrix_square() fails for a non-square matrix", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(0, nrow = 3, ncol = 2)
-    )
-
-    result <- validate_trans_matrix_square(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "The {.arg trans_matrix} is not square."
-    )
-})
-
-test_that("validate_trans_matrix_square() handles a single row or column", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(0, nrow = 1, ncol = 1)
-    )
-
-    result <- validate_trans_matrix_square(mg)
-
-    expect_true(result$passed)
-})
-
-
 ## validate_trans_matrix_diagonal ----------------------------------------
 test_that("validate_trans_matrix_diagonal() passes with diag value 0", {
     mg <- new_multigrain_graph(
