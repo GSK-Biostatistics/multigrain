@@ -200,27 +200,6 @@
     Message
       x Some hypothesis weight constraint values are less than 0.
 
-# diagnose_hyp_constraint_na() works
-
-    Code
-      diagnose_hyp_constraint_na(new_graph_constraint(c(NA, NA, 0, 0, 0)))
-    Message
-      v The hypothesis weights constraint vector is correctly defined for optimising 2 weights.
-
----
-
-    Code
-      diagnose_hyp_constraint_na(new_graph_constraint(c(NA, 0, 0, 0.2, 0.7)))
-    Message
-      x A single hypothesis weight constraint cannot be optimised as weights must add up to 1.
-
----
-
-    Code
-      diagnose_hyp_constraint_na(new_graph_constraint(c(0.1, 0, 0, 0.2, 0.7)))
-    Message
-      i The hypothesis weights constraint vector is complete and no weights will be optimised.
-
 # diagnose_hyp_constraint() works
 
     Code
