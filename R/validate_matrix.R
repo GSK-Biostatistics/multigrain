@@ -82,8 +82,8 @@ validate_matrix_complete <- function(
     arg_name = c("trans_constraint", "trans_matrix")
 ) {
     arg_name <- rlang::arg_match(arg_name)
-    row_sums <- rowSums(x)
 
+    row_sums <- rowSums(x)
     passed <- !anyNA(x)
 
     msg_pass <- glue::glue(
@@ -98,5 +98,36 @@ validate_matrix_complete <- function(
         check = "matrix_complete",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
+    )
+}
+
+
+# TODO replace gt1 with upper-bound
+
+# Matrix values are not greater than 1 -----------------------------------
+
+validate_matrix_gt1 <- function(
+    x,
+    arg_name = c("trans_constraint", "trans_matrix"),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    # See the comment in `validate_vec_gt1()`: tolerance applies only
+    # to the upper bound, not to the lower bound (`validate_matrix_lt0()`)
+    failed <- any(x - 1 > tolerance, na.rm = TRUE)
+
+    msg_fail <- glue::glue(
+        "Some {{.arg {arg_name}}} values are greater than {{.field 1}}."
+    )
+
+    msg_pass <- glue::glue(
+        "All {{.arg {arg_name}}} values are less than or equal to {{.field 1}}."
+    )
+
+    check_result_tibble(
+        check = "matrix_gt1",
+        passed = !failed,
+        message = if (failed) msg_fail else msg_pass
     )
 }
