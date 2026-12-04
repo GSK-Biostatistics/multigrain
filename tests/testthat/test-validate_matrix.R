@@ -288,3 +288,73 @@ test_that("validate_matrix_gt1 with tolerance", {
         "All {.arg trans_constraint} values are less than or equal to {.field 1}."
     )
 })
+
+test_that("validate_matrix_lt0 passes", {
+    mg <- matrix(
+        c(
+            0, 0, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_lt0(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        paste0(
+            "All {.arg trans_constraint} values are greater than or equal to",
+            " {.field 0}."
+        )
+    )
+})
+
+test_that("validate_matrix_lt0 passes with NAs", {
+    # NAs are out-of-scope here - handled by `validate_matrix_complete()`
+    mg <- matrix(
+        c(
+            0, 0, 1,
+            0.5, 0, NA,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_lt0(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        paste0(
+            "All {.arg trans_constraint} values are greater than or equal to",
+            " {.field 0}."
+        )
+    )
+})
+
+test_that("validate_matrix_lt0 fails", {
+    mg <- matrix(
+        c(
+            0, -0.1, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_lt0(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some {.arg trans_constraint} values are less than {.field 0}."
+    )
+})
