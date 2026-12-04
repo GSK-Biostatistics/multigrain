@@ -11,8 +11,8 @@
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
-      v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
+      v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       v All `trans_matrix` rows sum up to 1.
@@ -70,8 +70,8 @@
       x The sum of `hyp_weight` is not 1.
       v The `trans_matrix` is square.
       x The `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
-      v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
+      v All values on the `trans_matrix` diagonal are 0.
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
       x At least one `trans_matrix` row does not sum up to 1.
@@ -97,8 +97,8 @@
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
-      v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
+      v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
     Output
@@ -125,8 +125,8 @@
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
-      v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
+      v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x At least one `trans_matrix` row does not sum up to 1.
@@ -146,8 +146,8 @@
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
-      v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
+      v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x At least one `trans_matrix` row does not sum up to 1.
@@ -167,8 +167,8 @@
       v The sum of `hyp_weight` is 1.
       v The `trans_matrix` is square.
       v The `trans_matrix` has 3 rows and 3 columns.
-      v All values on the `trans_matrix` diagonal are 0.
       v No `trans_matrix` rows contain missing values.
+      v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x At least one `trans_matrix` row does not sum up to 1.

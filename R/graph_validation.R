@@ -123,8 +123,8 @@ validate_trans_matrix <- function(x) {
     dplyr::bind_rows(
         trans_matrix_square,
         trans_matrix_dims,
-        trans_matrix_diagonal,
-        trans_matrix_complete
+        trans_matrix_complete,
+        trans_matrix_diagonal
     )
 }
 
