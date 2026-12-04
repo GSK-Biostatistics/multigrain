@@ -19,6 +19,7 @@ validate_vec_complete <- function(
     )
 }
 
+# TODO use upper-bound instead of gt
 
 # Values not greater than 1 ----------------------------------------------
 validate_vec_gt1 <- function(
@@ -50,6 +51,7 @@ validate_vec_gt1 <- function(
     )
 }
 
+# TODO use lower-bound instead of lt
 
 # Values not less than 0 -------------------------------------------------
 validate_vec_lt0 <- function(
