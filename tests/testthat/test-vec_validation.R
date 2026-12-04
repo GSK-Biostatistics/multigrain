@@ -7,7 +7,7 @@ test_that("validate_vec_complete passes", {
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "{.arg hyp_weight} does not contain missing values."
+        "{.arg hyp_constraint} does not contain missing values."
     )
 })
 
@@ -18,6 +18,69 @@ test_that("validate_vec_complete fails", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "{.arg hyp_weight} contains missing values."
+        "{.arg hyp_constraint} contains missing values."
+    )
+})
+
+
+# validate_vec_gt1 -------------------------------------------------------
+
+test_that("validate_vec_gt1 passes", {
+    result <- validate_vec_gt1(c(0, 0, 0))
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_constraint} values are less than or equal to {.field 1}."
+    )
+})
+
+test_that("validate_vec_gt1 fails", {
+    result <- validate_vec_gt1(c(0, 0, 1.1))
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some {.arg hyp_constraint} values are greater than {.field 1}."
+    )
+})
+
+test_that("validate_vec_gt1 with NAs passes", {
+    # NAs are out-of-scope here
+    # they should be delegated to `validate_vec_complete()`
+    result <- validate_vec_gt1(c(0, 0, 0, NA))
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_constraint} values are less than or equal to {.field 1}."
+    )
+})
+
+test_that("validate_vec_gt1 with tolerance", {
+    # fails when using the default tolerance
+    result <- validate_vec_gt1(c(0, 0, 1.0001))
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some {.arg hyp_constraint} values are greater than {.field 1}."
+    )
+
+    # passes when we allow it to be more permissive
+    result <- validate_vec_gt1(
+        c(0, 0, 1.0001),
+        tolerance = 0.001
+    )
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_constraint} values are less than or equal to {.field 1}."
     )
 })
