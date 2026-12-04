@@ -69,7 +69,7 @@
       gc$hyp_constraint <- "A"
     Condition
       Error in `graph_constraint()`:
-      ! `hyp_constraint` must be a double or `NA`, not the string "A".
+      ! `hyp_constraint` must be a numeric or `NA`, not the string "A".
 
 ---
 
@@ -149,7 +149,7 @@
       gc$trans_constraint <- "A"
     Condition
       Error in `graph_constraint()`:
-      ! `trans_constraint` must be a double matrix, not the string "A".
+      ! `trans_constraint` must be a numeric matrix, not the string "A".
 
 ---
 

@@ -63,10 +63,15 @@ simulate_pvalues <- function(
     corr_matrix = diag(length(power_nominal)),
     nsim = 1e5
 ) {
-    check_double(power_nominal)
+    check_numeric(power_nominal)
+    power_nominal <- safe_cast_to_double(power_nominal)
+
     rlang::check_dots_empty()
     rlang::check_number_decimal(alpha, min = 0, max = 1)
-    check_double_matrix(corr_matrix)
+
+    check_numeric_matrix(corr_matrix)
+    corr_matrix <- safe_cast_to_double(corr_matrix)
+
     rlang::check_number_whole(nsim)
 
     # Calculate non-centrality parameter (ncp) using the calc_ncp function

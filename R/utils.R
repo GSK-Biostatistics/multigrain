@@ -53,7 +53,9 @@ get_diag_idx <- function(n) {
 #' # Custom significance level
 #' calc_ncp(power = c(0.8, 0.9), alpha = 0.01)
 calc_ncp <- function(power, alpha = 0.025) {
-    check_double(power)
+    check_numeric(power)
+    power <- safe_cast_to_double(power)
+
     rlang::check_number_decimal(alpha, min = 0, max = 1)
 
     rep(stats::qnorm(1 - alpha), length(power)) - stats::qnorm(1 - power)
@@ -264,7 +266,9 @@ normalise_sum <- function(
     target = 1,
     tolerance = sqrt(.Machine$double.eps)
 ) {
-    check_double(x)
+    check_numeric(x)
+    x <- safe_cast_to_double(x)
+
     rlang::check_dots_empty()
     check_integerish(fixed_idx)
     rlang::check_number_decimal(target)

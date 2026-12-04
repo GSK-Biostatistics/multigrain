@@ -73,7 +73,8 @@
 
     start_mat <- do.call(rbind, seeds)
     start_mat <- unique(start_mat, MARGIN = 1)
-    storage.mode(start_mat) <- "double"
+    start_mat <- safe_cast_to_double(start_mat)
+
     start_mat
 }
 
@@ -101,12 +102,13 @@
 
         arg_name_w <- glue::glue("start_graph[[{i}]]$hyp_weight")
 
-        check_double(
+        check_numeric(
             w,
             allow_null = TRUE,
             arg = arg_name_w,
             call = call
         )
+        w <- safe_cast_to_double(w)
 
         check_length(
             w,
@@ -118,12 +120,13 @@
 
         arg_name_g <- glue::glue("start_graph[[{i}]]$trans_matrix")
 
-        check_double_matrix(
+        check_numeric_matrix(
             G,
             allow_null = TRUE,
             arg = arg_name_g,
             call = call
         )
+        G <- safe_cast_to_double(G)
 
         check_dim(
             G,

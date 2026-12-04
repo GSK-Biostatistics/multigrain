@@ -121,11 +121,13 @@ graph_constraint <- function(
 
     rlang::check_dots_empty()
     check_character(names)
-    check_double(hyp_constraint, allow_na = TRUE)
 
-    hyp_constraint <- vctrs::vec_cast(hyp_constraint, double())
+    check_numeric(hyp_constraint, allow_na = TRUE)
+    hyp_constraint <- safe_cast_to_double(hyp_constraint)
 
-    check_double_matrix(trans_constraint)
+    check_numeric_matrix(trans_constraint)
+    trans_constraint <- safe_cast_to_double(trans_constraint)
+
     check_logical(diagnose, allow_na = FALSE)
     rlang::check_number_decimal(tolerance, min = 0)
 
