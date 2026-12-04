@@ -181,15 +181,17 @@ validate_multigrain_graph <- function(
 ) {
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
-    checks <- list(
-        hyp_weight = validate_hyp_weight(x),
-        trans_matrix = validate_trans_matrix(
-            x,
-            sum_to_one_constraint = sum_to_one_constraint
-        )
+    hw_checks <- validate_hyp_weight(x)
+    tm_checks <- validate_trans_matrix(
+        x,
+        sum_to_one_constraint = sum_to_one_constraint
     )
 
-    status <- purrr::list_rbind(checks)
+    status <- dplyr::bind_rows(
+        hw_checks,
+        tm_checks
+    )
+
     attr(x, "validation_status") <- status
 
     valid_graph <- all(status$passed)
@@ -218,11 +220,11 @@ validate_multigrain_graph <- function(
 }
 
 
-# hyp_weight validation --------------------------------------------------
+## hyp_weight validation -------------------------------------------------
 validate_hyp_weight <- function(x) {
-    tolerance <- graph_get_tolerance(x)
-    arg_name <- "hyp_weight"
     hw <- x$hyp_weight
+    arg_name <- "hyp_weight"
+    tolerance <- graph_get_tolerance(x)
 
     hyp_weight_complete <- validate_vec_complete(hw, arg_name = arg_name)
 
@@ -249,12 +251,13 @@ validate_hyp_weight <- function(x) {
 }
 
 
-# trans-matrix validation ------------------------------------------------
+## trans-matrix validation -----------------------------------------------
 validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
     tm <- x$trans_matrix
+    arg_name <- "trans_matrix"
+
     tolerance <- graph_get_tolerance(x)
     m <- graph_get_m(x)
-    arg_name <- "trans_matrix"
 
     tm_square <- validate_matrix_square(tm, arg_name = arg_name)
 
