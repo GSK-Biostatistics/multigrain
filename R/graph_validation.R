@@ -28,7 +28,6 @@ validate_multigrain_graph <- function(
     }
 
     status <- purrr::list_rbind(checks)
-
     attr(x, "validation_status") <- status
 
     valid_graph <- all(status$passed)

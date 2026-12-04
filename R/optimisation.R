@@ -217,7 +217,9 @@ graph_optimise <- function(
         hyp_weight = clean_graph$hyp_weight,
         trans_matrix = clean_graph$trans_matrix,
         alpha = alpha,
-        custom_power = list(trial_success = trial_success),
+        custom_power = list(
+            trial_success = trial_success
+        ),
         tolerance = tolerance
     )
 
