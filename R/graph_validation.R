@@ -8,7 +8,8 @@ validate_multigrain_graph <- function(
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
     checks <- list(
-        hyp_weight_complete = validate_hyp_weight_complete(x),
+        # hyp_weight_complete = validate_hyp_weight_complete(x),
+        hyp_weight_complete = validate_vec_complete(x$hyp_weight),
         hyp_weight_gt1 = validate_hyp_weight_gt1(x),
         hyp_weight_lt0 = validate_hyp_weight_lt0(x),
         hyp_weight_sum = validate_hyp_weight_sum(x),
