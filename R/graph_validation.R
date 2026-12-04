@@ -43,12 +43,6 @@ validate_multigrain_graph <- function(
     x
 }
 
-is_valid_multigrain_graph <- function(x) {
-    check_multigrain_graph(x)
-
-    isTRUE(attr(x, "valid"))
-}
-
 
 # hyp_weight validation --------------------------------------------------
 validate_hyp_weight <- function(x) {
