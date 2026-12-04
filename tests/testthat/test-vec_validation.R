@@ -101,3 +101,30 @@ test_that("validate_vec_lt0 passes", {
         "All {.arg hyp_weight} values are greater than or equal to {.val 0}."
     )
 })
+
+test_that("validate_vec_lt0 passes with NAs", {
+    # NAs are out-of-scope here
+    # they should be handled with `validate_vec_complete()`
+    result <- validate_vec_lt0(
+        c(0, 0, 0, NA),
+        arg_name = "hyp_weight"
+    )
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_weight} values are greater than or equal to {.val 0}."
+    )
+})
+
+test_that("validate_vec_lt0 fails", {
+    result <- validate_vec_lt0(c(0, 0, -0.1))
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "Some {.arg hyp_constraint} values are less than {.val 0}."
+    )
+})
