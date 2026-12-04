@@ -159,3 +159,38 @@ validate_matrix_lt0 <- function(
         message = if (passed) msg_pass else msg_fail
     )
 }
+
+
+# Matrix rows sums -------------------------------------------------------
+
+validate_matrix_row_sums <- function(
+    x,
+    arg_name = c("trans_constraint", "trans_matrix"),
+    compare_to = 1,
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    row_sums <- rowSums(x)
+    passed <- isTRUE(
+        check_equal(
+            row_sums,
+            compare_to = compare_to,
+            tolerance = tolerance
+        )
+    )
+
+    msg_pass <- glue::glue(
+        "All {{.arg {arg_name}}} rows sum up to {{.field 1}}."
+    )
+
+    msg_fail <- glue::glue(
+        "At least one {{.arg {arg_name}}} row does not sum up to {{.field 1}}."
+    )
+
+    check_result_tibble(
+        check = "matrix_row_sums",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
+}

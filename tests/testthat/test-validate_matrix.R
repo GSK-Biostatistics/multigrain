@@ -358,3 +358,80 @@ test_that("validate_matrix_lt0 fails", {
         "Some {.arg trans_constraint} values are less than {.field 0}."
     )
 })
+
+
+# validate_matrix_row_sums -----------------------------------------------
+
+test_that("validate_matrix_row_sums passes", {
+    mg <- matrix(
+        c(
+            0, 0, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_row_sums(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg trans_constraint} rows sum up to {.field 1}."
+    )
+})
+
+test_that("validate_matrix_row_sums fails", {
+    mg <- matrix(
+        c(
+            0, 0, 1,
+            0.5, 0, 0.5,
+            0.9, 0.2, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_row_sums(mg, arg_name = "trans_matrix")
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "At least one {.arg trans_matrix} row does not sum up to {.field 1}."
+    )
+})
+
+test_that("validate_matrix_row_sums with tolerance", {
+    mg <- matrix(
+        c(
+            0, 0.0001, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    # fails with the default tolerance
+    result <- validate_matrix_row_sums(mg, arg_name = "trans_matrix")
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "At least one {.arg trans_matrix} row does not sum up to {.field 1}."
+    )
+
+    # passes with more permissive tolerance
+    result <- validate_matrix_row_sums(mg, tolerance = 0.0001)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg trans_constraint} rows sum up to {.field 1}."
+    )
+})
