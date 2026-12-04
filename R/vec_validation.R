@@ -2,8 +2,10 @@
 
 validate_vec_complete <- function(
     x,
-    arg_name = "hyp_weight"
+    arg_name = c("hyp_constraint", "hyp_weight")
 ) {
+    arg_name <- rlang::arg_match(arg_name)
+
     passed <- !anyNA(x)
     if (passed) {
         msg <- glue::glue(
@@ -16,8 +18,41 @@ validate_vec_complete <- function(
     }
 
     check_result_tibble(
-        check = as.character(glue::glue("{arg_name}_complete")),
+        check = "vec_complete",
         passed = passed,
+        message = msg
+    )
+}
+
+
+validate_vec_gt1 <- function(
+    x,
+    arg_name = c("hyp_constraint", "hyp_weight"),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    # `tolerance` only applies to the upper bound (comparisons to 1): values
+    # a hair above 1 are floating-point noise around an expected equality.
+    # The lower bound (>= 0, see `validate_hyp_weight_lt0()`) is a hard
+    # constraint with no equivalent "expected equality" to be tolerant of,
+    # so negative values are never accepted regardless of tolerance.
+    failed <- any(x - 1 > tolerance, na.rm = TRUE)
+
+    if (failed) {
+        msg <- glue::glue(
+            "Some {{.arg {arg_name}}} values are greater than {{.field 1}}."
+        )
+    } else {
+        msg <- glue::glue(
+            "All {{.arg {arg_name}}} values are less than or equal to \\
+            {{.field 1}}."
+        )
+    }
+
+    check_result_tibble(
+        check = "vec_gt1",
+        passed = !failed,
         message = msg
     )
 }
