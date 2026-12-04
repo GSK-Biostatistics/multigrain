@@ -236,7 +236,7 @@ validate_hyp_weight <- function(x) {
 
     hyp_weight_lt0 <- validate_vec_lt0(hw, arg_name = arg_name)
 
-    hyp_weight_sum <- validate_vec_sum(
+    hyp_weight_sum <- validate_vec_complete_sum(
         hw,
         arg_name = arg_name,
         tolerance = tolerance
