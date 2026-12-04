@@ -83,7 +83,7 @@ create_start_params <- function(
     hyp_constraint <- graph_constraint$hyp_constraint
     trans_constraint <- graph_constraint$trans_constraint
 
-    tolerance <- attr(graph_constraint, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(graph_constraint)
 
     # nolint start: line_length_linter
     # Set starting hypothesis weights
