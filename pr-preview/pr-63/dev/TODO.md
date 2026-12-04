@@ -94,7 +94,7 @@ revisit the idea of redesigning `graph_constraint`
   ...
   ```
 
-revisit cyclomatic complexity (the linter is set at 20 for now, reduce
+revisit cyclomatic complexity (the linter is set at 18 for now, reduce
 it to 15)
 
 Revisit `verbose` (ensure it behaves as expected)
