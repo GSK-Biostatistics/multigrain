@@ -144,3 +144,47 @@ test_that("validate_matrix_dims fails", {
         )
     )
 })
+
+
+# validate_matrix_complete -----------------------------------------------
+test_that("validate_matrix_complete passes", {
+    mg <- matrix(
+        c(
+            0, 0, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_complete(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "No {.arg trans_constraint} rows contain missing values."
+    )
+})
+
+test_that("validate_matrix_complete fails", {
+    mg <- matrix(
+        c(
+            0, NA, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_complete(mg)
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "One or more {.arg trans_constraint} rows contain missing values."
+    )
+})
