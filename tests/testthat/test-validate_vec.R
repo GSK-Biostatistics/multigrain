@@ -1,3 +1,9 @@
+test_that("vec_is_complete", {
+    expect_false(vec_is_complete(NULL))
+    expect_true(vec_is_complete(1:4))
+    expect_false(vec_is_complete(c(0, 1, 2, NA)))
+})
+
 # validate_vec_complete --------------------------------------------------
 
 test_that("validate_vec_complete passes", {

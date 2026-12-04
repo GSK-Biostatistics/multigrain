@@ -1,3 +1,9 @@
+# Helpers ----------------------------------------------------------------
+vec_is_complete <- function(x) {
+    !is.null(x) && sum(is.na(x)) == 0
+}
+
+
 # Complete vector --------------------------------------------------------
 validate_vec_complete <- function(
     x,
