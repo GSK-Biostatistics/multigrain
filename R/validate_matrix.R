@@ -163,7 +163,7 @@ validate_matrix_lt0 <- function(
 
 # Matrix rows sums -------------------------------------------------------
 
-validate_matrix_row_sums <- function(
+validate_matrix_complete_row_sums <- function(
     x,
     arg_name = c("trans_constraint", "trans_matrix"),
     compare_to = 1,
@@ -194,3 +194,5 @@ validate_matrix_row_sums <- function(
         message = if (passed) msg_pass else msg_fail
     )
 }
+
+# For incomplete matrices ------------------------------------------------
