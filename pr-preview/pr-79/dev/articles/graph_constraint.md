@@ -304,7 +304,6 @@ graph_constraint(
 #> ── Hypothesis weight constraint diagnosis:
 #> ✔ All hypothesis weights constraint values are less than or equal to 1.
 #> ✔ All hypothesis weights constraint values are greater than or equal to 0.
-#> ✔ The hypothesis weights constraint vector is correctly defined for optimising 2 weights.
 #> ✔ The sum of the incomplete hypothesis weights constraint vector is less than 1.
 #> 
 #> ── Transition matrix constraint diagnosis:
