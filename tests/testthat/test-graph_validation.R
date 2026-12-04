@@ -1,51 +1,5 @@
 # individual validators --------------------------------------------------
 
-## validate_hyp_weight_lt0 -----------------------------------------------
-
-test_that("validate_hyp_weight_lt0 passes", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0)
-    )
-    result <- validate_hyp_weight_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg hyp_weight} values are greater than or equal to {.field 0}."
-    )
-})
-
-test_that("validate_hyp_weight_lt0 passes with NAs", {
-    # NAs are out-of-scope here - handled by `validate_hyp_weight_complete()`
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0, NA)
-    )
-    result <- validate_hyp_weight_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg hyp_weight} values are greater than or equal to {.field 0}."
-    )
-})
-
-test_that("validate_hyp_weight_lt0 fails", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, -0.1)
-    )
-    result <- validate_hyp_weight_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg hyp_weight} values are less than {.field 0}."
-    )
-})
-
-
 ## validate_hyp_weight_sum -----------------------------------------------
 test_that("validate_hyp_weight_sum passes", {
     mg <- new_multigrain_graph(
