@@ -64,22 +64,6 @@ is_valid_multigrain_graph <- function(x) {
 
 
 # hyp_weight validation --------------------------------------------------
-validate_hyp_weight_complete <- function(x) {
-    hw <- x$hyp_weight
-
-    passed <- !anyNA(hw)
-    if (passed) {
-        msg <- "{.arg hyp_weight} does not contain missing values."
-    } else {
-        msg <- "{.arg hyp_weight} contains missing values."
-    }
-
-    check_result_tibble(
-        check = "hyp_weight_complete",
-        passed = passed,
-        message = msg
-    )
-}
 
 validate_hyp_weight_gt1 <- function(x) {
     hw <- x$hyp_weight

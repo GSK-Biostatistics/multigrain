@@ -1,35 +1,5 @@
 # individual validators --------------------------------------------------
 
-## validate_hyp_weight_complete ------------------------------------------
-
-test_that("validate_hyp_weight_complete passes", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0)
-    )
-    result <- validate_hyp_weight_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "{.arg hyp_weight} does not contain missing values."
-    )
-})
-
-test_that("validate_hyp_weight_complete fails", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0, NA)
-    )
-    result <- validate_hyp_weight_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "{.arg hyp_weight} contains missing values."
-    )
-})
-
 ## validate_hyp_weight_gt1 -----------------------------------------------
 
 test_that("validate_hyp_weight_gt1 passes", {
