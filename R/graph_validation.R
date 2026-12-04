@@ -14,8 +14,6 @@ validate_multigrain_graph <- function(
         hyp_weight = validate_hyp_weight(x),
         trans_matrix = validate_trans_matrix(x),
 
-        trans_matrix_consistency = validate_tm_consistency(x),
-        trans_matrix_diagonal = validate_trans_matrix_diagonal(x),
         trans_matrix_complete = validate_trans_matrix_complete(x),
         trans_matrix_gt1 = validate_trans_matrix_gt1(x),
         trans_matrix_lt0 = validate_trans_matrix_lt0(x)
@@ -438,6 +436,7 @@ validate_hyp_weight_sum <- function(x) {
 # trans-matrix validation ------------------------------------------------
 validate_trans_matrix <- function(x) {
     tolerance <- graph_get_tolerance(x)
+    m <- graph_get_m(x)
     arg_name <- "trans_matrix"
 
     trans_matrix_square <- validate_matrix_square(
@@ -445,32 +444,24 @@ validate_trans_matrix <- function(x) {
         arg_name = arg_name
     )
 
+    trans_matrix_dims <- validate_matrix_dims(
+        x$trans_matrix,
+        m = m,
+        arg_name = arg_name
+    )
+
+    trans_matrix_diagonal <- validate_matrix_diagonal(
+        x$trans_matrix,
+        arg_name = arg_name
+    )
+
     dplyr::bind_rows(
-        trans_matrix_square
+        trans_matrix_square,
+        trans_matrix_dims,
+        trans_matrix_diagonal
     )
 }
 
-
-validate_trans_matrix_diagonal <- function(x) {
-    trans_matrix <- x$trans_matrix
-
-    diagonal <- diag(trans_matrix)
-    passed <- !any(diagonal != 0)
-    msg <- if (passed) {
-        "All values on the `trans_matrix` diagonal are {.field 0}."
-    } else {
-        msg <- glue::glue(
-            "Some values on the {{.arg trans_matrix}} diagonal are not \\
-            {{.field 0}}."
-        )
-    }
-
-    check_result_tibble(
-        check = "trans_matrix_diagonal",
-        passed = passed,
-        message = msg
-    )
-}
 
 validate_trans_matrix_complete <- function(x) {
     trans_matrix <- x$trans_matrix
@@ -553,35 +544,6 @@ validate_trans_matrix_row_sums <- function(x) {
 
     check_result_tibble(
         check = "trans_matrix_row_sums",
-        passed = passed,
-        message = msg
-    )
-}
-
-
-# validate_tm_consistency ------------------------------------------------
-validate_tm_consistency <- function(x) {
-    tm <- x$trans_matrix
-    m <- graph_get_m(x)
-    tm_dims <- dim(tm)
-
-    passed <- tm_dims[1] == m && tm_dims[2] == m
-
-    if (passed) {
-        msg <- glue::glue(
-            "The {{.arg trans_matrix}} has {{.field {m}}} rows and \\
-            {{.field {m}}} columns."
-        )
-    } else {
-        msg <- glue::glue(
-            "The {{.arg trans_matrix}} must have {{.field {m}}} rows and \\
-            {{.field {m}}} columns. It has {cli::col_red(tm_dims[1])} rows \\
-            and {cli::col_red(tm_dims[2])} columns."
-        )
-    }
-
-    check_result_tibble(
-        check = "trans_matrix_consistency",
         passed = passed,
         message = msg
     )
