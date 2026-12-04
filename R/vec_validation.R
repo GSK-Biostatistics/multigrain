@@ -96,6 +96,9 @@ validate_vec_sum <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
+    # comparison to 1 only makes sense for complete vectors
+    # incomplete vectors should never sum to 1
+    # -> we do not pass na.rm = TRUE
     vec_sum <- sum(x)
 
     passed <- isTRUE(
