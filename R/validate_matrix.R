@@ -84,7 +84,7 @@ validate_matrix_complete <- function(
     arg_name <- rlang::arg_match(arg_name)
 
     row_sums <- rowSums(x)
-    passed <- !anyNA(x)
+    passed <- !anyNA(row_sums)
 
     msg_pass <- glue::glue(
         "No {{.arg {arg_name}}} rows contain missing values."
