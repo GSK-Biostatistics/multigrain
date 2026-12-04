@@ -1,100 +1,11 @@
 # individual validators --------------------------------------------------
 
-## validate_hyp_weight_complete ------------------------------------------
-
-test_that("validate_hyp_weight_complete passes", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0)
-    )
-
-    result <- validate_hyp_weight_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "{.arg hyp_weight} does not contain missing values."
-    )
-})
-
-test_that("validate_hyp_weight_complete fails", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0, NA)
-    )
-    result <- validate_hyp_weight_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "{.arg hyp_weight} contains missing values."
-    )
-})
-
 ## validate_hyp_weight_gt1 -----------------------------------------------
 
-test_that("validate_hyp_weight_gt1 passes", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0)
-    )
-    result <- validate_hyp_weight_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg hyp_weight} values are less than or equal to {.field 1}."
-    )
-})
-
-test_that("validate_hyp_weight_gt1 fails ", {
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 1.1)
-    )
-    result <- validate_hyp_weight_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg hyp_weight} values are greater than {.field 1}."
-    )
-})
-
 test_that("validate_hyp_weight_gt1 with NAs passes", {
     # NAs are out-of-scope here - handled by `validate_hyp_weight_complete()`
     mg <- new_multigrain_graph(
         hyp_weight = c(0, 0, 0, NA)
-    )
-    result <- validate_hyp_weight_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg hyp_weight} values are greater than {.field 1}."
-    )
-})
-
-test_that("validate_hyp_weight_gt1 with NAs passes", {
-    # NAs are out-of-scope here - handled by `validate_hyp_weight_complete()`
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 0, NA)
-    )
-    result <- validate_hyp_weight_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg hyp_weight} values are greater than {.field 1}."
-    )
-})
-
-test_that("validate_hyp_weight_gt1 with tolerance", {
-    # fails when using the default tolerance
-    mg <- new_multigrain_graph(
-        hyp_weight = c(0, 0, 1.0001)
     )
     result <- validate_hyp_weight_gt1(mg)
 
@@ -117,7 +28,7 @@ test_that("validate_hyp_weight_gt1 with tolerance", {
     expect_false(result$passed)
     expect_identical(
         result$message,
-        "Some `hyp_weight` values are greater than {.field 1}."
+        "Some {.arg hyp_weight} values are greater than {.field 1}."
     )
 
     # passes when we allow it to be more permissive

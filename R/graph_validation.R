@@ -11,9 +11,8 @@ validate_multigrain_graph <- function(
     verbose <- rlang::arg_match(verbose, values = verbosity_levels)
 
     checks <- list(
-        # hyp_weight_complete = validate_hyp_weight_complete(x),
-        hyp_weight_complete = validate_vec_complete(x$hyp_weight),
-        hyp_weight_gt1 = validate_hyp_weight_gt1(x),
+        hyp_weight = validate_hyp_weight(x),
+
         hyp_weight_lt0 = validate_hyp_weight_lt0(x),
         hyp_weight_sum = validate_hyp_weight_sum(x),
         trans_matrix_square = validate_trans_matrix_square(x),
@@ -67,31 +66,25 @@ is_valid_multigrain_graph <- function(x) {
 
 
 # hyp_weight validation --------------------------------------------------
-
-validate_hyp_weight_gt1 <- function(x) {
-    hw <- x$hyp_weight
+validate_hyp_weight <- function(x) {
+    # browser()
     tolerance <- graph_get_tolerance(x)
+    arg_name <- "hyp_weight"
 
-    # `tolerance` only applies to the upper bound (comparisons to 1): values
-    # a hair above 1 are floating-point noise around an expected equality.
-    # The lower bound (>= 0, see `validate_hyp_weight_lt0()`) is a hard
-    # constraint with no equivalent "expected equality" to be tolerant of,
-    # so negative values are never accepted regardless of tolerance.
-    failed <- any(hw - 1 > tolerance, na.rm = TRUE)
+    hyp_weight_complete <- validate_vec_complete(
+        x$hyp_weight,
+        arg_name = arg_name
+    )
 
-    if (failed) {
-        msg <- "Some {.arg hyp_weight} values are greater than {.field 1}."
-    } else {
-        msg <- glue::glue(
-            "All {{.arg hyp_weight}} values are less than or equal to \\
-            {{.field 1}}."
-        )
-    }
+    hyp_weight_gt1 <- validate_vec_gt1(
+        x$hyp_weight,
+        arg_name = arg_name,
+        tolerance = tolerance
+    )
 
-    check_result_tibble(
-        check = "hyp_weight_gt1",
-        passed = !failed,
-        message = msg
+    dplyr::bind_rows(
+        hyp_weight_complete,
+        hyp_weight_gt1
     )
 }
 
@@ -511,7 +504,7 @@ validate_trans_matrix_gt1 <- function(x) {
     tm <- x$trans_matrix
     tolerance <- graph_get_tolerance(x)
 
-    # See the comment in `validate_hyp_weight_gt1()`: tolerance applies only
+    # See the comment in `validate_vec_gt1()`: tolerance applies only
     # to the upper bound, not to the lower bound (`validate_trans_matrix_lt0()`)
     failed <- any(tm - 1 > tolerance, na.rm = TRUE)
 
