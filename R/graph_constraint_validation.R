@@ -69,8 +69,18 @@
 validate_graph_constraint <- function(
     x,
     diagnose = FALSE,
+    verbose = "silent",
     call = rlang::caller_env()
 ) {
+    verbose <- rlang::arg_match(verbose, values = verbosity_levels)
+
+    hyp_constraint_checks <- validate_hyp_constraint(x)
+
+    # tm_checks <- validate_trans_matrix(
+    #     x,
+    #     sum_to_one_constraint = sum_to_one_constraint
+    # )
+
     if (diagnose) {
         diagnose_graph_constraint_not_full(x)
         diagnose_hyp_constraint(x)
@@ -84,6 +94,41 @@ validate_graph_constraint <- function(
     assert_hc_tc_consistency(x, diagnose = diagnose, call = call)
 
     x
+}
+
+
+#' Validate the hypothesis weight constraint vector
+#'
+#' `validate_hyp_constraint()` does not error, it collects the output of all
+#' contained checks as a `tibble`.
+#'
+#' Wraps individual vector validation functions:
+#'   * `validate_vec_na_num()`: ensures the vector does not have a single
+#'   optimisable (i.e. `NA`) value;
+#'
+#'
+#'   * `diagnose_hyp_constraint_gt1`: checks individual values are not greater
+#'   than 1.
+#'   * `diagnose_hyp_constraint_lt0()`: checks individual values are not less
+#'   than 0.
+#'   * `diagnose_hyp_constraint_sum()`: checks the sum of the vector is not
+#'   greater than 1. For _complete_ vectors it must be 1, while for _incomplete_
+#'   ones it should be less than 1.
+#'
+#' @inheritParams validate_graph_constraint
+#'
+#' @returns The input `x` invisibly.
+#' @noRd
+validate_hyp_constraint <- function(x) {
+    hyp_constraint <- x$hyp_constraint
+    arg_name <- "hyp_constraint"
+    tolerance <- graph_constraint_get_tolerance(x)
+
+    hyp_constraint_na_num <- validate_vec_na_num(hyp_constraint)
+
+    dplyr::bind_rows(
+        hyp_constraint_na_num
+    )
 }
 
 inform_diagnose <- function(diagnose = FALSE) {

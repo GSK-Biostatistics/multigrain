@@ -130,6 +130,7 @@ graph_constraint <- function(
 
     check_logical(diagnose, allow_na = FALSE)
     rlang::check_number_decimal(tolerance, min = 0)
+    tolerance <- as.double(tolerance)
 
     num_hyp <- length(hyp_constraint)
 

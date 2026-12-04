@@ -70,6 +70,28 @@ test_that("calc_power_pvals calculates power metrics", {
     expect_type(result$exp_rejections, "double")
 })
 
+test_that("calc_power_pvals accepts an integer tolerance", {
+    pvals <- matrix(runif(30), nrow = 10)
+    hyp_weight <- c(0.5, 0.3, 0.2)
+    trans_matrix <- matrix(
+        c(
+            0, 0.5, 0.5,
+            0.5, 0, 0.5,
+            0.5, 0.5, 0
+        ),
+        ncol = 3
+    )
+
+    expect_no_error(
+        calc_power_pvals(
+            pvals,
+            hyp_weight,
+            trans_matrix,
+            tolerance = 0L
+        )
+    )
+})
+
 
 test_that("calc_power_pvals stops suboptimal graphs as default", {
     skip_if_not_installed("gMCPLite")

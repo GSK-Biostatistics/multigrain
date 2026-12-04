@@ -399,42 +399,6 @@ test_that("diagnose_hyp_constraint_lt0() works", {
     )
 })
 
-test_that("diagnose_hyp_constraint_na() works", {
-    # success - at least 2 NAs in hyp_constraints
-    expect_snapshot(
-        diagnose_hyp_constraint_na(
-            new_graph_constraint(
-                c(NA, NA, 0, 0, 0)
-            )
-        )
-    )
-
-    # a single NA hyp_constraints value is flagged
-    expect_snapshot(
-        diagnose_hyp_constraint_na(
-            new_graph_constraint(
-                c(NA, 0, 0, 0.2, 0.7)
-            )
-        )
-    )
-
-    # no NAs in hyp_constraints is flagged as inform
-    expect_snapshot(
-        diagnose_hyp_constraint_na(
-            new_graph_constraint(
-                c(0.1, 0, 0, 0.2, 0.7)
-            )
-        )
-    )
-
-    # the check function returns the input invisibly
-    a <- new_graph_constraint(c(0, 0.2, 0.1, 0.2, 0.5))
-
-    expect_identical(
-        suppressMessages(diagnose_hyp_constraint_na(a)),
-        a
-    )
-})
 
 test_that("diagnose_hyp_constraint() works", {
     # success: nothing flagged

@@ -39,7 +39,7 @@ assert_hyp_constraint_sum <- function(
     call = rlang::caller_env()
 ) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     sum_hc <- sum(hc, na.rm = TRUE)
 
@@ -95,7 +95,7 @@ assert_hyp_constraint_values <- function(
     call = rlang::caller_env()
 ) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     if (any(hc - 1 > tolerance, na.rm = TRUE)) {
         cli::cli_abort(
@@ -159,8 +159,6 @@ assert_hyp_constraint_na <- function(
 #'   than 1.
 #'   * `diagnose_hyp_constraint_lt0()`: checks individual values are not less
 #'   than 0.
-#'   * `diagnose_hyp_constraint_na()`: checks the vector does not have a single
-#'   optimisable (i.e. `NA`) value.
 #'   * `diagnose_hyp_constraint_sum()`: checks the sum of the vector is not
 #'   greater than 1. For _complete_ vectors it must be 1, while for _incomplete_
 #'   ones it should be less than 1.
@@ -174,7 +172,7 @@ diagnose_hyp_constraint <- function(x) {
 
     diagnose_hyp_constraint_gt1(x)
     diagnose_hyp_constraint_lt0(x)
-    diagnose_hyp_constraint_na(x)
+
     diagnose_hyp_constraint_sum(x)
 
     invisible(x)
@@ -185,7 +183,7 @@ diagnose_hyp_constraint <- function(x) {
 
 diagnose_hyp_constraint_sum <- function(x) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     sum_hc <- sum(hc, na.rm = TRUE)
     hc_complete <- all(vctrs::vec_detect_complete(hc))
@@ -234,7 +232,7 @@ diagnose_hyp_constraint_sum <- function(x) {
 
 diagnose_hyp_constraint_gt1 <- function(x) {
     hc <- x$hyp_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     if (any(hc - 1 > tolerance, na.rm = TRUE)) {
         cli::cli_alert_danger(
@@ -262,31 +260,6 @@ diagnose_hyp_constraint_lt0 <- function(x) {
         cli::cli_alert_success(
             "All hypothesis weights constraint values are greater than or \\
             equal to {.field 0}."
-        )
-    }
-
-    invisible(x)
-}
-
-diagnose_hyp_constraint_na <- function(x) {
-    hc <- x$hyp_constraint
-
-    number_nas <- sum(is.na(hc))
-
-    if (number_nas == 0) {
-        cli::cli_alert_info(
-            "The hypothesis weights constraint vector is {.emph complete} and \\
-            no weights will be optimised."
-        )
-    } else if (number_nas == 1) {
-        cli::cli_alert_danger(
-            "A single hypothesis weight constraint cannot be optimised as \\
-            weights must add up to {.field 1}."
-        )
-    } else {
-        cli::cli_alert_success(
-            "The hypothesis weights constraint vector is correctly defined \\
-            for optimising {cli::col_blue(number_nas)} weights."
         )
     }
 
