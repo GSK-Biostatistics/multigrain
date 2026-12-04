@@ -9,9 +9,7 @@ validate_multigrain_graph <- function(
 
     checks <- list(
         hyp_weight = validate_hyp_weight(x),
-        trans_matrix = validate_trans_matrix(x),
-
-        trans_matrix_lt0 = validate_trans_matrix_lt0(x)
+        trans_matrix = validate_trans_matrix(x)
     )
 
     if (sum_to_one_constraint) {
@@ -99,10 +97,7 @@ validate_trans_matrix <- function(x) {
     m <- graph_get_m(x)
     arg_name <- "trans_matrix"
 
-    tm_square <- validate_matrix_square(
-        tm,
-        arg_name = arg_name
-    )
+    tm_square <- validate_matrix_square(tm, arg_name = arg_name)
 
     tm_dims <- validate_matrix_dims(
         tm,
@@ -110,15 +105,9 @@ validate_trans_matrix <- function(x) {
         arg_name = arg_name
     )
 
-    tm_complete <- validate_matrix_complete(
-        tm,
-        arg_name = arg_name
-    )
+    tm_complete <- validate_matrix_complete(tm, arg_name = arg_name)
 
-    tm_diagonal <- validate_matrix_diagonal(
-        tm,
-        arg_name = arg_name
-    )
+    tm_diagonal <- validate_matrix_diagonal(tm, arg_name = arg_name)
 
     tm_gt1 <- validate_matrix_gt1(
         tm,
@@ -126,36 +115,18 @@ validate_trans_matrix <- function(x) {
         arg_name = arg_name
     )
 
+    tm_lt0 <- validate_matrix_lt0(tm, arg_name = arg_name)
+
     dplyr::bind_rows(
         tm_square,
         tm_dims,
         tm_complete,
         tm_diagonal,
-        tm_gt1
+        tm_gt1,
+        tm_lt0
     )
 }
 
-
-validate_trans_matrix_lt0 <- function(x) {
-    tm <- x$trans_matrix
-
-    passed <- all(tm >= 0, na.rm = TRUE)
-
-    if (passed) {
-        msg <- glue::glue(
-            "All {{.arg trans_matrix}} values are greater than or equal to \\
-            {{.field 0}}."
-        )
-    } else {
-        msg <- "Some {.arg trans_matrix} values are less than {.field 0}."
-    }
-
-    check_result_tibble(
-        check = "trans_matrix_lt0",
-        passed = passed,
-        message = msg
-    )
-}
 
 validate_trans_matrix_row_sums <- function(x) {
     trans_matrix <- x$trans_matrix
