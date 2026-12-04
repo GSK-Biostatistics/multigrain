@@ -11,7 +11,6 @@ validate_multigrain_graph <- function(
         hyp_weight = validate_hyp_weight(x),
         trans_matrix = validate_trans_matrix(x),
 
-        trans_matrix_complete = validate_trans_matrix_complete(x),
         trans_matrix_gt1 = validate_trans_matrix_gt1(x),
         trans_matrix_lt0 = validate_trans_matrix_lt0(x)
     )
@@ -111,6 +110,11 @@ validate_trans_matrix <- function(x) {
         arg_name = arg_name
     )
 
+    trans_matrix_complete <- validate_matrix_complete(
+        x$trans_matrix,
+        arg_name = arg_name
+    )
+
     trans_matrix_diagonal <- validate_matrix_diagonal(
         x$trans_matrix,
         arg_name = arg_name
@@ -119,28 +123,11 @@ validate_trans_matrix <- function(x) {
     dplyr::bind_rows(
         trans_matrix_square,
         trans_matrix_dims,
-        trans_matrix_diagonal
+        trans_matrix_diagonal,
+        trans_matrix_complete
     )
 }
 
-
-validate_trans_matrix_complete <- function(x) {
-    trans_matrix <- x$trans_matrix
-    row_sums <- rowSums(trans_matrix)
-
-    passed <- !anyNA(row_sums)
-    if (passed) {
-        msg <- "No {.arg trans_matrix} rows contain missing values."
-    } else {
-        msg <- "One or more {.arg trans_matrix} rows contain missing values."
-    }
-
-    check_result_tibble(
-        check = "trans_matrix_complete",
-        passed = passed,
-        message = msg
-    )
-}
 
 validate_trans_matrix_gt1 <- function(x) {
     tm <- x$trans_matrix
