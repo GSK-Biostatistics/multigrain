@@ -26,17 +26,17 @@ where both the transition matrix rows are not constrained to sum-to-one,
 for example in a fixed sequence. Defaults to \code{TRUE}.}
 
 \item{tolerance}{numeric >= 0. The tolerance when evaluating the sum-to-one
-constraints of the hypothesis weights and transition matrix rows. The
-default value is close to \code{1.5e-8} - i.e. \code{sqrt(.Machine$double.eps)} (the
-standard R definition of  "practically equal", as used by
-\code{\link[base:all.equal]{base::all.equal()}}).}
+and upper-bound constraints of the hypothesis weights and transition
+matrix rows. The default value is close to \code{1.5e-8} - i.e.
+\code{sqrt(.Machine$double.eps)} (the standard R definition of
+"practically equal", as used by \code{\link[base:all.equal]{base::all.equal()}}).}
 
 \item{verbose}{An optional string controlling verbosity (\code{"detail"} >
 \code{"info"} > \code{"silent"}). Verbosity can also be set at package level with the
 \code{multigrain.verbosity} option (see \code{\link[=multigrain_verbosity]{multigrain_verbosity()}}):
 \itemize{
 \item \code{"info"} (default): for this function it has the same effect as
-\code{"detail"} (no information about the granular checks is printed).
+\code{"silent"} (no information about the granular checks is printed).
 \item \code{"detail"}: will show detail information about individual checks.
 \item \code{"silent"}: no information about the granular checks is printed to the
 console.
