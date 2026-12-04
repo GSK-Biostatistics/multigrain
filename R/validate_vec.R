@@ -85,9 +85,8 @@ validate_vec_lt0 <- function(
 }
 
 
-# Validate the vector sum ------------------------------------------------
-
-validate_vec_sum <- function(
+# Vector sum for complete vectors ----------------------------------------
+validate_vec_complete_sum <- function(
     x,
     compare_to = 1,
     arg_name = c("hyp_constraint", "hyp_weight"),
@@ -117,7 +116,7 @@ validate_vec_sum <- function(
     )
 
     check_result_tibble(
-        check = "vec_sum",
+        check = "vec_complete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -144,6 +143,50 @@ validate_vec_na_num <- function(
 
     check_result_tibble(
         check = "vec_na_num",
+        passed = !failed,
+        message = if (failed) msg_fail else msg_pass
+    )
+}
+
+
+# Vector sum for incomplete vectors --------------------------------------
+
+validate_vec_incomplete_sum <- function(
+    x,
+    compare_to = 1,
+    arg_name = c("hyp_constraint", "hyp_weight"),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    vec_sum <- sum(x, na.rm = TRUE)
+
+    # TODO there is no scenario in which both of these are false when vec_sum is around 1
+    # if the tolerance is high, then the sum is judged to be equal to 1,
+    # if the tolerance is low, then the difference will likely be higher than
+    # the tolerance
+    # this becomes strictly a vec_sum < 1 condition and we do not need tolerance
+    failed <- (vec_sum - compare_to > tolerance) ||
+        isTRUE(
+            check_equal(
+                vec_sum,
+                compare_to = compare_to,
+                tolerance = tolerance
+            )
+        )
+
+    # TODO rewrite the implementation with passed <- vec_sum < compare_to
+    msg_pass <- glue::glue(
+        "The sum of {{.arg {arg_name}}} is less than {{.field {compare_to}}}."
+    )
+
+    msg_fail <- glue::glue(
+        "The sum of {{.arg {arg_name}}} is equal to or greater than \\
+        {{.field {compare_to}}}."
+    )
+
+    check_result_tibble(
+        check = "vec_sum",
         passed = !failed,
         message = if (failed) msg_fail else msg_pass
     )
