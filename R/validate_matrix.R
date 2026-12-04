@@ -72,3 +72,30 @@ validate_matrix_diagonal <- function(
         message = if (passed) msg_pass else msg_fail
     )
 }
+
+
+# Matrix is complete -----------------------------------------------------
+
+validate_matrix_complete <- function(
+    x,
+    arg_name = c("trans_constraint", "trans_matrix")
+) {
+    arg_name <- rlang::arg_match(arg_name)
+    row_sums <- rowSums(x)
+
+    passed <- !anyNA(x)
+
+    msg_pass <- glue::glue(
+        "No {{.arg {arg_name}}} rows contain missing values."
+    )
+
+    msg_fail <- glue::glue(
+        "One or more {{.arg {arg_name}}} rows contain missing values."
+    )
+
+    check_result_tibble(
+        check = "matrix_complete",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
+}
