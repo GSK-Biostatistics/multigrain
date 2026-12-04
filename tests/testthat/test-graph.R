@@ -31,14 +31,14 @@ test_that("new_multigrain_graph() works", {
 })
 
 test_that("new_multigrain_graph() complains with undesired inputs", {
-    # hyp_weight is not numeric
+    # hyp_weight is not double
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
             hyp_weight = "a"
         )
     })
 
-    # trans_matrix is not numeric
+    # trans_matrix is not double
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
             hyp_weight = c(0, 0, 0),
@@ -54,7 +54,7 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
         )
     })
 
-    # tolerance is not numeric
+    # tolerance is not double
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
             hyp_weight = c(0.5, 0.5, 0, 0),
