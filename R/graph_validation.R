@@ -9,15 +9,11 @@ validate_multigrain_graph <- function(
 
     checks <- list(
         hyp_weight = validate_hyp_weight(x),
-        trans_matrix = validate_trans_matrix(x)
-    )
-
-    if (sum_to_one_constraint) {
-        checks <- purrr::list_assign(
-            checks,
-            trans_matrix_row_sums = validate_trans_matrix_row_sums(x)
+        trans_matrix = validate_trans_matrix(
+            x,
+            sum_to_one_constraint = sum_to_one_constraint
         )
-    }
+    )
 
     status <- purrr::list_rbind(checks)
     attr(x, "validation_status") <- status
@@ -58,25 +54,20 @@ is_valid_multigrain_graph <- function(x) {
 validate_hyp_weight <- function(x) {
     tolerance <- graph_get_tolerance(x)
     arg_name <- "hyp_weight"
+    hw <- x$hyp_weight
 
-    hyp_weight_complete <- validate_vec_complete(
-        x$hyp_weight,
-        arg_name = arg_name
-    )
+    hyp_weight_complete <- validate_vec_complete(hw, arg_name = arg_name)
 
     hyp_weight_gt1 <- validate_vec_gt1(
-        x$hyp_weight,
+        hw,
         arg_name = arg_name,
         tolerance = tolerance
     )
 
-    hyp_weight_lt0 <- validate_vec_lt0(
-        x$hyp_weight,
-        arg_name = arg_name
-    )
+    hyp_weight_lt0 <- validate_vec_lt0(hw, arg_name = arg_name)
 
     hyp_weight_sum <- validate_vec_sum(
-        x$hyp_weight,
+        hw,
         arg_name = arg_name,
         tolerance = tolerance
     )
@@ -91,7 +82,7 @@ validate_hyp_weight <- function(x) {
 
 
 # trans-matrix validation ------------------------------------------------
-validate_trans_matrix <- function(x) {
+validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
     tm <- x$trans_matrix
     tolerance <- graph_get_tolerance(x)
     m <- graph_get_m(x)
@@ -111,13 +102,13 @@ validate_trans_matrix <- function(x) {
 
     tm_gt1 <- validate_matrix_gt1(
         tm,
-        tolerance = tolerance,
-        arg_name = arg_name
+        arg_name = arg_name,
+        tolerance = tolerance
     )
 
     tm_lt0 <- validate_matrix_lt0(tm, arg_name = arg_name)
 
-    dplyr::bind_rows(
+    output <- dplyr::bind_rows(
         tm_square,
         tm_dims,
         tm_complete,
@@ -125,28 +116,19 @@ validate_trans_matrix <- function(x) {
         tm_gt1,
         tm_lt0
     )
-}
 
+    if (sum_to_one_constraint) {
+        tm_row_sums <- validate_matrix_row_sums(
+            tm,
+            tolerance = tolerance,
+            arg_name = arg_name
+        )
 
-validate_trans_matrix_row_sums <- function(x) {
-    trans_matrix <- x$trans_matrix
-    tolerance <- graph_get_tolerance(x)
-
-    row_sums <- rowSums(trans_matrix)
-    passed <- isTRUE(check_equal(row_sums, 1, tolerance))
-
-    if (passed) {
-        msg <- "All {.arg trans_matrix} rows sum up to {.field 1}."
-    } else {
-        msg <- glue::glue(
-            "At least one {{.arg trans_matrix}} row does not sum up to \\
-            {{.field 1}}."
+        output <- dplyr::bind_rows(
+            output,
+            tm_row_sums
         )
     }
 
-    check_result_tibble(
-        check = "trans_matrix_row_sums",
-        passed = passed,
-        message = msg
-    )
+    output
 }
