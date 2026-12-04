@@ -9,7 +9,7 @@ validate_multigrain_graph <- function(
 
     checks <- list(
         hyp_weight = validate_hyp_weight(x),
-        hyp_weight_sum = validate_hyp_weight_sum(x),
+
         trans_matrix_square = validate_trans_matrix_square(x),
         trans_matrix_consistency = validate_tm_consistency(x),
         trans_matrix_diagonal = validate_trans_matrix_diagonal(x),
@@ -62,7 +62,6 @@ is_valid_multigrain_graph <- function(x) {
 
 # hyp_weight validation --------------------------------------------------
 validate_hyp_weight <- function(x) {
-    # browser()
     tolerance <- graph_get_tolerance(x)
     arg_name <- "hyp_weight"
 
@@ -82,33 +81,20 @@ validate_hyp_weight <- function(x) {
         arg_name = arg_name
     )
 
+    hyp_weight_sum <- validate_vec_sum(
+        x$hyp_weight,
+        arg_name = arg_name,
+        tolerance = tolerance
+    )
+
     dplyr::bind_rows(
         hyp_weight_complete,
         hyp_weight_gt1,
-        hyp_weight_lt0
+        hyp_weight_lt0,
+        hyp_weight_sum
     )
 }
 
-
-validate_hyp_weight_sum <- function(x) {
-    hw <- x$hyp_weight
-    tolerance <- graph_get_tolerance(x)
-
-    hw_sum <- sum(hw)
-    passed <- isTRUE(check_equal(hw_sum, 1, tolerance))
-
-    if (passed) {
-        msg <- "The sum of {.arg hyp_weight} is {.field 1}."
-    } else {
-        msg <- "The sum of {.arg hyp_weight} is not {.field 1}."
-    }
-
-    check_result_tibble(
-        check = "hyp_weight_sum",
-        passed = passed,
-        message = msg
-    )
-}
 
 # trans-matrix validation ------------------------------------------------
 validate_trans_matrix_square <- function(x) {
