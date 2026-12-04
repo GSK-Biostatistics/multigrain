@@ -24,7 +24,8 @@ new_multigrain_graph <- function(
 }
 
 
-# Higher-level constructor (potentially user-facing) ---------------------
+# Higher-level helper (potentially user-facing) --------------------------
+
 # we could make this user-facing if the user is expected to supply a
 # `multigrain_graph` object to functions such as `calc_power_pvals()`. we'd need
 # to drop the `call` argument if we did
