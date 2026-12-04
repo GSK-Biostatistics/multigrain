@@ -131,3 +131,31 @@ validate_matrix_gt1 <- function(
         message = if (failed) msg_fail else msg_pass
     )
 }
+
+# TODO replace lt0 with lower-bound
+
+# Matrix values are not less than 0 --------------------------------------
+
+validate_matrix_lt0 <- function(
+    x,
+    arg_name = c("trans_constraint", "trans_matrix")
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    passed <- all(x >= 0, na.rm = TRUE)
+
+    msg_pass <- glue::glue(
+        "All {{.arg {arg_name}}} values are greater than or equal to \\
+        {{.field 0}}."
+    )
+
+    msg_fail <- glue::glue(
+        "Some {{.arg {arg_name}}} values are less than {{.field 0}}."
+    )
+
+    check_result_tibble(
+        check = "matrix_lt0",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
+}
