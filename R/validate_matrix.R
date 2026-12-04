@@ -18,6 +18,34 @@ validate_matrix_square <- function(
     )
 }
 
+# Matrix dimensions are consistent with m --------------------------------
+
+validate_matrix_dims <- function(
+    x,
+    m,
+    arg_name = c("trans_constraint", "trans_matrix")
+) {
+    arg_name <- rlang::arg_match(arg_name)
+    matrix_dims <- dim(x)
+    passed <- matrix_dims[1] == m && matrix_dims[2] == m
+
+    msg_pass <- glue::glue(
+        "The {{.arg {arg_name}}} has {{.field {m}}} rows and \\
+        {{.field {m}}} columns."
+    )
+
+    msg_fail <- glue::glue(
+        "The {{.arg {arg_name}}} must have {{.field {m}}} rows and \\
+        {{.field {m}}} columns. It has {cli::col_red(matrix_dims[1])} rows \\
+        and {cli::col_red(matrix_dims[2])} columns."
+    )
+
+    check_result_tibble(
+        check = "matrix_dims",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
+}
 
 # Matrix diagonal is all 0s ----------------------------------------------
 

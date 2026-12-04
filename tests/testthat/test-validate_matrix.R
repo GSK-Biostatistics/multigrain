@@ -43,14 +43,14 @@ test_that("validate_matrix_diagonal() passes with diag value 0", {
 
 test_that("validate_matrix_diagonal() fails when any diag values not 0", {
     mg <- matrix(
-            c(
-                0,   0,   1,
-                0.5, 0, 0.5,
-                0.9, 0, 0.1
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
+        c(
+            0,   0,   1,
+            0.5, 0, 0.5,
+            0.9, 0, 0.1
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
 
     result <- validate_matrix_diagonal(
         mg,
@@ -86,5 +86,61 @@ test_that("validate_matrix_diagonal() with NAs on the diagonal fails", {
     expect_identical(
         result$message,
         "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
+    )
+})
+
+
+# validate_matrix_dims ---------------------------------------------------
+
+test_that("validate_matrix_dims passes", {
+    mg <- matrix(
+        c(
+            0, 0, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_dims(
+        mg,
+        m = 3,
+        arg_name = "trans_matrix"
+    )
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "The {.arg trans_matrix} has {.field 3} rows and {.field 3} columns."
+    )
+})
+
+test_that("validate_matrix_dims fails", {
+    mg <- matrix(
+        c(
+            0, 0, 1,
+            0.5, 0, 0.5,
+            0.9, 0.1, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- validate_matrix_dims(
+        mg,
+        m = 4,
+        arg_name = "trans_matrix"
+    )
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        paste0(
+            "The {.arg trans_matrix} must have {.field 4} rows and {.field 4} ",
+            "columns. It has 3 rows and 3 columns."
+        )
     )
 })
