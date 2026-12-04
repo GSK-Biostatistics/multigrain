@@ -12,8 +12,6 @@ validate_multigrain_graph <- function(
 
     checks <- list(
         hyp_weight = validate_hyp_weight(x),
-
-        hyp_weight_lt0 = validate_hyp_weight_lt0(x),
         hyp_weight_sum = validate_hyp_weight_sum(x),
         trans_matrix_square = validate_trans_matrix_square(x),
         trans_matrix_consistency = validate_tm_consistency(x),
@@ -82,30 +80,15 @@ validate_hyp_weight <- function(x) {
         tolerance = tolerance
     )
 
+    hyp_weight_lt0 <- validate_vec_lt0(
+        x$hyp_weight,
+        arg_name = arg_name
+    )
+
     dplyr::bind_rows(
         hyp_weight_complete,
-        hyp_weight_gt1
-    )
-}
-
-validate_hyp_weight_lt0 <- function(x) {
-    hw <- x$hyp_weight
-
-    passed <- all(hw >= 0, na.rm = TRUE)
-
-    if (passed) {
-        msg <- glue::glue(
-            "All {{.arg hyp_weight}} values are greater than or equal to \\
-            {{.field 0}}."
-        )
-    } else {
-        msg <- "Some {.arg hyp_weight} values are less than {.field 0}."
-    }
-
-    check_result_tibble(
-        check = "hyp_weight_lt0",
-        passed = passed,
-        message = msg
+        hyp_weight_gt1,
+        hyp_weight_lt0
     )
 }
 
