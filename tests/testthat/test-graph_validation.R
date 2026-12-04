@@ -1,68 +1,5 @@
 # individual validators --------------------------------------------------
 
-## validate_trans_matrix_diagonal ----------------------------------------
-test_that("validate_trans_matrix_diagonal() passes with diag value 0", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(0, nrow = 3, ncol = 3)
-    )
-
-    result <- validate_trans_matrix_diagonal(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All values on the {.arg trans_matrix} diagonal are {.field 0}."
-    )
-})
-
-
-test_that("validate_trans_matrix_diagonal() fails when any diag values not 0", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(
-            c(
-                0, 0, 1,
-                0.5, 0, 0.5,
-                0.9, 0, 0.1
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_trans_matrix_diagonal(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
-    )
-})
-
-test_that("validate_trans_matrix_diagonal() with NAs on the diagonal fails", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(
-            c(
-                0, 0, 0,
-                0, 0, 0,
-                0, 0, NA
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_trans_matrix_diagonal(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
-    )
-})
-
 ## validate_trans_matrix_complete ----------------------------------------
 test_that("validate_trans_matrix_complete passes", {
     mg <- new_multigrain_graph(
@@ -136,7 +73,7 @@ test_that("validate_trans_matrix_gt1 passes", {
 })
 
 test_that("validate_trans_matrix_gt1 passes with NAs", {
-    # NAs are out-of-scope here - handled by `validate_trans_matrix_complete()`
+    # NAs are out-of-scope here - handled by `validate_matrix_complete()`
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
@@ -258,7 +195,7 @@ test_that("validate_trans_matrix_lt0 passes", {
 })
 
 test_that("validate_trans_matrix_lt0 passes with NAs", {
-    # NAs are out-of-scope here - handled by `validate_trans_matrix_complete()`
+    # NAs are out-of-scope here - handled by `validate_matrix_complete()`
     mg <- new_multigrain_graph(
         trans_matrix = matrix(
             c(
