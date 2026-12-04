@@ -95,7 +95,7 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #'   `"info"` > `"silent"`). Verbosity can also be set at package level with the
 #'   `multigrain.verbosity` option (see [multigrain_verbosity()]):
 #'     * `"info"` (default): for this function it has the same effect as
-#'     `"detail"` (no information about the granular checks is printed).
+#'     `"silent"` (no information about the granular checks is printed).
 #'     * `"detail"`: will show detail information about individual checks.
 #'     * `"silent"`: no information about the granular checks is printed to the
 #'     console.

@@ -36,7 +36,7 @@ standard R definition of  "practically equal", as used by
 \code{multigrain.verbosity} option (see \code{\link[=multigrain_verbosity]{multigrain_verbosity()}}):
 \itemize{
 \item \code{"info"} (default): for this function it has the same effect as
-\code{"detail"} (no information about the granular checks is printed).
+\code{"silent"} (no information about the granular checks is printed).
 \item \code{"detail"}: will show detail information about individual checks.
 \item \code{"silent"}: no information about the granular checks is printed to the
 console.
