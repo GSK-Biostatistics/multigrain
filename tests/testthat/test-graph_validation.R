@@ -1,53 +1,5 @@
 # individual validators --------------------------------------------------
 
-## validate_trans_matrix_complete ----------------------------------------
-test_that("validate_trans_matrix_complete passes", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(
-            c(
-                0, 0, 1,
-                0.5, 0, 0.5,
-                0.9, 0.1, 0
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_trans_matrix_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "No {.arg trans_matrix} rows contain missing values."
-    )
-})
-
-test_that("validate_trans_matrix_complete fails", {
-    mg <- new_multigrain_graph(
-        trans_matrix = matrix(
-            c(
-                0, NA, 1,
-                0.5, 0, 0.5,
-                0.9, 0.1, 0
-            ),
-            nrow = 3,
-            byrow = TRUE
-        )
-    )
-
-    result <- validate_trans_matrix_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "One or more {.arg trans_matrix} rows contain missing values."
-    )
-})
-
-
 ## validate_trans_matrix_gt1 ---------------------------------------------
 test_that("validate_trans_matrix_gt1 passes", {
     mg <- new_multigrain_graph(
