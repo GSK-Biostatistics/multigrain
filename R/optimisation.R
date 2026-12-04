@@ -129,6 +129,9 @@ graph_optimise <- function(
         verbose <- rlang::arg_match(verbose, values = verbosity_levels)
     }
 
+    # extract tolerance
+    tolerance <- graph_constraint_get_tolerance(graph_constraint)
+
     # Create objective functions
     if (trial_success$m != ncol(pvals)) {
         stop(
@@ -214,7 +217,10 @@ graph_optimise <- function(
         hyp_weight = clean_graph$hyp_weight,
         trans_matrix = clean_graph$trans_matrix,
         alpha = alpha,
-        custom_power = list(trial_success = trial_success)
+        custom_power = list(
+            trial_success = trial_success
+        ),
+        tolerance = tolerance
     )
 
     # Apply hypothesis names
@@ -322,7 +328,14 @@ graph_optimise <- function(
     best_raw <- ga_res@solution[1, ]
     sol <- param_to_solution(best_raw, graph_constraint, process = TRUE)
 
-    is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
+    sol_graph <- multigrain_graph(
+        hyp_weight = sol$hyp_weight,
+        trans_matrix = sol$trans_matrix,
+        tolerance = graph_constraint_get_tolerance(graph_constraint),
+        error_on_fail = FALSE
+    )
+
+    is_valid <- is_valid_multigrain_graph(sol_graph)
 
     ga_subset_power <- NULL
     ga_trial_success <- NULL
@@ -333,12 +346,16 @@ graph_optimise <- function(
                 "Evaluating trial success of globally optimised graph"
             )
         }
+
         ga_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_global samples
             hyp_weight = sol$hyp_weight,
             trans_matrix = sol$trans_matrix,
             alpha = alpha,
-            custom_power = list(trial_success = trial_success)
+            custom_power = list(
+                trial_success = trial_success
+            ),
+            tolerance = graph_constraint_get_tolerance(graph_constraint)
         )
 
         rej_mat <- graph_shortcut(
@@ -442,7 +459,14 @@ graph_optimise <- function(
     )
     sol <- repair_graph(sol$hyp_weight, sol$trans_matrix, graph_constraint)
 
-    is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
+    sol_graph <- multigrain_graph(
+        hyp_weight = sol$hyp_weight,
+        trans_matrix = sol$trans_matrix,
+        tolerance = graph_constraint_get_tolerance(graph_constraint),
+        error_on_fail = FALSE
+    )
+
+    is_valid <- is_valid_multigrain_graph(sol_graph)
 
     local_subset_power <- NULL
     local_trial_success <- NULL
@@ -453,12 +477,16 @@ graph_optimise <- function(
                 "Evaluating trial success of locally optimised graph"
             )
         }
+
         local_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_local samples
             hyp_weight = sol$hyp_weight,
             trans_matrix = sol$trans_matrix,
             alpha = alpha,
-            custom_power = list(trial_success = trial_success)
+            custom_power = list(
+                trial_success = trial_success
+            ),
+            tolerance = graph_constraint_get_tolerance(graph_constraint)
         )
 
         rej_mat <- graph_shortcut(
