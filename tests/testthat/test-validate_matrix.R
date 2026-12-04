@@ -279,13 +279,17 @@ test_that("validate_matrix_gt1 with tolerance", {
     )
 
     # passes with more permissive tolerance
-    result <- validate_matrix_gt1(mg, tolerance = 0.0001)
+    result <- validate_matrix_gt1(
+        mg,
+        arg_name = "trans_matrix",
+        tolerance = 0.0001
+    )
 
     expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
     expect_identical(
         result$message,
-        "All {.arg trans_constraint} values are less than or equal to {.field 1}."
+        "All {.arg trans_matrix} values are less than or equal to {.field 1}."
     )
 })
 
