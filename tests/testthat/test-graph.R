@@ -31,6 +31,464 @@ test_that("new_multigrain_graph() works", {
 })
 
 test_that("new_multigrain_graph() complains with undesired inputs", {
+    # hyp_weight is not numeric
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = "a"
+        )
+    })
+
+    # trans_matrix is not numeric
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0, 0, 0),
+            trans_matrix = "b"
+        )
+    })
+
+    # trans_matrix is not a matrix
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0, 0, 0),
+            trans_matrix = c(0, 0, 0)
+        )
+    })
+
+    # tolerance is not double
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0.5, 0.5, 0, 0),
+            trans_matrix = matrix(
+                c(
+                    0, 0.1, 0.9, 0,
+                    0.2, 0, 0.8, 0,
+                    0.3, 0.7, 0, 0,
+                    0.4, 0.6, 0, 0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            ),
+            tolerance = "a"
+        )
+    })
+})
+
+# multigrain_graph -------------------------------------------------------
+test_that("multigrain_graph() works", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_s3_class(mg, "multigrain_graph")
+
+    expect_named(
+        mg,
+        c("hyp_weight", "trans_matrix")
+    )
+})
+
+
+# is_multigrain_graph ----------------------------------------------------
+test_that("is_multigrain_graph", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_true(is_multigrain_graph(mg))
+    expect_false(is_multigrain_graph("foo"))
+})
+
+
+# check_multigrain_graph -------------------------------------------------
+test_that("check_multigrain_graph", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error(check_multigrain_graph(mg))
+    expect_no_error(check_multigrain_graph(NULL, allow_null = TRUE))
+
+    expect_snapshot(
+        error = TRUE,
+        check_multigrain_graph("foo")
+    )
+})
+
+
+# Accessors --------------------------------------------------------------
+
+test_that("graph_get_m", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error(graph_get_m(mg))
+    expect_identical(graph_get_m(mg), 4L)
+
+    expect_snapshot(
+        error = TRUE,
+        graph_get_m("foo")
+    )
+})
+
+test_that("graph_get_validation_status", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error({
+        validation_status <- graph_get_validation_status(mg)
+    })
+
+    expect_s3_class(validation_status, "tbl_df")
+    expect_named(validation_status, c("check", "passed", "message"))
+
+    expect_snapshot(
+        error = TRUE,
+        graph_get_validation_status("foo")
+    )
+})
+
+test_that("graph_get_tolerance", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        ),
+        tolerance = 0.01
+    )
+
+    expect_no_error({
+        tolerance <- graph_get_tolerance(mg)
+    })
+
+    expect_identical(tolerance, 0.01)
+})
+
+test_that("multigrain_graph accepts an integer tolerance", {
+    expect_no_error(
+        mg <- multigrain_graph(
+            hyp_weight = c(0.5, 0.5),
+            trans_matrix = matrix(
+                c(0, 1, 1, 0),
+                nrow = 2
+            ),
+            tolerance = 0L
+        )
+    )
+
+    expect_identical(graph_get_tolerance(mg), 0)
+})
+
+
+# Print method -----------------------------------------------------------
+test_that("multigrain_graph print method works", {
+    expect_snapshot(
+        multigrain_graph(
+            hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+            trans_matrix = matrix(
+                c(
+                    0, 0.1, 0.2, 0.7,
+                    0.2, 0, 0.3, 0.5,
+                    0.3, 0.4, 0, 0.3,
+                    0.4, 0.5, 0.1, 0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            )
+        )
+    )
+
+    expect_null(print.multigrain_graph(NULL))
+})
+
+test_that("new_multigrain_graph() complains with undesired inputs", {
+    # hyp_weight is not numeric
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = "a"
+        )
+    })
+
+    # trans_matrix is not double
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0, 0, 0),
+            trans_matrix = "b"
+        )
+    })
+
+    # trans_matrix is not a matrix
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0, 0, 0),
+            trans_matrix = c(0, 0, 0)
+        )
+    })
+
+    # tolerance is not double
+    expect_snapshot(error = TRUE, {
+        new_multigrain_graph(
+            hyp_weight = c(0.5, 0.5, 0, 0),
+            trans_matrix = matrix(
+                c(
+                    0, 0.1, 0.9, 0,
+                    0.2, 0, 0.8, 0,
+                    0.3, 0.7, 0, 0,
+                    0.4, 0.6, 0, 0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            ),
+            tolerance = "a"
+        )
+    })
+})
+
+# multigrain_graph -------------------------------------------------------
+test_that("multigrain_graph() works", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_s3_class(mg, "multigrain_graph")
+
+    expect_named(
+        mg,
+        c("hyp_weight", "trans_matrix")
+    )
+})
+
+
+# is_multigrain_graph ----------------------------------------------------
+test_that("is_multigrain_graph", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_true(is_multigrain_graph(mg))
+    expect_false(is_multigrain_graph("foo"))
+})
+
+
+# check_multigrain_graph -------------------------------------------------
+test_that("check_multigrain_graph", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error(check_multigrain_graph(mg))
+    expect_no_error(check_multigrain_graph(NULL, allow_null = TRUE))
+
+    expect_snapshot(
+        error = TRUE,
+        check_multigrain_graph("foo")
+    )
+})
+
+
+# Accessors --------------------------------------------------------------
+
+test_that("graph_get_m", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error(graph_get_m(mg))
+    expect_identical(graph_get_m(mg), 4L)
+
+    expect_snapshot(
+        error = TRUE,
+        graph_get_m("foo")
+    )
+})
+
+test_that("graph_get_validation_status", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        )
+    )
+
+    expect_no_error({
+        validation_status <- graph_get_validation_status(mg)
+    })
+
+    expect_s3_class(validation_status, "tbl_df")
+    expect_named(validation_status, c("check", "passed", "message"))
+
+    expect_snapshot(
+        error = TRUE,
+        graph_get_validation_status("foo")
+    )
+})
+
+test_that("graph_get_tolerance", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+        trans_matrix = matrix(
+            c(
+                0, 0.1, 0.2, 0.7,
+                0.2, 0, 0.3, 0.5,
+                0.3, 0.4, 0, 0.3,
+                0.4, 0.5, 0.1, 0
+            ),
+            nrow = 4,
+            byrow = TRUE
+        ),
+        tolerance = 0.01
+    )
+
+    expect_no_error({
+        tolerance <- graph_get_tolerance(mg)
+    })
+
+    expect_identical(tolerance, 0.01)
+})
+
+test_that("multigrain_graph accepts an integer tolerance", {
+    expect_no_error(
+        mg <- multigrain_graph(
+            hyp_weight = c(0.5, 0.5),
+            trans_matrix = matrix(
+                c(0, 1, 1, 0),
+                nrow = 2
+            ),
+            tolerance = 0L
+        )
+    )
+
+    expect_identical(graph_get_tolerance(mg), 0)
+})
+
+
+# Print method -----------------------------------------------------------
+test_that("multigrain_graph print method works", {
+    expect_snapshot(
+        multigrain_graph(
+            hyp_weight = c(0.1, 0.2, 0.3, 0.4),
+            trans_matrix = matrix(
+                c(
+                    0, 0.1, 0.2, 0.7,
+                    0.2, 0, 0.3, 0.5,
+                    0.3, 0.4, 0, 0.3,
+                    0.4, 0.5, 0.1, 0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            )
+        )
+    )
+
+    expect_null(print.multigrain_graph(NULL))
+})
+
+test_that("new_multigrain_graph() complains with undesired inputs", {
     # hyp_weight is not double
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
@@ -55,464 +513,6 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
     })
 
     # tolerance is not double
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = c(0.5, 0.5, 0, 0),
-            trans_matrix = matrix(
-                c(
-                    0, 0.1, 0.9, 0,
-                    0.2, 0, 0.8, 0,
-                    0.3, 0.7, 0, 0,
-                    0.4, 0.6, 0, 0
-                ),
-                nrow = 4,
-                byrow = TRUE
-            ),
-            tolerance = "a"
-        )
-    })
-})
-
-# multigrain_graph -------------------------------------------------------
-test_that("multigrain_graph() works", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_s3_class(mg, "multigrain_graph")
-
-    expect_named(
-        mg,
-        c("hyp_weight", "trans_matrix")
-    )
-})
-
-
-# is_multigrain_graph ----------------------------------------------------
-test_that("is_multigrain_graph", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_true(is_multigrain_graph(mg))
-    expect_false(is_multigrain_graph("foo"))
-})
-
-
-# check_multigrain_graph -------------------------------------------------
-test_that("check_multigrain_graph", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_no_error(check_multigrain_graph(mg))
-    expect_no_error(check_multigrain_graph(NULL, allow_null = TRUE))
-
-    expect_snapshot(
-        error = TRUE,
-        check_multigrain_graph("foo")
-    )
-})
-
-
-# Accessors --------------------------------------------------------------
-
-test_that("graph_get_m", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_no_error(graph_get_m(mg))
-    expect_identical(graph_get_m(mg), 4L)
-
-    expect_snapshot(
-        error = TRUE,
-        graph_get_m("foo")
-    )
-})
-
-test_that("graph_get_validation_status", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_no_error({
-        validation_status <- graph_get_validation_status(mg)
-    })
-
-    expect_s3_class(validation_status, "tbl_df")
-    expect_named(validation_status, c("check", "passed", "message"))
-
-    expect_snapshot(
-        error = TRUE,
-        graph_get_validation_status("foo")
-    )
-})
-
-test_that("graph_get_tolerance", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        ),
-        tolerance = 0.01
-    )
-
-    expect_no_error({
-        tolerance <- graph_get_tolerance(mg)
-    })
-
-    expect_identical(tolerance, 0.01)
-})
-
-test_that("multigrain_graph accepts an integer tolerance", {
-    expect_no_error(
-        mg <- multigrain_graph(
-            hyp_weight = c(0.5, 0.5),
-            trans_matrix = matrix(
-                c(0, 1, 1, 0),
-                nrow = 2
-            ),
-            tolerance = 0L
-        )
-    )
-
-    expect_identical(graph_get_tolerance(mg), 0)
-})
-
-
-# Print method -----------------------------------------------------------
-test_that("multigrain_graph print method works", {
-    expect_snapshot(
-        multigrain_graph(
-            hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-            trans_matrix = matrix(
-                c(
-                    0, 0.1, 0.2, 0.7,
-                    0.2, 0, 0.3, 0.5,
-                    0.3, 0.4, 0, 0.3,
-                    0.4, 0.5, 0.1, 0
-                ),
-                nrow = 4,
-                byrow = TRUE
-            )
-        )
-    )
-
-    expect_null(print.multigrain_graph(NULL))
-})
-
-test_that("new_multigrain_graph() complains with undesired inputs", {
-    # hyp_weight is not numeric
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = "a"
-        )
-    })
-
-    # trans_matrix is not double
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = c(0, 0, 0),
-            trans_matrix = "b"
-        )
-    })
-
-    # trans_matrix is not a matrix
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = c(0, 0, 0),
-            trans_matrix = c(0, 0, 0)
-        )
-    })
-
-    # tolerance is not double
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = c(0.5, 0.5, 0, 0),
-            trans_matrix = matrix(
-                c(
-                    0, 0.1, 0.9, 0,
-                    0.2, 0, 0.8, 0,
-                    0.3, 0.7, 0, 0,
-                    0.4, 0.6, 0, 0
-                ),
-                nrow = 4,
-                byrow = TRUE
-            ),
-            tolerance = "a"
-        )
-    })
-})
-
-# multigrain_graph -------------------------------------------------------
-test_that("multigrain_graph() works", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_s3_class(mg, "multigrain_graph")
-
-    expect_named(
-        mg,
-        c("hyp_weight", "trans_matrix")
-    )
-})
-
-
-# is_multigrain_graph ----------------------------------------------------
-test_that("is_multigrain_graph", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_true(is_multigrain_graph(mg))
-    expect_false(is_multigrain_graph("foo"))
-})
-
-
-# check_multigrain_graph -------------------------------------------------
-test_that("check_multigrain_graph", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_no_error(check_multigrain_graph(mg))
-    expect_no_error(check_multigrain_graph(NULL, allow_null = TRUE))
-
-    expect_snapshot(
-        error = TRUE,
-        check_multigrain_graph("foo")
-    )
-})
-
-
-# Accessors --------------------------------------------------------------
-
-test_that("graph_get_m", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_no_error(graph_get_m(mg))
-    expect_identical(graph_get_m(mg), 4L)
-
-    expect_snapshot(
-        error = TRUE,
-        graph_get_m("foo")
-    )
-})
-
-test_that("graph_get_validation_status", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        )
-    )
-
-    expect_no_error({
-        validation_status <- graph_get_validation_status(mg)
-    })
-
-    expect_s3_class(validation_status, "tbl_df")
-    expect_named(validation_status, c("check", "passed", "message"))
-
-    expect_snapshot(
-        error = TRUE,
-        graph_get_validation_status("foo")
-    )
-})
-
-test_that("graph_get_tolerance", {
-    mg <- multigrain_graph(
-        hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-        trans_matrix = matrix(
-            c(
-                0, 0.1, 0.2, 0.7,
-                0.2, 0, 0.3, 0.5,
-                0.3, 0.4, 0, 0.3,
-                0.4, 0.5, 0.1, 0
-            ),
-            nrow = 4,
-            byrow = TRUE
-        ),
-        tolerance = 0.01
-    )
-
-    expect_no_error({
-        tolerance <- graph_get_tolerance(mg)
-    })
-
-    expect_identical(tolerance, 0.01)
-})
-
-test_that("multigrain_graph accepts an integer tolerance", {
-    expect_no_error(
-        mg <- multigrain_graph(
-            hyp_weight = c(0.5, 0.5),
-            trans_matrix = matrix(
-                c(0, 1, 1, 0),
-                nrow = 2
-            ),
-            tolerance = 0L
-        )
-    )
-
-    expect_identical(graph_get_tolerance(mg), 0)
-})
-
-
-# Print method -----------------------------------------------------------
-test_that("multigrain_graph print method works", {
-    expect_snapshot(
-        multigrain_graph(
-            hyp_weight = c(0.1, 0.2, 0.3, 0.4),
-            trans_matrix = matrix(
-                c(
-                    0, 0.1, 0.2, 0.7,
-                    0.2, 0, 0.3, 0.5,
-                    0.3, 0.4, 0, 0.3,
-                    0.4, 0.5, 0.1, 0
-                ),
-                nrow = 4,
-                byrow = TRUE
-            )
-        )
-    )
-
-    expect_null(print.multigrain_graph(NULL))
-})
-
-test_that("new_multigrain_graph() complains with undesired inputs", {
-    # hyp_weight is not numeric
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = "a"
-        )
-    })
-
-    # trans_matrix is not numeric
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = c(0, 0, 0),
-            trans_matrix = "b"
-        )
-    })
-
-    # trans_matrix is not a matrix
-    expect_snapshot(error = TRUE, {
-        new_multigrain_graph(
-            hyp_weight = c(0, 0, 0),
-            trans_matrix = c(0, 0, 0)
-        )
-    })
-
-    # tolerance is not numeric
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
             hyp_weight = c(0.5, 0.5, 0, 0),
