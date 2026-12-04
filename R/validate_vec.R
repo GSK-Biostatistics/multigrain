@@ -116,3 +116,29 @@ validate_vec_sum <- function(
         message = if (passed) msg_pass else msg_fail
     )
 }
+
+# Incomplete vectors checks ----------------------------------------------
+validate_vec_na_num <- function(
+    x,
+    arg_name = "hyp_constraint"
+) {
+    number_nas <- sum(is.na(x))
+
+    failed <- number_nas == 1
+
+    msg_fail <- glue::glue(
+        "{{.arg {arg_name}}} cannot have a single optimisable \\
+        (i.e. {{.code NA}}) value."
+    )
+
+    msg_pass <- glue::glue(
+        "{{.arg {arg_name}}} is defined for optimising \\
+        {cli::col_blue(number_nas)} weights."
+    )
+
+    check_result_tibble(
+        check = "vec_na_num",
+        passed = !failed,
+        message = if (failed) msg_fail else msg_pass
+    )
+}

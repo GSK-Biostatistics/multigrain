@@ -177,3 +177,40 @@ test_that("validate_vec_sum with tolerance", {
         "The sum of {.arg hyp_constraint} is {.field 1}."
     )
 })
+
+
+# validate_vec_na_num ----------------------------------------------------
+
+test_that("validate_vec_na_num() passes", {
+    # at least 2 NAs in hyp_constraints
+    result <- validate_vec_na_num(c(NA, NA, 0, 0, 0))
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "{.arg hyp_constraint} is defined for optimising 2 weights."
+    )
+
+    # no NAs not flagged
+    result <- validate_vec_na_num(c(0.1, 0, 0, 0.2, 0.7))
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "{.arg hyp_constraint} is defined for optimising 0 weights."
+    )
+})
+
+test_that("validate_vec_na_num() fails", {
+    # a single NA value is flagged
+    result <- validate_vec_na_num(c(NA, 0, 0, 0.2, 0.7))
+
+    expect_s3_class(result, "tbl_df")
+    expect_false(result$passed)
+    expect_identical(
+        result$message,
+        "{.arg hyp_constraint} cannot have a single optimisable (i.e. {.code NA}) value."
+    )
+})
