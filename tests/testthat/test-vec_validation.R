@@ -84,3 +84,20 @@ test_that("validate_vec_gt1 with tolerance", {
         "All {.arg hyp_constraint} values are less than or equal to {.val 1}."
     )
 })
+
+
+# validate_vec_lt0 -------------------------------------------------------
+
+test_that("validate_vec_lt0 passes", {
+    result <- validate_vec_lt0(
+        c(0, 0, 0),
+        arg_name = "hyp_weight"
+    )
+
+    expect_s3_class(result, "tbl_df")
+    expect_true(result$passed)
+    expect_identical(
+        result$message,
+        "All {.arg hyp_weight} values are greater than or equal to {.val 0}."
+    )
+})
