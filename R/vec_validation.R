@@ -1,5 +1,4 @@
-# Validate a vector is complete ------------------------------------------
-
+# Complete vector --------------------------------------------------------
 validate_vec_complete <- function(
     x,
     arg_name = c("hyp_constraint", "hyp_weight")
@@ -25,6 +24,7 @@ validate_vec_complete <- function(
 }
 
 
+# Values not greater than 1 ----------------------------------------------
 validate_vec_gt1 <- function(
     x,
     arg_name = c("hyp_constraint", "hyp_weight"),
@@ -41,18 +41,45 @@ validate_vec_gt1 <- function(
 
     if (failed) {
         msg <- glue::glue(
-            "Some {{.arg {arg_name}}} values are greater than {{.field 1}}."
+            "Some {{.arg {arg_name}}} values are greater than {{.val 1}}."
         )
     } else {
         msg <- glue::glue(
             "All {{.arg {arg_name}}} values are less than or equal to \\
-            {{.field 1}}."
+            {{.val 1}}."
         )
     }
 
     check_result_tibble(
         check = "vec_gt1",
         passed = !failed,
+        message = msg
+    )
+}
+
+
+# Values not less than 0 -------------------------------------------------
+validate_vec_lt0 <- function(
+    x,
+    arg_name = c("hyp_constraint", "hyp_weight")
+) {
+    arg_name <- rlang::arg_match(arg_name)
+    passed <- all(x >= 0, na.rm = TRUE)
+
+    if (passed) {
+        msg <- glue::glue(
+            "All {{.arg {arg_name}}} values are greater than or equal to \\
+            {{.val 0}}."
+        )
+    } else {
+        msg <- glue::glue(
+            "Some {{.arg {arg_name}}} values are less than {{.val 0}}."
+        )
+    }
+
+    check_result_tibble(
+        check = "vec_lt0",
+        passed = passed,
         message = msg
     )
 }
