@@ -42,10 +42,11 @@ is_graph_valid(
 
 - tolerance:
 
-  numeric \>= 0. The tolerance when evaluating the sum-to-one
-  constraints of the hypothesis weights and transition matrix rows. The
-  default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)`
-  (the standard R definition of "practically equal", as used by
+  numeric \>= 0. The tolerance when evaluating the sum-to-one and
+  upper-bound constraints of the hypothesis weights and transition
+  matrix rows. The default value is close to `1.5e-8` - i.e.
+  `sqrt(.Machine$double.eps)` (the standard R definition of "practically
+  equal", as used by
   [`base::all.equal()`](https://rdrr.io/r/base/all.equal.html)).
 
 - verbose:
@@ -56,7 +57,7 @@ is_graph_valid(
   [`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md)):
 
   - `"info"` (default): for this function it has the same effect as
-    `"detail"` (no information about the granular checks is printed).
+    `"silent"` (no information about the granular checks is printed).
 
   - `"detail"`: will show detail information about individual checks.
 

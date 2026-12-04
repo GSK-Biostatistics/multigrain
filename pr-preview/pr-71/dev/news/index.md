@@ -21,7 +21,7 @@
   now prints a detailed, per-check breakdown of why a graph is invalid
   (rather than a single warning), and errors (rather than warning and
   returning `FALSE`) when `hyp_weight` is not numeric or `trans_matrix`
-  is not a double matrix.
+  is not a numeric matrix.
 - `tolerance` is applied only to the upper-bound checks (`hyp_weight`/
   `trans_matrix` values compared to `1`), not to the lower-bound checks
   (values compared to `0`), since negative values are never valid and

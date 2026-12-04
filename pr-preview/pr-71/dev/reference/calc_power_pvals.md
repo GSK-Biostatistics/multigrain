@@ -82,10 +82,11 @@ calc_power_pvals(
 
 - tolerance:
 
-  numeric \>= 0. The tolerance when evaluating the sum-to-one
-  constraints of the hypothesis weights and transition matrix rows. The
-  default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)`
-  (the standard R definition of "practically equal", as used by
+  numeric \>= 0. The tolerance when evaluating the sum-to-one and
+  upper-bound constraints of the hypothesis weights and transition
+  matrix rows. The default value is close to `1.5e-8` - i.e.
+  `sqrt(.Machine$double.eps)` (the standard R definition of "practically
+  equal", as used by
   [`base::all.equal()`](https://rdrr.io/r/base/all.equal.html)).
 
 - call:

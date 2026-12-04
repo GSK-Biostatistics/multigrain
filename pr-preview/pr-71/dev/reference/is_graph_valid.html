@@ -97,17 +97,17 @@ for example in a fixed sequence. Defaults to <code>TRUE</code>.</p></dd>
 
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
 <dd><p>numeric &gt;= 0. The tolerance when evaluating the sum-to-one
-constraints of the hypothesis weights and transition matrix rows. The
-default value is close to <code>1.5e-8</code> - i.e. <code>sqrt(.Machine$double.eps)</code> (the
-standard R definition of  "practically equal", as used by
-<code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">base::all.equal()</a></code>).</p></dd>
+and upper-bound constraints of the hypothesis weights and transition
+matrix rows. The default value is close to <code>1.5e-8</code> - i.e.
+<code>sqrt(.Machine$double.eps)</code> (the standard R definition of
+"practically equal", as used by <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">base::all.equal()</a></code>).</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>An optional string controlling verbosity (<code>"detail"</code> &gt;
 <code>"info"</code> &gt; <code>"silent"</code>). Verbosity can also be set at package level with the
 <code>multigrain.verbosity</code> option (see <code><a href="multigrain_verbosity.html">multigrain_verbosity()</a></code>):</p><ul><li><p><code>"info"</code> (default): for this function it has the same effect as
-<code>"detail"</code> (no information about the granular checks is printed).</p></li>
+<code>"silent"</code> (no information about the granular checks is printed).</p></li>
 <li><p><code>"detail"</code>: will show detail information about individual checks.</p></li>
 <li><p><code>"silent"</code>: no information about the granular checks is printed to the
 console.</p></li>
