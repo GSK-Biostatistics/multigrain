@@ -103,3 +103,24 @@
     Output
       [1] "All `trans_constraint` values are less than or equal to 1."
 
+# validate_matrix_non_negative works
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "All `trans_constraint` values are greater than or equal to 0."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Some `trans_constraint` values are less than 0."
+
+# validate_matrix_non_negative passes with NAs
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "All `trans_constraint` values are greater than or equal to 0."
+

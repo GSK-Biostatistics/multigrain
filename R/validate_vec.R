@@ -53,7 +53,12 @@ validate_vec_complete <- function(
 validate_vec_upper_bound <- function(
     x,
     upper_bound_value = 1,
-    arg_name = c("hyp_constraint", "hyp_weight"),
+    arg_name = c(
+        "hyp_constraint",
+        "hyp_weight",
+        "trans_constraint",
+        "trans_matrix"
+    ),
     tolerance = sqrt(.Machine$double.eps)
 ) {
     arg_name <- rlang::arg_match(arg_name)
@@ -88,7 +93,12 @@ validate_vec_upper_bound <- function(
 
 validate_vec_non_negative <- function(
     x,
-    arg_name = c("hyp_constraint", "hyp_weight")
+    arg_name = c(
+        "hyp_constraint",
+        "hyp_weight",
+        "trans_constraint",
+        "trans_matrix"
+    )
 ) {
     arg_name <- rlang::arg_match(arg_name)
 

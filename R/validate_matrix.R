@@ -11,7 +11,7 @@
 #'   missing values.
 #'   * `validate_matrix_upper_bound()`: checks no value exceeds an `upper_bound_value`,
 #'   within `tolerance`.
-#'   * `validate_matrix_lt0()`: checks all values are greater than or equal to
+#'   * `validate_matrix_non_negative()`: checks all values are greater than or equal to
 #'   `0`.
 #'   * `validate_matrix_row_sums()`:
 #'
@@ -22,6 +22,7 @@
 #' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
 #' @name validate_vec
 #' @noRd
+#' @include validate_vec.R
 NULL
 
 # Matrix is square  ------------------------------------------------------
@@ -130,63 +131,10 @@ validate_matrix_complete <- function(
 
 
 # Matrix values are not greater than 1 -----------------------------------
-
-validate_matrix_upper_bound <- function(
-    x,
-    upper_bound_value = 1,
-    arg_name = c("trans_constraint", "trans_matrix"),
-    tolerance = sqrt(.Machine$double.eps)
-) {
-    arg_name <- rlang::arg_match(arg_name)
-
-    # See the comment in `validate_vec_upper_bound()`: tolerance applies only
-    # to the upper bound, not to the lower bound (`validate_matrix_lt0()`)
-    failed <- any(x - upper_bound_value > tolerance, na.rm = TRUE)
-
-    msg_fail <- glue::glue(
-        "Some {{.arg {arg_name}}} values are greater than \\
-        {{.field {upper_bound_value}}}."
-    )
-
-    msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are less than or equal to \\
-        {{.field {upper_bound_value}}}."
-    )
-
-    check_result_tibble(
-        check = "matrix_upper_bound",
-        passed = !failed,
-        message = if (failed) msg_fail else msg_pass
-    )
-}
-
-# TODO replace lt0 with lower-bound
+validate_matrix_upper_bound <- validate_vec_upper_bound
 
 # Matrix values are not less than 0 --------------------------------------
-
-validate_matrix_lt0 <- function(
-    x,
-    arg_name = c("trans_constraint", "trans_matrix")
-) {
-    arg_name <- rlang::arg_match(arg_name)
-
-    passed <- all(x >= 0, na.rm = TRUE)
-
-    msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are greater than or equal to \\
-        {{.field 0}}."
-    )
-
-    msg_fail <- glue::glue(
-        "Some {{.arg {arg_name}}} values are less than {{.field 0}}."
-    )
-
-    check_result_tibble(
-        check = "matrix_lt0",
-        passed = passed,
-        message = if (passed) msg_pass else msg_fail
-    )
-}
+validate_matrix_non_negative <- validate_vec_non_negative
 
 
 # Matrix rows sums -------------------------------------------------------

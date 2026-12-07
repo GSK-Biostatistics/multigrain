@@ -144,7 +144,8 @@ test_that("validate_matrix_upper_bound works", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            )
+            ),
+            arg_name = "trans_constraint"
         )
     )
 
@@ -158,7 +159,8 @@ test_that("validate_matrix_upper_bound works", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            )
+            ),
+            arg_name = "trans_constraint"
         )
     )
 })
@@ -176,7 +178,8 @@ test_that("validate_matrix_upper_bound passes with NAs", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            )
+            ),
+            arg_name = "trans_constraint"
         )
     )
 })
@@ -195,14 +198,18 @@ test_that("validate_matrix_upper_bound with tolerance", {
 
     # fails with the default tolerance
     expect_validation_fail(
-        validate_matrix_upper_bound(mg)
+        validate_matrix_upper_bound(
+            mg,
+            arg_name = "trans_constraint"
+        )
     )
 
     # passes with more permissive tolerance
     expect_validation_pass(
         validate_matrix_upper_bound(
             mg,
-            tolerance = 0.0001
+            tolerance = 0.0001,
+            arg_name = "trans_constraint"
         )
     )
 })
@@ -210,73 +217,53 @@ test_that("validate_matrix_upper_bound with tolerance", {
 
 # validate_matrix_non_negative -------------------------------------------
 
-test_that("validate_matrix_lt0 passes", {
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
+test_that("validate_matrix_non_negative works", {
+    expect_validation_pass(
+        validate_matrix_non_negative(
+            matrix(
+                c(
+                    0, 0, 1,
+                    0.5, 0, 0.5,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            ),
+            arg_name = "trans_constraint"
+        )
     )
 
-    result <- validate_matrix_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        paste0(
-            "All {.arg trans_constraint} values are greater than or equal to",
-            " {.field 0}."
+    expect_validation_fail(
+        validate_matrix_non_negative(
+            matrix(
+                c(
+                    0, -0.1, 1,
+                    0.5, 0, 0.5,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            ),
+            arg_name = "trans_constraint"
         )
     )
 })
 
-test_that("validate_matrix_lt0 passes with NAs", {
+test_that("validate_matrix_non_negative passes with NAs", {
     # NAs are out-of-scope here - handled by `validate_matrix_complete()`
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, NA,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
-    )
-
-    result <- validate_matrix_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        paste0(
-            "All {.arg trans_constraint} values are greater than or equal to",
-            " {.field 0}."
+    expect_validation_pass(
+        validate_matrix_non_negative(
+            matrix(
+                c(
+                    0, 0, 1,
+                    0.5, 0, NA,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            ),
+            arg_name = "trans_constraint"
         )
-    )
-})
-
-test_that("validate_matrix_lt0 fails", {
-    mg <- matrix(
-        c(
-            0, -0.1, 1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
-    )
-
-    result <- validate_matrix_lt0(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg trans_constraint} values are less than {.field 0}."
     )
 })
 
