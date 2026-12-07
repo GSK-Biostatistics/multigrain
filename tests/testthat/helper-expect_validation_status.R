@@ -1,7 +1,23 @@
-expect_validation_status <- function(expr, status) {
-    result <- expr
+#' Derive the expected `check` identifier from a `validate_vec_*()` call
+#'
+#' e.g. `validate_vec_complete(x)` -> `"vec_complete"`.
+#' @noRd
+derive_check_from_call <- function(call) {
+    fn_name <- rlang::call_name(call)
+    sub("^validate_", "", fn_name)
+}
+
+expect_validation_status <- function(expr, status, check = NULL) {
+    quo <- rlang::enquo(expr)
+
+    if (is.null(check)) {
+        check <- derive_check_from_call(quo)
+    }
+
+    result <- rlang::eval_tidy(quo)
 
     testthat::expect_s3_class(result, "tbl_df")
+    testthat::expect_identical(result$check, check)
     testthat::expect_identical(result$passed, status)
 
     testthat::expect_snapshot(
@@ -11,16 +27,18 @@ expect_validation_status <- function(expr, status) {
     )
 }
 
-expect_validation_pass <- function(expr) {
+expect_validation_pass <- function(expr, check = NULL) {
     expect_validation_status(
-        expr = expr,
-        status = TRUE
+        expr = {{ expr }},
+        status = TRUE,
+        check = check
     )
 }
 
-expect_validation_fail <- function(expr) {
+expect_validation_fail <- function(expr, check = NULL) {
     expect_validation_status(
-        expr = expr,
-        status = FALSE
+        expr = {{ expr }},
+        status = FALSE,
+        check = check
     )
 }
