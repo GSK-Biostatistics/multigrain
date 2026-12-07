@@ -26,8 +26,7 @@ NULL
 
 validate_vec_complete <- function(
     x,
-    arg_name = c("hyp_constraint", "hyp_weight"),
-    check = NULL
+    arg_name = c("hyp_constraint", "hyp_weight")
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -42,7 +41,7 @@ validate_vec_complete <- function(
     )
 
     check_result_tibble(
-        check = check %||% "vec_complete",
+        check = "vec_complete",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -60,8 +59,7 @@ validate_vec_upper_bound <- function(
         "trans_constraint",
         "trans_matrix"
     ),
-    tolerance = sqrt(.Machine$double.eps),
-    check = NULL
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -83,8 +81,11 @@ validate_vec_upper_bound <- function(
         {{.field {upper_bound_value}}}."
     )
 
+    prefix <- dplyr::if_else(is.vector(x), "vec_", "matrix_")
+    check_name <- paste0(prefix, "upper_bound")
+
     check_result_tibble(
-        check = check %||% "vec_upper_bound",
+        check = check_name,
         passed = !failed,
         message = if (failed) msg_fail else msg_pass
     )
@@ -100,8 +101,7 @@ validate_vec_non_negative <- function(
         "hyp_weight",
         "trans_constraint",
         "trans_matrix"
-    ),
-    check = NULL
+    )
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -116,8 +116,11 @@ validate_vec_non_negative <- function(
         "Some {{.arg {arg_name}}} values are less than {{.field 0}}."
     )
 
+    prefix <- dplyr::if_else(is.vector(x), "vec_", "matrix_")
+    check_name <- paste0(prefix, "non_negative")
+
     check_result_tibble(
-        check = check %||% "vec_non_negative",
+        check = check_name,
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -130,8 +133,7 @@ validate_vec_complete_sum <- function(
     x,
     compare_to = 1,
     arg_name = c("hyp_constraint", "hyp_weight"),
-    tolerance = sqrt(.Machine$double.eps),
-    check = NULL
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -158,7 +160,7 @@ validate_vec_complete_sum <- function(
     )
 
     check_result_tibble(
-        check = check %||% "vec_complete_sum",
+        check = "vec_complete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -169,8 +171,7 @@ validate_vec_complete_sum <- function(
 validate_vec_incomplete_sum <- function(
     x,
     compare_to = 1,
-    arg_name = c("hyp_constraint", "hyp_weight"),
-    check = NULL
+    arg_name = c("hyp_constraint", "hyp_weight")
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -189,7 +190,7 @@ validate_vec_incomplete_sum <- function(
     )
 
     check_result_tibble(
-        check = check %||% "vec_incomplete_sum",
+        check = "vec_incomplete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
