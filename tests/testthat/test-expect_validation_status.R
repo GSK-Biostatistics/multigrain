@@ -47,7 +47,8 @@ test_that("expect_validation_status accepts an explicit `check`", {
     )
 })
 
-test_that("expect_validation_status fails when `check` doesn't match", {
+test_that("expect_validation_status complains", {
+    # when `check` doesn't match
     expect_error(
         expect_validation_status(
             validate_vec_dummy(TRUE),
@@ -55,9 +56,8 @@ test_that("expect_validation_status fails when `check` doesn't match", {
             check = "not_the_right_check"
         )
     )
-})
 
-test_that("expect_validation_status fails when `passed` doesn't match `status`", {
+    # when `passed` doesn't match `status`
     expect_error(
         expect_validation_status(
             validate_vec_dummy(TRUE),
@@ -69,13 +69,13 @@ test_that("expect_validation_status fails when `passed` doesn't match `status`",
 
 # expect_validation_pass / expect_validation_fail -------------------------
 
-test_that("expect_validation_pass expects a passing result", {
+test_that("expect_validation_pass works", {
+    # expects a passing result
     expect_validation_pass(
         validate_vec_dummy(TRUE)
     )
-})
 
-test_that("expect_validation_pass fails on a failing result", {
+    # fails on a failing result
     expect_error(
         expect_validation_pass(
             validate_vec_dummy(FALSE)
@@ -83,13 +83,13 @@ test_that("expect_validation_pass fails on a failing result", {
     )
 })
 
-test_that("expect_validation_fail expects a failing result", {
+test_that("expect_validation_fail works", {
+    # expects a failing result
     expect_validation_fail(
         validate_vec_dummy(FALSE)
     )
-})
 
-test_that("expect_validation_fail fails on a passing result", {
+    # fails on a passing result
     expect_error(
         expect_validation_fail(
             validate_vec_dummy(TRUE)
@@ -97,7 +97,7 @@ test_that("expect_validation_fail fails on a passing result", {
     )
 })
 
-test_that("expect_validation_pass/fail forward an explicit `check`", {
+test_that("expect_validation_pass & _fail forward an explicit `check`", {
     expect_validation_pass(
         validate_vec_dummy(TRUE),
         check = "vec_dummy"

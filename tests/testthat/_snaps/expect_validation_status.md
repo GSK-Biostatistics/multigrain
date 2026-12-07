@@ -12,21 +12,21 @@
     Output
       [1] "it failed"
 
-# expect_validation_pass expects a passing result
+# expect_validation_pass works
 
     Code
       cli::format_inline(result$message)
     Output
       [1] "it passed"
 
-# expect_validation_fail expects a failing result
+# expect_validation_fail works
 
     Code
       cli::format_inline(result$message)
     Output
       [1] "it failed"
 
-# expect_validation_pass/fail forward an explicit `check`
+# expect_validation_pass & _fail forward an explicit `check`
 
     Code
       cli::format_inline(result$message)
