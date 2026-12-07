@@ -189,10 +189,51 @@ validate_matrix_complete_row_sums <- function(
     )
 
     check_result_tibble(
-        check = "matrix_row_sums",
+        check = "matrix_complete_row_sums",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
 }
 
 # For incomplete matrices ------------------------------------------------
+validate_matrix_incomplete_row_sums <- function(
+    x,
+    arg_name = "trans_constraint",
+    compare_to = 1
+) {
+    row_complete <- vctrs::vec_detect_complete(x)
+    # complete_rows <- which(row_complete)
+    incomplete_rows <- which(!row_complete)
+
+    row_sums <- rowSums(x, na.rm = TRUE)
+    # sums_complete_rows <- row_sums[complete_rows]
+    sums_incomplete_rows <- row_sums[incomplete_rows]
+
+    valid_rows <- incomplete_rows[which(sums_incomplete_rows < compare_to)]
+    invalid_rows <- incomplete_rows[which(sums_incomplete_rows >= compare_to)]
+    passed <- rlang::is_empty(invalid_rows)
+
+    # TODO figure out a way to still print the offending rows
+    # TODO figure out a way to use the vector functions and contextualised their
+    # messages
+    # browser()
+    # offending_incomplete_rows <- which(
+    #     sums_incomplete_rows - 1 > tolerance
+    # )
+
+    msg_pass <- glue::glue(
+        "No {{.emph incomplete}} {{.arg {arg_name}}} rows have a sum greater \\
+        than {{.field {compare_to}}}."
+    )
+
+    msg_fail <- glue::glue(
+        "At least one {{.emph incomplete}} {{.arg {arg_name}}} row has a sum \\
+        greater than or equal to {{.field {compare_to}}}."
+    )
+
+    check_result_tibble(
+        check = "matrix_incomplete_row_sums",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
+}
