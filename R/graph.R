@@ -289,7 +289,7 @@ validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
     )
 
     if (sum_to_one_constraint) {
-        tm_row_sums <- validate_matrix_row_sums(
+        tm_row_sums <- validate_matrix_complete_row_sums(
             tm,
             tolerance = tolerance,
             arg_name = arg_name
