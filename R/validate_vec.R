@@ -130,15 +130,47 @@ validate_vec_complete_sum <- function(
     )
 
     msg_pass <- glue::glue(
-        "The sum of {{.arg {arg_name}}} is {{.field {compare_to}}}."
+        "The sum of the {{.emph complete }} {{.arg {arg_name}}} is equal to \\
+        {{.field {compare_to}}}."
     )
 
     msg_fail <- glue::glue(
-        "The sum of {{.arg {arg_name}}} is not {{.field {compare_to}}}."
+        "The sum of the {{.emph complete }} {{.arg {arg_name}}} is not equal \\
+        to {{.field {compare_to}}}."
     )
 
     check_result_tibble(
         check = "vec_complete_sum",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
+}
+
+
+# Validate the sum of an incomplete vector -------------------------------
+validate_vec_incomplete_sum <- function(
+    x,
+    compare_to = 1,
+    arg_name = c("hyp_constraint", "hyp_weight")
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    vec_sum <- sum(x, na.rm = TRUE)
+
+    passed <- vec_sum < compare_to
+
+    msg_pass <- glue::glue(
+        "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is less than \\
+        {{.field {compare_to}}}."
+    )
+
+    msg_fail <- glue::glue(
+        "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is greater \\
+        than or equal to {{.field {compare_to}}}."
+    )
+
+    check_result_tibble(
+        check = "vec_incomplete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
