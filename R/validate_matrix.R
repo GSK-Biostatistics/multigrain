@@ -1,3 +1,29 @@
+#' Generic matrix validation functions
+#'
+#' A family of validators for a numeric matrix (e.g. `trans_constraint` or
+#' `trans_matrix`), each returning a 1-row `check_result_tibble()` with a
+#' `passed` flag and a `cli`-formatted message:
+#'   * `validate_matrix_square()`: checks the matrix is square.
+#'   * `validate_matrix_dims()`: checks the matrix has the expected dimensions.
+#'   * `validate_matrix_diagonal()`: checks all values on the matrix diagonal
+#'   are 0.
+#'   * `validate_matrix_complete()`: checks the matrix does not contain any
+#'   missing values.
+#'   * `validate_matrix_gt1()`: checks no value exceeds an `upper_bound_value`,
+#'   within `tolerance`.
+#'   * `validate_matrix_lt0()`: checks all values are greater than or equal to
+#'   `0`.
+#'   * `validate_matrix_row_sums()`:
+#'
+#' @param x A numeric matrix.
+#' @param arg_name The name of the argument being validated, used in the
+#'   returned message.
+#'
+#' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
+#' @name validate_vec
+#' @noRd
+NULL
+
 # Matrix is square  ------------------------------------------------------
 
 validate_matrix_square <- function(
