@@ -144,12 +144,12 @@ validate_vec_complete_sum <- function(
     )
 
     msg_pass <- glue::glue(
-        "The sum of the {{.emph complete }} {{.arg {arg_name}}} is equal to \\
+        "The sum of the {{.emph complete}} {{.arg {arg_name}}} is equal to \\
         {{.field {compare_to}}}."
     )
 
     msg_fail <- glue::glue(
-        "The sum of the {{.emph complete }} {{.arg {arg_name}}} is not equal \\
+        "The sum of the {{.emph complete}} {{.arg {arg_name}}} is not equal \\
         to {{.field {compare_to}}}."
     )
 
@@ -171,7 +171,7 @@ validate_vec_incomplete_sum <- function(
 
     vec_sum <- sum(x, na.rm = TRUE)
 
-    passed <- vec_sum < compare_to
+    passed <- isTRUE(anyNA(x)) && vec_sum < compare_to
 
     msg_pass <- glue::glue(
         "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is less than \\
