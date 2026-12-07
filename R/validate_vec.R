@@ -134,12 +134,12 @@ validate_vec_complete_sum <- function(
     )
 
     msg_pass <- glue::glue(
-        "The sum of the {{.emph complete }} {{.arg {arg_name}}} is equal to \\
+        "The sum of the {{.emph complete}} {{.arg {arg_name}}} is equal to \\
         {{.field {compare_to}}}."
     )
 
     msg_fail <- glue::glue(
-        "The sum of the {{.emph complete }} {{.arg {arg_name}}} is not equal \\
+        "The sum of the {{.emph complete}} {{.arg {arg_name}}} is not equal \\
         to {{.field {compare_to}}}."
     )
 
