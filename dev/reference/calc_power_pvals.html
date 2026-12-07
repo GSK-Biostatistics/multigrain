@@ -13,7 +13,7 @@ wish to evaluate."><meta name="robots" content="noindex"><link rel="stylesheet" 
 
     <a class="navbar-brand me-2" href="../index.html">multigrain</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,6 +63,7 @@ wish to evaluate.</p>
 <span>  alpha <span class="op">=</span> <span class="fl">0.025</span>,</span>
 <span>  custom_power <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sum_to_one_constraint <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  tolerance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">.Machine</span><span class="op">$</span><span class="va">double.eps</span><span class="op">)</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu">rlang</span><span class="fu">::</span><span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -121,6 +122,14 @@ object (or within a list as with the anonymous functions). See
 <dd><p>A logical value controlling whether to allow
 graphs where transition matrix rows are not constrained to sum to one,
 for example in a fixed sequence. Defaults to <code>TRUE</code>.</p></dd>
+
+
+<dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
+<dd><p>numeric &gt;= 0. The tolerance when evaluating the sum-to-one
+and upper-bound constraints of the hypothesis weights and transition
+matrix rows. The default value is close to <code>1.5e-8</code> - i.e.
+<code>sqrt(.Machine$double.eps)</code> (the standard R definition of
+"practically equal", as used by <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">base::all.equal()</a></code>).</p></dd>
 
 
 <dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>

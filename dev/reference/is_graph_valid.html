@@ -19,7 +19,7 @@ row summing to 1."><meta name="robots" content="noindex"><link rel="stylesheet" 
 
     <a class="navbar-brand me-2" href="../index.html">multigrain</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,8 @@ row summing to 1.</p>
 <span>  <span class="va">hyp_weight</span>,</span>
 <span>  <span class="va">trans_matrix</span>,</span>
 <span>  sum_to_one_constraint <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  tolerance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">.Machine</span><span class="op">$</span><span class="va">double.eps</span><span class="op">)</span></span>
+<span>  tolerance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">.Machine</span><span class="op">$</span><span class="va">double.eps</span><span class="op">)</span>,</span>
+<span>  verbose <span class="op">=</span> <span class="fu"><a href="multigrain_verbosity.html">multigrain_verbosity</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -96,41 +97,59 @@ for example in a fixed sequence. Defaults to <code>TRUE</code>.</p></dd>
 
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
 <dd><p>numeric &gt;= 0. The tolerance when evaluating the sum-to-one
-constraints of the hypothesis weights and transition matrix rows. The
-default value is close to <code>1.5e-8</code> - i.e. <code>sqrt(.Machine$double.eps)</code> (the
-standard R definition of  "practically equal", as used by
-<code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">base::all.equal()</a></code>).</p></dd>
+and upper-bound constraints of the hypothesis weights and transition
+matrix rows. The default value is close to <code>1.5e-8</code> - i.e.
+<code>sqrt(.Machine$double.eps)</code> (the standard R definition of
+"practically equal", as used by <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">base::all.equal()</a></code>).</p></dd>
+
+
+<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
+<dd><p>An optional string controlling verbosity (<code>"detail"</code> &gt;
+<code>"info"</code> &gt; <code>"silent"</code>). Verbosity can also be set at package level with the
+<code>multigrain.verbosity</code> option (see <code><a href="multigrain_verbosity.html">multigrain_verbosity()</a></code>):</p><ul><li><p><code>"info"</code> (default): for this function it has the same effect as
+<code>"silent"</code> (no information about the granular checks is printed).</p></li>
+<li><p><code>"detail"</code>: will show detail information about individual checks.</p></li>
+<li><p><code>"silent"</code>: no information about the granular checks is printed to the
+console.</p></li>
+</ul></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A logical value: <code>TRUE</code> if the graph is valid, otherwise <code>FALSE</code>.
-The function issues warnings if any of the validity checks fail.</p>
+A message is issued for each validity check (indicating whether it passed or
+failed).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The function performs the following checks to determine graph validity:</p><ul><li><p><code>trans_matrix</code> is a square matrix.</p></li>
-<li><p>the length of <code>hyp_weight</code> matches the number of rows and columns in
-<code>trans_matrix</code>.</p></li>
-<li><p>all diagonal elements of <code>trans_matrix</code> are 0.</p></li>
+    <p>The function performs the following checks to determine graph validity:</p><ul><li><p>both <code>hyp_weight</code> and <code>trans_matrix</code> are complete (they do not contain
+any missing values).</p></li>
 <li><p>all elements of <code>hyp_weight</code> and <code>trans_matrix</code> lie in the interval
 [0, 1].</p></li>
 <li><p>the sum of <code>hyp_weight</code> equals 1.</p></li>
+<li><p><code>trans_matrix</code> is a square matrix.</p></li>
+<li><p>the dimensions of <code>trans_matrix</code> match the length of <code>hyp_weight</code>.</p></li>
+<li><p>all diagonal elements of <code>trans_matrix</code> are 0.</p></li>
 <li><p>each row of <code>trans_matrix</code> sums to 1.</p></li>
-</ul><p>If any of these conditions are not satisfied, the function returns <code>FALSE</code>
-and issues the corresponding warning message.</p>
+</ul><p>If any of these conditions are not satisfied, the function returns <code>FALSE</code>.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">hyp_weight</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.4</span>, <span class="fl">0.3</span>, <span class="fl">0.3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">trans_matrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>                    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0</span>, <span class="fl">0.7</span>, <span class="fl">0.6</span>, <span class="fl">0.4</span>, <span class="fl">0</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>                    nrow <span class="op">=</span> <span class="fl">3</span>,</span></span>
-<span class="r-in"><span>                    byrow <span class="op">=</span> <span class="cn">TRUE</span></span></span>
-<span class="r-in"><span>                <span class="op">)</span></span></span>
+<span class="r-in"><span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>        <span class="fl">0</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>,</span></span>
+<span class="r-in"><span>        <span class="fl">0.3</span>, <span class="fl">0</span>, <span class="fl">0.7</span>,</span></span>
+<span class="r-in"><span>        <span class="fl">0.6</span>, <span class="fl">0.4</span>, <span class="fl">0</span></span></span>
+<span class="r-in"><span>    <span class="op">)</span>,</span></span>
+<span class="r-in"><span>    nrow <span class="op">=</span> <span class="fl">3</span>,</span></span>
+<span class="r-in"><span>    byrow <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">is_graph_valid</span><span class="op">(</span><span class="va">hyp_weight</span>, <span class="va">trans_matrix</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

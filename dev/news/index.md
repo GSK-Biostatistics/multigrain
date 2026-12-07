@@ -13,6 +13,20 @@
 
 ### Minor improvements and bug fixes
 
+- [`calc_power_pvals()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/calc_power_pvals.md)
+  now validates `hyp_weight` and `trans_matrix` with an optional
+  `tolerance` (similar to
+  [`is_graph_valid()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/is_graph_valid.md)).
+- [`is_graph_valid()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/is_graph_valid.md)
+  now prints a detailed, per-check breakdown of why a graph is invalid
+  (rather than a single warning), and errors (rather than warning and
+  returning `FALSE`) when `hyp_weight` is not numeric or `trans_matrix`
+  is not a numeric matrix.
+- `tolerance` is applied only to the upper-bound checks (`hyp_weight`/
+  `trans_matrix` values compared to `1`), not to the lower-bound checks
+  (values compared to `0`), since negative values are never valid and
+  there is no equivalent floating-point “expected equality” to be
+  tolerant of.
 - The graphical shortcut used to score candidate graphs (in
   [`graph_optimise()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/graph_optimisation.md),
   [`calc_power_pvals()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/calc_power_pvals.md)

@@ -94,8 +94,10 @@ revisit the idea of redesigning `graph_constraint`
   ...
   ```
 
-revisit cyclomatic complexity (the linter is set at 22 for now, reduce
+revisit cyclomatic complexity (the linter is set at 18 for now, reduce
 it to 15)
+
+Revisit `verbose` (ensure it behaves as expected)
 
 ## Performance
 
@@ -224,16 +226,21 @@ release?
 [`trial_success()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/trial_success.md)
 vignette
 
-pkgdown website preview for PRs
-
 Add a non-technical introduction to the logic / business need / approach
 behind {multigrain}
+
+Adopt consistent terminology:
+
+- “transition matrix” and “transition weight constraint matrix”
 
 # Backlog (postponed tasks)
 
 add a GHA workflow for formatting with Air
 
 # Done ✓
+
+Solve issues of contradictions in tolerance (tolerance not extracted or
+not passed down).
 
 do not inform about the diagnosis mode when running with
 `diagnosis = TRUE`.
@@ -275,6 +282,10 @@ move the following functions and their tests to `R/graph_optimal` and
 add a `multigrain_graph_optimal` constructor.
 
 ~~This task has been declined~~ (declined)
+
+## Documentation
+
+pkgdown website preview for PRs
 
 ## Documentation for OSS release
 
