@@ -161,7 +161,7 @@ validate_vec_incomplete_sum <- function(
 
     vec_sum <- sum(x, na.rm = TRUE)
 
-    passed <- vec_sum < compare_to
+    passed <- anyNA(x) && vec_sum < compare_to
 
     msg_pass <- glue::glue(
         "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is less than \\

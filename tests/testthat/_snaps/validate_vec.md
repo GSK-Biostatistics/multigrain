@@ -73,28 +73,28 @@
     Code
       cli::format_inline(result$message)
     Output
-      [1] "The sum of the complete  `hyp_constraint` is equal to 1."
+      [1] "The sum of the complete `hyp_constraint` is equal to 1."
 
 ---
 
     Code
       cli::format_inline(result$message)
     Output
-      [1] "The sum of the complete  `hyp_constraint` is not equal to 1."
+      [1] "The sum of the complete `hyp_constraint` is not equal to 1."
 
 # validate_vec_complete_sum with tolerance
 
     Code
       cli::format_inline(result$message)
     Output
-      [1] "The sum of the complete  `hyp_constraint` is not equal to 1."
+      [1] "The sum of the complete `hyp_constraint` is not equal to 1."
 
 ---
 
     Code
       cli::format_inline(result$message)
     Output
-      [1] "The sum of the complete  `hyp_constraint` is equal to 1."
+      [1] "The sum of the complete `hyp_constraint` is equal to 1."
 
 # validate_vec_incomplete_sum works
 
