@@ -1,4 +1,27 @@
+#' Generic vector validation functions
+#'
+#' A family of validators for a numeric vector (e.g. `hyp_constraint` or
+#' `hyp_weight`), each returning a 1-row `check_result_tibble()` with a
+#' `passed` flag and a `cli`-formatted message:
+#'   * `validate_vec_complete()`: checks the vector has no missing values.
+#'   * `validate_vec_upper_bound()`: checks no value exceeds
+#'   `upper_bound_value`, within `tolerance`.
+#'   * `validate_vec_non_negative()`: checks all values are greater than or
+#'   equal to `lower_bound_value`.
+#'   * `validate_vec_sum()`: checks the vector sums to `compare_to`, within
+#'   `tolerance`.
+#'
+#' @param x A numeric vector.
+#' @param arg_name The name of the argument being validated, used in the
+#'   returned message.
+#'
+#' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
+#' @name validate_vec
+NULL
+
 # Complete vector --------------------------------------------------------
+#' @rdname validate_vec
+#' @noRd
 validate_vec_complete <- function(
     x,
     arg_name = c("hyp_constraint", "hyp_weight")
@@ -21,6 +44,8 @@ validate_vec_complete <- function(
 
 
 # Values not greater than an upper bound ---------------------------------
+#' @rdname validate_vec
+#' @noRd
 validate_vec_upper_bound <- function(
     x,
     upper_bound_value = 1,
@@ -56,6 +81,8 @@ validate_vec_upper_bound <- function(
 
 
 # Values are not negative ------------------------------------------------
+#' @rdname validate_vec
+#' @noRd
 validate_vec_non_negative <- function(
     x,
     lower_bound_value = 0,
@@ -84,6 +111,8 @@ validate_vec_non_negative <- function(
 
 # Validate the vector sum ------------------------------------------------
 
+#' @rdname validate_vec
+#' @noRd
 validate_vec_sum <- function(
     x,
     compare_to = 1,
