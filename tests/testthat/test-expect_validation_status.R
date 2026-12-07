@@ -1,28 +1,28 @@
-# derive_check_from_call -------------------------------------------------
+# derive_check_from_quo -------------------------------------------------
 
-test_that("derive_check_from_call strips the `validate_` prefix", {
+test_that("derive_check_from_quo strips the `validate_` prefix", {
     call <- rlang::quo(validate_vec_complete(x))
 
     expect_identical(
-        derive_check_from_call(call),
+        derive_check_from_quo(call),
         "vec_complete"
     )
 })
 
-test_that("derive_check_from_call works with namespaced calls", {
+test_that("derive_check_from_quo works with namespaced calls", {
     call <- rlang::quo(pkg::validate_vec_upper_bound(x))
 
     expect_identical(
-        derive_check_from_call(call),
+        derive_check_from_quo(call),
         "vec_upper_bound"
     )
 })
 
-test_that("derive_check_from_call leaves the name untouched when there's no `validate_` prefix", {
+test_that("derive_check_from_quo leaves the name untouched when there's no `validate_` prefix", {
     call <- rlang::quo(some_other_fn(x))
 
     expect_identical(
-        derive_check_from_call(call),
+        derive_check_from_quo(call),
         "some_other_fn"
     )
 })
