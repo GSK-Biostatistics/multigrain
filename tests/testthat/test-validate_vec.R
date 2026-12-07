@@ -23,10 +23,10 @@ test_that("validate_vec_complete fails", {
 })
 
 
-# validate_vec_gt1 -------------------------------------------------------
+# validate_vec_upper_bound -----------------------------------------------
 
-test_that("validate_vec_gt1 passes", {
-    result <- validate_vec_gt1(c(0, 0, 0))
+test_that("validate_vec_upper_bound passes", {
+    result <- validate_vec_upper_bound(c(0, 0, 0))
 
     expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
@@ -36,8 +36,8 @@ test_that("validate_vec_gt1 passes", {
     )
 })
 
-test_that("validate_vec_gt1 fails", {
-    result <- validate_vec_gt1(c(0, 0, 1.1))
+test_that("validate_vec_upper_bound fails", {
+    result <- validate_vec_upper_bound(c(0, 0, 1.1))
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
@@ -47,10 +47,10 @@ test_that("validate_vec_gt1 fails", {
     )
 })
 
-test_that("validate_vec_gt1 with NAs passes", {
+test_that("validate_vec_upper_bound with NAs passes", {
     # NAs are out-of-scope here
     # they should be delegated to `validate_vec_complete()`
-    result <- validate_vec_gt1(c(0, 0, 0, NA))
+    result <- validate_vec_upper_bound(c(0, 0, 0, NA))
 
     expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
@@ -60,9 +60,9 @@ test_that("validate_vec_gt1 with NAs passes", {
     )
 })
 
-test_that("validate_vec_gt1 with tolerance", {
+test_that("validate_vec_upper_bound with tolerance", {
     # fails when using the default tolerance
-    result <- validate_vec_gt1(c(0, 0, 1.0001))
+    result <- validate_vec_upper_bound(c(0, 0, 1.0001))
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
@@ -72,7 +72,7 @@ test_that("validate_vec_gt1 with tolerance", {
     )
 
     # passes when we allow it to be more permissive
-    result <- validate_vec_gt1(
+    result <- validate_vec_upper_bound(
         c(0, 0, 1.0001),
         tolerance = 0.001
     )
@@ -86,10 +86,10 @@ test_that("validate_vec_gt1 with tolerance", {
 })
 
 
-# validate_vec_lt0 -------------------------------------------------------
+# validate_vec_non_negative ----------------------------------------------
 
-test_that("validate_vec_lt0 passes", {
-    result <- validate_vec_lt0(
+test_that("validate_vec_non_negative passes", {
+    result <- validate_vec_non_negative(
         c(0, 0, 0),
         arg_name = "hyp_weight"
     )
@@ -102,10 +102,10 @@ test_that("validate_vec_lt0 passes", {
     )
 })
 
-test_that("validate_vec_lt0 passes with NAs", {
+test_that("validate_vec_non_negative passes with NAs", {
     # NAs are out-of-scope here
     # they should be handled with `validate_vec_complete()`
-    result <- validate_vec_lt0(
+    result <- validate_vec_non_negative(
         c(0, 0, 0, NA),
         arg_name = "hyp_weight"
     )
@@ -118,8 +118,8 @@ test_that("validate_vec_lt0 passes with NAs", {
     )
 })
 
-test_that("validate_vec_lt0 fails", {
-    result <- validate_vec_lt0(c(0, 0, -0.1))
+test_that("validate_vec_non_negative fails", {
+    result <- validate_vec_non_negative(c(0, 0, -0.1))
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)

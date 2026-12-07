@@ -19,48 +19,51 @@ validate_vec_complete <- function(
     )
 }
 
-# TODO use upper-bound instead of gt
 
-# Values not greater than 1 ----------------------------------------------
-validate_vec_gt1 <- function(
+# Values not greater than an upper bound ---------------------------------
+validate_vec_upper_bound <- function(
     x,
+    upper_bound_value = 1,
     arg_name = c("hyp_constraint", "hyp_weight"),
     tolerance = sqrt(.Machine$double.eps)
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    # `tolerance` only applies to the upper bound (comparisons to 1): values
-    # a hair above 1 are floating-point noise around an expected equality.
-    # The lower bound (>= 0, see `validate_vec_lt0()`) is a hard
-    # constraint with no equivalent "expected equality" to be tolerant of,
-    # so negative values are never accepted regardless of tolerance.
-    failed <- any(x - 1 > tolerance, na.rm = TRUE)
+    # `tolerance` only applies to the upper bound (e.g. comparisons to 1):
+    # values a hair above the upper bound are floating-point noise around an
+    # expected equality. The lower bound (>= 0, see
+    # `validate_vec_non_negative()`) is a hard constraint with no equivalent
+    # "expected equality" to be tolerant of, so negative values are never
+    # accepted regardless of tolerance.
+    failed <- any(x - upper_bound_value > tolerance, na.rm = TRUE)
 
     msg_fail <- glue::glue(
-        "Some {{.arg {arg_name}}} values are greater than {{.field 1}}."
+        "Some {{.arg {arg_name}}} values are greater than \\
+        {{.field {upper_bound_value}}}."
     )
 
     msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are less than or equal to {{.field 1}}."
+        "All {{.arg {arg_name}}} values are less than or equal to \\
+        {{.field {upper_bound_value}}}."
     )
 
     check_result_tibble(
-        check = "vec_gt1",
+        check = "vec_upper_bound",
         passed = !failed,
         message = if (failed) msg_fail else msg_pass
     )
 }
 
-# TODO use lower-bound instead of lt
 
-# Values not less than 0 -------------------------------------------------
-validate_vec_lt0 <- function(
+# Values are not negative ------------------------------------------------
+validate_vec_non_negative <- function(
     x,
+    lower_bound_value = 0,
     arg_name = c("hyp_constraint", "hyp_weight")
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    passed <- all(x >= 0, na.rm = TRUE)
+    passed <- all(x >= lower_bound_value, na.rm = TRUE)
 
     msg_pass <- glue::glue(
         "All {{.arg {arg_name}}} values are greater than or equal to \\
