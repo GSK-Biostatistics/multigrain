@@ -17,11 +17,11 @@
 #'
 #' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
 #' @name validate_vec
+#' @noRd
 NULL
 
 # Complete vector --------------------------------------------------------
-#' @rdname validate_vec
-#' @noRd
+
 validate_vec_complete <- function(
     x,
     arg_name = c("hyp_constraint", "hyp_weight")
@@ -44,8 +44,7 @@ validate_vec_complete <- function(
 
 
 # Values not greater than an upper bound ---------------------------------
-#' @rdname validate_vec
-#' @noRd
+
 validate_vec_upper_bound <- function(
     x,
     upper_bound_value = 1,
@@ -81,8 +80,7 @@ validate_vec_upper_bound <- function(
 
 
 # Values are not negative ------------------------------------------------
-#' @rdname validate_vec
-#' @noRd
+
 validate_vec_non_negative <- function(
     x,
     lower_bound_value = 0,
@@ -111,8 +109,6 @@ validate_vec_non_negative <- function(
 
 # Validate the vector sum ------------------------------------------------
 
-#' @rdname validate_vec
-#' @noRd
 validate_vec_sum <- function(
     x,
     compare_to = 1,
