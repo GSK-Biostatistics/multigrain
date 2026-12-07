@@ -2,9 +2,12 @@
 #
 # Rejects one elementary hypothesis at a time and updates the family graph
 # only when a family is emptied (all its members rejected). It is independent
-# of the C++ kernel: adjusted p-values come from stats::p.adjust(), and the
-# rejection order can be the lowest index or random. Returns an N x m logical
-# rejection matrix. Also sourced by dev/review/families/verify.R.
+# of the C++ kernel: adjusted p-values come from stats::p.adjust() (fixed-
+# sequence families use raw p-values instead, never adjusted), and the
+# rejection order can be the lowest index or random. `sequence` (parallel to
+# `members`, defaulting to `members` itself) gives each family's declared
+# testing order; only consulted for fixed-sequence families. Returns an N x m
+# logical rejection matrix. Also sourced by dev/review/families/verify.R.
 alg57_oracle <- function(
     pvals,
     members,
@@ -12,7 +15,8 @@ alg57_oracle <- function(
     w,
     G,
     alpha = 0.025,
-    order = c("lowest", "random")
+    order = c("lowest", "random"),
+    sequence = members
 ) {
     order <- match.arg(order)
     test <- rep_len(test, length(members))
@@ -24,12 +28,18 @@ alg57_oracle <- function(
         padj <- numeric(ncol(pvals))
         for (f in seq_along(members)) {
             idx <- members[[f]]
-            padj[idx] <- stats::p.adjust(pvals[trial, idx], method = test[f])
+            padj[idx] <- if (test[f] == "fixed-sequence") {
+                pvals[trial, idx]
+            } else {
+                stats::p.adjust(pvals[trial, idx], method = test[f])
+            }
         }
         rej[trial, ] <- alg57_trial(
             padj,
             members,
             family_of,
+            test,
+            sequence,
             w * alpha,
             G,
             order
@@ -39,14 +49,31 @@ alg57_oracle <- function(
     rej
 }
 
-# One trial of Algorithm 5.7 on within-family adjusted p-values `padj`, with
-# initial local levels `a` and family transition matrix `g`.
-alg57_trial <- function(padj, members, family_of, a, g, order) {
+# One trial of Algorithm 5.7 on p-values `padj` (within-family adjusted, raw
+# for fixed-sequence families), with initial local levels `a` and family
+# transition matrix `g`. For fixed-sequence families, eligibility is
+# restricted to the first not-yet-rejected member of the family's declared
+# `sequence`, so out-of-order rejections never happen even under alpha
+# recycling.
+alg57_trial <- function(padj, members, family_of, test, sequence, a, g, order) {
     active <- rep(TRUE, length(members))
     rejected <- rep(FALSE, length(padj))
 
     repeat {
-        candidates <- which(!rejected & padj < a[family_of])
+        eligible <- !rejected
+        for (f in seq_along(members)) {
+            if (test[f] != "fixed-sequence") {
+                next
+            }
+            seq_f <- sequence[[f]]
+            first_unrej <- seq_f[which(!rejected[seq_f])]
+            if (length(first_unrej) == 0L) {
+                next
+            }
+            eligible[seq_f] <- eligible[seq_f] & (seq_f == first_unrej[1])
+        }
+
+        candidates <- which(eligible & padj < a[family_of])
         if (length(candidates) == 0L) {
             break
         }
@@ -100,6 +127,15 @@ random_partition <- function(m, num_fam) {
     unname(split(seq_len(m), factor(fam, levels = seq_len(num_fam))))
 }
 
+# A random, genuinely shuffled declared order for each family (random_
+# partition()'s split()-based output is always incidentally ascending, which
+# would not exercise order-dependent fixed-sequence behaviour). Guards
+# against the sample(x) footgun: for length-1 numeric x, sample(x) samples
+# from 1:x instead of treating x as the single element to permute.
+random_sequence <- function(members) {
+    lapply(members, function(x) if (length(x) <= 1L) x else sample(x))
+}
+
 # Random family graph on num_fam nodes. With `full_rows = FALSE` each row of G
 # is scaled to sum to less than 1.
 random_family_graph <- function(num_fam, full_rows = TRUE) {
@@ -123,9 +159,14 @@ family_index0 <- function(members) {
     index
 }
 
-# Method codes used by adjust_pvals_families().
+# Method codes used by adjust_pvals_families() and the shortcut kernels.
 test_code <- function(test) {
-    match(test, c("hommel", "hochberg", "holm")) - 1L
+    match(test, c("hommel", "hochberg", "holm", "fixed-sequence")) - 1L
+}
+
+# 0-based column indices of each family, as the kernels expect for `sequence`.
+family_sequence0 <- function(sequence) {
+    lapply(sequence, function(x) as.integer(x) - 1L)
 }
 
 # Within-family adjustment through the C++ routine, taking R-style inputs.
@@ -137,11 +178,24 @@ adjust_families_r <- function(pvals, members, test) {
     )
 }
 
-# Kernel on raw p-values, taking R-style inputs.
-shortcut_families_r <- function(pvals, members, test, w, G, alpha = 0.025) {
+# Kernel on raw p-values, taking R-style inputs. `sequence` (parallel to
+# `members`, defaulting to `members` itself) gives each family's declared
+# order; only consulted for fixed-sequence families.
+shortcut_families_r <- function(
+    pvals,
+    members,
+    test,
+    w,
+    G,
+    alpha = 0.025,
+    sequence = members
+) {
+    test <- rep_len(test, length(members))
     graph_shortcut_families(
         adjust_families_r(pvals, members, test),
         family = family_index0(members),
+        test = test_code(test),
+        sequence = family_sequence0(sequence),
         alpha = alpha,
         w = w,
         G = G

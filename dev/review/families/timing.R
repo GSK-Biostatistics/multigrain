@@ -34,6 +34,8 @@ cat(utils::sessionInfo()$running, "\n\n")
 with(env, {
     members <- list(1, 2:5, 6:8, 9:12, 13:16, 17:20)
     fam_index <- family_index0(members)
+    test_m <- rep(0L, length(members))
+    seq_m <- replicate(length(members), integer(0), simplify = FALSE)
     w <- c(1, 0, 0, 0, 0, 0)
     G <- matrix(0, 6, 6)
     G[1, 2:3] <- c(0.25, 0.75)
@@ -77,7 +79,7 @@ with(env, {
             n = n
         )
         t_kernel <- time_median(
-            \() graph_shortcut_families(padj, fam_index, 0.025, w, G),
+            \() graph_shortcut_families(padj, fam_index, test_m, seq_m, 0.025, w, G),
             n = n
         )
         cat(sprintf(

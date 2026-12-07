@@ -93,34 +93,38 @@ BEGIN_RCPP
 END_RCPP
 }
 // graph_shortcut_families
-LogicalMatrix graph_shortcut_families(const NumericMatrix& pvals, const IntegerVector& family, const double alpha, const NumericVector& w, const NumericMatrix& G);
-RcppExport SEXP _multigrain_graph_shortcut_families(SEXP pvalsSEXP, SEXP familySEXP, SEXP alphaSEXP, SEXP wSEXP, SEXP GSEXP) {
+LogicalMatrix graph_shortcut_families(const NumericMatrix& pvals, const IntegerVector& family, const IntegerVector& test, const List& sequence, const double alpha, const NumericVector& w, const NumericMatrix& G);
+RcppExport SEXP _multigrain_graph_shortcut_families(SEXP pvalsSEXP, SEXP familySEXP, SEXP testSEXP, SEXP sequenceSEXP, SEXP alphaSEXP, SEXP wSEXP, SEXP GSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericMatrix& >::type pvals(pvalsSEXP);
     Rcpp::traits::input_parameter< const IntegerVector& >::type family(familySEXP);
+    Rcpp::traits::input_parameter< const IntegerVector& >::type test(testSEXP);
+    Rcpp::traits::input_parameter< const List& >::type sequence(sequenceSEXP);
     Rcpp::traits::input_parameter< const double >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< const NumericVector& >::type w(wSEXP);
     Rcpp::traits::input_parameter< const NumericMatrix& >::type G(GSEXP);
-    rcpp_result_gen = Rcpp::wrap(graph_shortcut_families(pvals, family, alpha, w, G));
+    rcpp_result_gen = Rcpp::wrap(graph_shortcut_families(pvals, family, test, sequence, alpha, w, G));
     return rcpp_result_gen;
 END_RCPP
 }
 // graph_shortcut_families_parallel
-LogicalMatrix graph_shortcut_families_parallel(const NumericMatrix& pvals, const IntegerVector& family, const double alpha, const NumericVector& w, const NumericMatrix& G, int num_threads, int grain_size);
-RcppExport SEXP _multigrain_graph_shortcut_families_parallel(SEXP pvalsSEXP, SEXP familySEXP, SEXP alphaSEXP, SEXP wSEXP, SEXP GSEXP, SEXP num_threadsSEXP, SEXP grain_sizeSEXP) {
+LogicalMatrix graph_shortcut_families_parallel(const NumericMatrix& pvals, const IntegerVector& family, const IntegerVector& test, const List& sequence, const double alpha, const NumericVector& w, const NumericMatrix& G, int num_threads, int grain_size);
+RcppExport SEXP _multigrain_graph_shortcut_families_parallel(SEXP pvalsSEXP, SEXP familySEXP, SEXP testSEXP, SEXP sequenceSEXP, SEXP alphaSEXP, SEXP wSEXP, SEXP GSEXP, SEXP num_threadsSEXP, SEXP grain_sizeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const NumericMatrix& >::type pvals(pvalsSEXP);
     Rcpp::traits::input_parameter< const IntegerVector& >::type family(familySEXP);
+    Rcpp::traits::input_parameter< const IntegerVector& >::type test(testSEXP);
+    Rcpp::traits::input_parameter< const List& >::type sequence(sequenceSEXP);
     Rcpp::traits::input_parameter< const double >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< const NumericVector& >::type w(wSEXP);
     Rcpp::traits::input_parameter< const NumericMatrix& >::type G(GSEXP);
     Rcpp::traits::input_parameter< int >::type num_threads(num_threadsSEXP);
     Rcpp::traits::input_parameter< int >::type grain_size(grain_sizeSEXP);
-    rcpp_result_gen = Rcpp::wrap(graph_shortcut_families_parallel(pvals, family, alpha, w, G, num_threads, grain_size));
+    rcpp_result_gen = Rcpp::wrap(graph_shortcut_families_parallel(pvals, family, test, sequence, alpha, w, G, num_threads, grain_size));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -144,8 +148,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_multigrain_esch_mutation_rcpp", (DL_FUNC) &_multigrain_esch_mutation_rcpp, 3},
     {"_multigrain_graph_shortcut", (DL_FUNC) &_multigrain_graph_shortcut, 4},
     {"_multigrain_graph_shortcut_parallel", (DL_FUNC) &_multigrain_graph_shortcut_parallel, 6},
-    {"_multigrain_graph_shortcut_families", (DL_FUNC) &_multigrain_graph_shortcut_families, 5},
-    {"_multigrain_graph_shortcut_families_parallel", (DL_FUNC) &_multigrain_graph_shortcut_families_parallel, 7},
+    {"_multigrain_graph_shortcut_families", (DL_FUNC) &_multigrain_graph_shortcut_families, 7},
+    {"_multigrain_graph_shortcut_families_parallel", (DL_FUNC) &_multigrain_graph_shortcut_families_parallel, 9},
     {"_multigrain_graph_violation_score_cpp", (DL_FUNC) &_multigrain_graph_violation_score_cpp, 2},
     {NULL, NULL, 0}
 };

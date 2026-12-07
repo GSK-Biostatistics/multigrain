@@ -9,9 +9,10 @@
 // are computed once per sample, outside the objective function.
 //
 // Method codes (the position in `family_spec()`'s list of tests, 0-based):
-//   0 = Hommel   (port of the O(k^2) loop in stats::p.adjust())
-//   1 = Hochberg (step-up)
-//   2 = Holm     (step-down)
+//   0 = Hommel         (port of the O(k^2) loop in stats::p.adjust())
+//   1 = Hochberg       (step-up)
+//   2 = Holm           (step-down)
+//   3 = Fixed-sequence (identity; p-values are not adjusted)
 //
 // Implementation:
 //   1. Members of each family are gathered once, in increasing column order.
@@ -107,6 +108,7 @@ static void adjust_sorted(std::vector<double>& p,
   case 0: adjust_hommel(p, k, q, pa); break;
   case 1: adjust_hochberg(p, k);      break;
   case 2: adjust_holm(p, k);          break;
+  case 3: break;  // Fixed-sequence: p-values are not adjusted
   }
 }
 
@@ -124,7 +126,8 @@ static void adjust_sorted(std::vector<double>& p,
 //' @param pvals NumericMatrix (N x m) of raw p-values.
 //' @param family IntegerVector (length m): the 0-based family of each column.
 //' @param test IntegerVector (length M): the method code of each family
-//'   (0 = Hommel, 1 = Hochberg, 2 = Holm).
+//'   (0 = Hommel, 1 = Hochberg, 2 = Holm, 3 = fixed-sequence, in which case
+//'   the family's p-values are returned unchanged).
 //' @return NumericMatrix (N x m) of within-family adjusted p-values.
 //'
 //' @name adjust_pvals_families
@@ -148,8 +151,8 @@ NumericMatrix adjust_pvals_families(const NumericMatrix& pvals,
     members[family[j]].push_back(j);
   }
   for (int f = 0; f < M; ++f) {
-    if (test[f] < 0 || test[f] > 2)
-      stop("test must take values 0 (Hommel), 1 (Hochberg) or 2 (Holm).");
+    if (test[f] < 0 || test[f] > 3)
+      stop("test must take values 0 (Hommel), 1 (Hochberg), 2 (Holm) or 3 (fixed-sequence).");
   }
 
   // Every column belongs to exactly one family, so every entry is written

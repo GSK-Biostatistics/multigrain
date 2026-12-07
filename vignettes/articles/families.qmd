@@ -33,7 +33,7 @@ library(multigrain)
 
 Multiplicity strategies are often drawn as boxes of hypotheses rather than single hypotheses. Each box, a _family_, is tested with a multiple test procedure such as Hommel's or Hochberg's, and the boxes are connected by a graph. Maurer and Bretz (2014) show how to run such a design as a graphical procedure:
 
-- the hypotheses in a family are tested at the family's local significance level, with a procedure such as Hommel's, Hochberg's or Holm's;
+- the hypotheses in a family are tested at the family's local significance level, with a procedure such as Hommel's, Hochberg's or Holm's, or one at a time in a fixed sequence;
 - a family passes its significance level on along the graph only when **every** hypothesis in it is rejected.
 
 The procedure strongly controls the family-wise error rate, provided the procedure used within each family controls its own error rate at the family's level (see [Things to know](#things-to-know)).
@@ -277,6 +277,7 @@ The columns after `gain` are the probabilities that each family is emptied, i.e.
 # Things to know {#things-to-know}
 
 - **Dependence within families.** Hommel's and Hochberg's procedures control the error rate when the test statistics within a family are positively dependent, for example one-sided tests based on multivariate normal statistics with non-negative correlations, as here. This cannot be checked from `pvals`. Use `test = "holm"` for a family where negative dependence is possible.
+- **Fixed-sequence families.** `test = "fixed-sequence"` tests the hypotheses in a family one at a time, each against the local alpha level of the family, stopping at the first one not rejected; p-values don't need to be adjusted in this case. The fixed-sequence hierarchy is defined by the order you list the hypotheses in a family in the `members` argument. For the other tests, the order you list the hypotheses in doesn't matter.
 - **All or nothing.** A family passes its $\alpha$ on only when all of its hypotheses are rejected, so its least powerful hypothesis decides. A large family with one weak hypothesis rarely passes anything on; splitting it into smaller families is a design option that `graph_optimise()` can evaluate.
 - **Two kinds of index.** `pvals`, `trial_success()` and `local_power` refer to the individual hypotheses. `graph_constraint()`, `start_graph`, the optimised weights and transition matrix, and `family_power` refer to the families.
 - **What is optimised.** Families are combined with a weighted Bonferroni test, and only the weights and transitions between families are optimised. The tests within families are fixed.

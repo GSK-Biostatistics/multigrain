@@ -2,21 +2,24 @@
 
 # Within-family tests. The position in this vector (0-based) is the method
 # code used by the C++ routine `adjust_pvals_families()`.
-family_tests <- c("hommel", "hochberg", "holm")
+family_tests <- c("hommel", "hochberg", "holm", "fixed-sequence")
 
 ## constructor ------------------------------------------------------------
 
-new_family_spec <- function(members = list(), test = character()) {
+new_family_spec <- function(members = list(), test = character(), sequence = members) {
     stopifnot(
         is.list(members),
         is.character(test),
-        length(test) == length(members)
+        length(test) == length(members),
+        is.list(sequence),
+        length(sequence) == length(members)
     )
 
     structure(
         list(
             members = members,
-            test = test
+            test = test,
+            sequence = sequence
         ),
         class = "multigrain_family_spec",
         m = sum(lengths(members))
@@ -45,6 +48,10 @@ new_family_spec <- function(members = list(), test = character()) {
 #'     intersection tests.
 #'   * `"hochberg"`: the Hochberg (1988) step-up procedure.
 #'   * `"holm"`: the Holm (1979) step-down procedure.
+#'   * `"fixed-sequence"`: p-values are not adjusted. Hypotheses are tested,
+#'     in the order supplied in `members`, each against the family's local
+#'     significance level; testing in that family stops at the first
+#'     hypothesis that is not rejected (Maurer, Hothorn and Lehmacher, 1995).
 #'
 #' Hommel and Hochberg control the family-wise error rate when the test
 #' statistics within a family are positively dependent, for example one-sided
@@ -63,14 +70,17 @@ new_family_spec <- function(members = list(), test = character()) {
 #'   names are used as family names; otherwise families are named `"F1"`,
 #'   `"F2"`, and so on.
 #' @inheritParams rlang::args_dots_empty
-#' @param test The within-family test: `"hommel"` (default), `"hochberg"` or
-#'   `"holm"`. Either a single test used for every family, or one test per
-#'   family.
+#' @param test The within-family test: `"hommel"` (default), `"hochberg"`,
+#'   `"holm"` or `"fixed-sequence"`. Either a single test used for every
+#'   family, or one test per family.
 #'
 #' @returns A `multigrain_family_spec` object containing:
 #'   * `members`: a named list with the (sorted) hypotheses in each family.
 #'   * `test`: a named character vector with the within-family test of each
 #'     family.
+#'   * `sequence`: a named list with the hypotheses in each family in the
+#'     order originally supplied to `members`, before sorting. Only used
+#'     when `test` is `"fixed-sequence"`.
 #'
 #' @references
 #' Maurer, W. and Bretz, F. (2014). A note on testing families of hypotheses
@@ -86,6 +96,11 @@ new_family_spec <- function(members = list(), test = character()) {
 #'
 #' Holm, S. (1979). A simple sequentially rejective multiple test procedure.
 #' *Scandinavian Journal of Statistics*, 6(2), 65--70.
+#'
+#' Maurer, W., Hothorn, L.A. and Lehmacher, W. (1995). Multiple comparisons
+#' in drug clinical trials and preclinical assays: a priori ordered
+#' hypotheses. In *Biometrie in der chemisch-pharmazeutischen Industrie*,
+#' Vol. 6, 3--18. Fischer Verlag, Stuttgart.
 #'
 #' @seealso [graph_optimise()] and [calc_power_pvals()], which take the family
 #'   specification through their `families` argument.
@@ -125,11 +140,13 @@ family_spec <- function(members, ..., test = "hommel") {
     )
 
     fam_names <- names(members) %||% build_family_names(num_fam)
+    sequence <- lapply(members, as.integer)
     members <- lapply(members, function(x) sort(as.integer(x)))
     names(members) <- fam_names
+    names(sequence) <- fam_names
     names(test) <- fam_names
 
-    new_family_spec(members = members, test = test)
+    new_family_spec(members = members, test = test, sequence = sequence)
 }
 
 ## helpers ----------------------------------------------------------------
@@ -285,6 +302,34 @@ family_spec_get_index <- function(families) {
     index
 }
 
+#' Get the method code of each family
+#'
+#' @param families A `multigrain_family_spec` object.
+#'
+#' @returns An integer vector of length M (one per family): the 0-based
+#'   method code of each family's `test`, matching `family_tests`.
+#' @noRd
+family_spec_get_test <- function(families) {
+    check_family_spec(families)
+
+    match(families$test, family_tests) - 1L
+}
+
+#' Get the as-supplied order of each family's hypotheses
+#'
+#' @param families A `multigrain_family_spec` object.
+#'
+#' @returns A list (length M, one per family) of 0-based integer vectors: the
+#'   hypotheses of that family (columns of the p-value matrix) in the order
+#'   originally supplied to `members`, before sorting. Only semantically used
+#'   by the shortcut kernel for families with `test == "fixed-sequence"`.
+#' @noRd
+family_spec_get_sequence <- function(families) {
+    check_family_spec(families)
+
+    lapply(unname(families$sequence), function(x) as.integer(x) - 1L)
+}
+
 #' Check that p-values and graph match a `multigrain_family_spec`
 #'
 #' @param families A `multigrain_family_spec` object.
@@ -329,7 +374,8 @@ check_families_dims <- function(
 #' Without families the p-values are used as they are. With families, each
 #' family's p-values are replaced by their within-family adjusted p-values
 #' (row by row, with the family's `test`), which is what
-#' `graph_shortcut_families()` expects.
+#' `graph_shortcut_families()` expects. Families using `"fixed-sequence"` are
+#' returned unchanged (their raw p-values are never adjusted).
 #'
 #' Callers pass raw p-values and call this right before the kernel (or once,
 #' outside the objective function), so `pvals` always means raw p-values
@@ -348,7 +394,7 @@ check_families_dims <- function(
     adjust_pvals_families(
         pvals,
         family = family_spec_get_index(families) - 1L,
-        test = match(families$test, family_tests) - 1L
+        test = family_spec_get_test(families)
     )
 }
 

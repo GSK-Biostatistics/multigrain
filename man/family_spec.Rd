@@ -15,9 +15,9 @@ names are used as family names; otherwise families are named \code{"F1"},
 
 \item{...}{These dots are for future extensions and must be empty.}
 
-\item{test}{The within-family test: \code{"hommel"} (default), \code{"hochberg"} or
-\code{"holm"}. Either a single test used for every family, or one test per
-family.}
+\item{test}{The within-family test: \code{"hommel"} (default), \code{"hochberg"},
+\code{"holm"} or \code{"fixed-sequence"}. Either a single test used for every
+family, or one test per family.}
 }
 \value{
 A \code{multigrain_family_spec} object containing:
@@ -25,6 +25,9 @@ A \code{multigrain_family_spec} object containing:
 \item \code{members}: a named list with the (sorted) hypotheses in each family.
 \item \code{test}: a named character vector with the within-family test of each
 family.
+\item \code{sequence}: a named list with the hypotheses in each family in the
+order originally supplied to \code{members}, before sorting. Only used
+when \code{test} is \code{"fixed-sequence"}.
 }
 }
 \description{
@@ -49,6 +52,10 @@ family's p-values alone:
 intersection tests.
 \item \code{"hochberg"}: the Hochberg (1988) step-up procedure.
 \item \code{"holm"}: the Holm (1979) step-down procedure.
+\item \code{"fixed-sequence"}: p-values are not adjusted. Hypotheses are tested,
+in the order supplied in \code{members}, each against the family's local
+significance level; testing in that family stops at the first
+hypothesis that is not rejected (Maurer, Hothorn and Lehmacher, 1995).
 }
 
 Hommel and Hochberg control the family-wise error rate when the test
@@ -87,6 +94,11 @@ significance. \emph{Biometrika}, 75(4), 800--802. \doi{10.1093/biomet/75.4.800}
 
 Holm, S. (1979). A simple sequentially rejective multiple test procedure.
 \emph{Scandinavian Journal of Statistics}, 6(2), 65--70.
+
+Maurer, W., Hothorn, L.A. and Lehmacher, W. (1995). Multiple comparisons
+in drug clinical trials and preclinical assays: a priori ordered
+hypotheses. In \emph{Biometrie in der chemisch-pharmazeutischen Industrie},
+Vol. 6, 3--18. Fischer Verlag, Stuttgart.
 }
 \seealso{
 \code{\link[=graph_optimise]{graph_optimise()}} and \code{\link[=calc_power_pvals]{calc_power_pvals()}}, which take the family

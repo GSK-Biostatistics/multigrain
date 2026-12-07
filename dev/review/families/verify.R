@@ -38,27 +38,37 @@ cat(format(Sys.time()), "\n\n")
 with(env, {
     set.seed(20261019)
     tests <- c("hommel", "hochberg", "holm")
+    all_tests <- c(tests, "fixed-sequence")
 
     # 1. Literal Algorithm 5.7 ----------------------------------------------
     cat("1. Kernel vs literal Algorithm 5.7 (400 trials per case)\n")
-    for (test in tests) {
+    for (test in all_tests) {
         for (order in c("lowest", "random")) {
             n_match <- 0L
             for (case in 1:60) {
                 m <- sample(2:12, 1)
                 num_fam <- sample.int(min(m, 6), 1)
                 members <- random_partition(m, num_fam)
+                sequence <- random_sequence(members)
                 gr <- random_family_graph(num_fam, full_rows = case %% 2 == 0)
                 pvals <- matrix(stats::runif(400 * m)^4, ncol = m)
 
-                kernel <- shortcut_families_r(pvals, members, test, gr$w, gr$G)
+                kernel <- shortcut_families_r(
+                    pvals,
+                    members,
+                    test,
+                    gr$w,
+                    gr$G,
+                    sequence = sequence
+                )
                 oracle <- alg57_oracle(
                     pvals,
                     members,
                     test,
                     gr$w,
                     gr$G,
-                    order = order
+                    order = order,
+                    sequence = sequence
                 )
                 n_match <- n_match + identical(unname(kernel), oracle)
             }
@@ -79,7 +89,15 @@ with(env, {
         pvals <- matrix(stats::runif(2000 * m)^4, ncol = m)
         n_match <- n_match +
             identical(
-                graph_shortcut_families(pvals, 0:(m - 1), 0.025, gr$w, gr$G),
+                graph_shortcut_families(
+                    pvals,
+                    0:(m - 1),
+                    rep(0L, m),
+                    replicate(m, integer(0), simplify = FALSE),
+                    0.025,
+                    gr$w,
+                    gr$G
+                ),
                 graph_shortcut(pvals, 0.025, gr$w, gr$G)
             )
     }
@@ -126,7 +144,9 @@ with(env, {
             sample(tests, 1)
         )
         fam_index <- family_index0(members)
-        serial <- graph_shortcut_families(padj, fam_index, 0.025, gr$w, gr$G)
+        test_m <- rep(0L, num_fam)
+        seq_m <- replicate(num_fam, integer(0), simplify = FALSE)
+        serial <- graph_shortcut_families(padj, fam_index, test_m, seq_m, 0.025, gr$w, gr$G)
         n_match <- n_match +
             all(vapply(
                 1:4,
@@ -135,6 +155,8 @@ with(env, {
                         graph_shortcut_families_parallel(
                             padj,
                             fam_index,
+                            test_m,
+                            seq_m,
                             0.025,
                             gr$w,
                             gr$G,

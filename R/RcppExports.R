@@ -10,7 +10,8 @@
 #' @param pvals NumericMatrix (N x m) of raw p-values.
 #' @param family IntegerVector (length m): the 0-based family of each column.
 #' @param test IntegerVector (length M): the method code of each family
-#'   (0 = Hommel, 1 = Hochberg, 2 = Holm).
+#'   (0 = Hommel, 1 = Hochberg, 2 = Holm, 3 = fixed-sequence, in which case
+#'   the family's p-values are returned unchanged).
 #' @return NumericMatrix (N x m) of within-family adjusted p-values.
 #'
 #' @name adjust_pvals_families
@@ -118,8 +119,14 @@ graph_shortcut_parallel <- function(pvals, alpha, w, G, num_threads = 1L, grain_
 #' across families to a matrix of within-family adjusted p-values and returns
 #' the rejection matrix of the elementary hypotheses.
 #'
-#' @param pvals NumericMatrix (N x m) of within-family adjusted p-values.
+#' @param pvals NumericMatrix (N x m) of p-values: within-family adjusted for
+#'   Hommel/Hochberg/Holm families, raw for fixed-sequence families.
 #' @param family IntegerVector (length m): the 0-based family of each column.
+#' @param test IntegerVector (length M): the method code of each family
+#'   (0 = Hommel, 1 = Hochberg, 2 = Holm, 3 = fixed-sequence).
+#' @param sequence List (length M): for each family, its members' 0-based
+#'   column indices in as-supplied order. Only consulted for fixed-sequence
+#'   families.
 #' @param alpha Scalar significance level.
 #' @param w NumericVector (length M) of family weights.
 #' @param G NumericMatrix (M x M) family transition matrix. Diagonal must be
@@ -130,8 +137,8 @@ graph_shortcut_parallel <- function(pvals, alpha, w, G, num_threads = 1L, grain_
 #'   multithreaded variant.
 #' @name graph_shortcut_families
 #' @noRd
-graph_shortcut_families <- function(pvals, family, alpha, w, G) {
-    .Call(`_multigrain_graph_shortcut_families`, pvals, family, alpha, w, G)
+graph_shortcut_families <- function(pvals, family, test, sequence, alpha, w, G) {
+    .Call(`_multigrain_graph_shortcut_families`, pvals, family, test, sequence, alpha, w, G)
 }
 
 #' Graphical shortcut for families of hypotheses -- parallel backend
@@ -150,8 +157,8 @@ graph_shortcut_families <- function(pvals, family, alpha, w, G) {
 #'   variant.
 #' @name graph_shortcut_families_parallel
 #' @noRd
-graph_shortcut_families_parallel <- function(pvals, family, alpha, w, G, num_threads = 1L, grain_size = -1L) {
-    .Call(`_multigrain_graph_shortcut_families_parallel`, pvals, family, alpha, w, G, num_threads, grain_size)
+graph_shortcut_families_parallel <- function(pvals, family, test, sequence, alpha, w, G, num_threads = 1L, grain_size = -1L) {
+    .Call(`_multigrain_graph_shortcut_families_parallel`, pvals, family, test, sequence, alpha, w, G, num_threads, grain_size)
 }
 
 #' Graph violation score
