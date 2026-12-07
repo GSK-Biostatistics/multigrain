@@ -268,9 +268,9 @@ test_that("validate_matrix_non_negative passes with NAs", {
 })
 
 
-# validate_matrix_row_sums -----------------------------------------------
+# validate_matrix_complete_row_sum -----------------------------------------------
 
-test_that("validate_matrix_row_sums passes", {
+test_that("validate_matrix_complete_row_sum passes", {
     mg <- matrix(
         c(
             0, 0, 1,
@@ -281,7 +281,7 @@ test_that("validate_matrix_row_sums passes", {
         byrow = TRUE
     )
 
-    result <- validate_matrix_row_sums(mg)
+    result <- validate_matrix_complete_row_sum(mg)
 
     expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
@@ -291,7 +291,7 @@ test_that("validate_matrix_row_sums passes", {
     )
 })
 
-test_that("validate_matrix_row_sums fails", {
+test_that("validate_matrix_complete_row_sum fails", {
     mg <- matrix(
         c(
             0, 0, 1,
@@ -302,7 +302,7 @@ test_that("validate_matrix_row_sums fails", {
         byrow = TRUE
     )
 
-    result <- validate_matrix_row_sums(mg, arg_name = "trans_matrix")
+    result <- validate_matrix_complete_row_sum(mg, arg_name = "trans_matrix")
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
@@ -312,7 +312,7 @@ test_that("validate_matrix_row_sums fails", {
     )
 })
 
-test_that("validate_matrix_row_sums with tolerance", {
+test_that("validate_matrix_complete_row_sum with tolerance", {
     mg <- matrix(
         c(
             0, 0.0001, 1,
@@ -324,7 +324,7 @@ test_that("validate_matrix_row_sums with tolerance", {
     )
 
     # fails with the default tolerance
-    result <- validate_matrix_row_sums(mg, arg_name = "trans_matrix")
+    result <- validate_matrix_complete_row_sum(mg, arg_name = "trans_matrix")
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
@@ -334,7 +334,7 @@ test_that("validate_matrix_row_sums with tolerance", {
     )
 
     # passes with more permissive tolerance
-    result <- validate_matrix_row_sums(mg, tolerance = 0.0001)
+    result <- validate_matrix_complete_row_sum(mg, tolerance = 0.0001)
 
     expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
