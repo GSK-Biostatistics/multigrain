@@ -1,0 +1,29 @@
+Add "fixed-sequence" as a family test: compare raw p-values to the family’s local level in the supplied member order, stop at the first failure, and pass graph weight only when all members reject.
+Keep members sorted for compatibility; store the input order separately in R/family_spec.R.
+Update the R integration in R/objective_function.R and the serial/parallel logic in src/graph_shortcut_families.cpp; regenerate R/RcppExports.R and src/RcppExports.cpp if signatures change.
+Extend tests/testthat/test-family_spec.R, tests/testthat/test-graph_shortcut_families.R, and tests/testthat/helper-families.R; regenerate man/family_spec.Rd and update NEWS.md.
+Preserve existing methods and strict < comparisons; verify with focused family tests.
+Add fixed-sequence within-family testing
+Problem and approach
+Add "fixed-sequence" as a within-family test option. For families using it, compare raw p-values to the family's current local significance level in the order supplied in that family's members vector; stop rejecting within that family at the first failure. A family passes weight onward only when every member is rejected. Do not adjust fixed-sequence p-values. Preserve the existing sorted members representation by retaining the supplied sequence order separately in the family specification.
+
+The family shortcut currently receives within-family adjusted p-values and uses their maximum to decide whether a family is emptied. Fixed-sequence is order-dependent, so extend the family shortcut path to receive the method and order metadata and perform those comparisons directly. Preserve the existing strict < comparison convention.
+
+Planned files
+R/family_spec.R: register the method, capture each input family's sequence before sorting members, document fixed-sequence semantics, and validate/retain the order metadata.
+R/objective_function.R: avoid within-family adjustment for fixed-sequence families and pass method/order metadata through the serial and parallel family-kernel calls.
+src/graph_shortcut_families.cpp: evaluate fixed-sequence hypotheses in order against the family local level; stop that family's sequence after the first failure and only empty the family when all members pass. Keep Hommel, Hochberg, and Holm behavior unchanged in both kernels.
+R/RcppExports.R and src/RcppExports.cpp: regenerate wrappers if the C++ kernel signatures change.
+tests/testthat/test-family_spec.R: cover method selection, preservation of supplied order alongside sorted memberships, and any order metadata validation.
+tests/testthat/test-graph_shortcut_families.R and tests/testthat/helper-families.R: cover ordered rejection/stopping, graph weight transfer only after a fully rejected family, strict-boundary behavior, and serial/parallel agreement; extend the independent oracle for this method.
+man/family_spec.Rd and NEWS.md: regenerate documentation and add a user-facing change note.
+No new implementation file is expected; the feature fits the existing family specification and shortcut pipeline.
+
+Notes
+The family sequence is taken from each members vector as written; the public members field remains sorted for compatibility.
+Existing methods continue to adjust p-values as they do now.
+Verify with the focused family-specification and family-shortcut tests, then run package-level checks if the focused tests expose integration issues.
+Todos
+Extend family specifications to retain fixed-sequence order while preserving sorted members and document the new method.
+Implement direct fixed-sequence decisions through the serial and parallel family shortcut path.
+Add focused tests and update generated documentation and the change log.

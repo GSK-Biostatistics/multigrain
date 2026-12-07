@@ -129,11 +129,15 @@ create_obj_func <- function(
         }
     } else {
         family_index <- family_spec_get_index(families) - 1L
+        family_test <- family_spec_get_test(families)
+        family_sequence <- family_spec_get_sequence(families)
 
         if (use_parallel) {
             graph_shortcut_families_parallel(
                 pvals = pvals,
                 family = family_index,
+                test = family_test,
+                sequence = family_sequence,
                 alpha = alpha,
                 w = hyp_weight,
                 G = trans_matrix,
@@ -144,6 +148,8 @@ create_obj_func <- function(
             graph_shortcut_families(
                 pvals = pvals,
                 family = family_index,
+                test = family_test,
+                sequence = family_sequence,
                 alpha = alpha,
                 w = hyp_weight,
                 G = trans_matrix

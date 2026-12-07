@@ -84,7 +84,7 @@
       family_spec(list(1, 2), test = "bonferroni")
     Condition
       Error in `family_spec()`:
-      ! `test` must be one of "hommel", "hochberg", or "holm", not "bonferroni".
+      ! `test` must be one of "hommel", "hochberg", "holm", or "fixed-sequence", not "bonferroni".
 
 ---
 

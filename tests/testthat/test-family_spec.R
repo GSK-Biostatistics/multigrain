@@ -2,7 +2,8 @@ test_that("new_family_spec() can create an empty object", {
     empty_fs <- new_family_spec()
 
     expect_s3_class(empty_fs, "multigrain_family_spec")
-    expect_named(empty_fs, c("members", "test"))
+    expect_named(empty_fs, c("members", "test", "sequence"))
+    expect_identical(empty_fs$sequence, list())
     expect_identical(family_spec_get_m(empty_fs), 0L)
 })
 
@@ -18,6 +19,22 @@ test_that("family_spec() works", {
     expect_identical(family_spec_get_m(fams), 4L)
 })
 
+test_that("family_spec() preserves the as-supplied order in `sequence`", {
+    fams <- family_spec(list(primary = 1, secondary = c(4, 2, 3)))
+
+    # members is sorted; sequence keeps the order as supplied
+    expect_identical(fams$members, list(primary = 1L, secondary = 2:4))
+    expect_identical(
+        fams$sequence,
+        list(primary = 1L, secondary = c(4L, 2L, 3L))
+    )
+
+    # This holds for every method, not just "fixed-sequence"
+    fams_holm <- family_spec(list(c(3, 1, 2)), test = "holm")
+    expect_identical(fams_holm$members, list(F1 = 1:3))
+    expect_identical(fams_holm$sequence, list(F1 = c(3L, 1L, 2L)))
+})
+
 test_that("family_spec() names unnamed families", {
     fams <- family_spec(list(1, 2:3))
 
@@ -29,6 +46,20 @@ test_that("family_spec() takes one test per family", {
     fams <- family_spec(list(1, 2:3, 4), test = c("holm", "hochberg", "hommel"))
 
     expect_identical(unname(fams$test), c("holm", "hochberg", "hommel"))
+})
+
+test_that("family_spec() accepts \"fixed-sequence\"", {
+    fams <- family_spec(list(1, c(3, 1, 2) + 1), test = "fixed-sequence")
+    expect_identical(unname(fams$test), c("fixed-sequence", "fixed-sequence"))
+
+    fams_mixed <- family_spec(
+        list(1, 2:4, 5),
+        test = c("hommel", "fixed-sequence", "holm")
+    )
+    expect_identical(
+        unname(fams_mixed$test),
+        c("hommel", "fixed-sequence", "holm")
+    )
 })
 
 test_that("family_spec() validates `members`", {
@@ -82,6 +113,24 @@ test_that("family_spec_get_index() gives the family of each hypothesis", {
     expect_identical(family_spec_get_index(fams), c(1L, 2L, 3L, 1L, 3L))
 })
 
+test_that("family_spec_get_test() gives the 0-based method code of each family", {
+    fams <- family_spec(
+        list(1, 2:3, 4:5, 6),
+        test = c("hommel", "hochberg", "holm", "fixed-sequence")
+    )
+
+    expect_identical(family_spec_get_test(fams), c(0L, 1L, 2L, 3L))
+})
+
+test_that("family_spec_get_sequence() gives the as-supplied order of each family", {
+    fams <- family_spec(list(c(4, 1), 2, c(5, 3)))
+
+    expect_identical(
+        family_spec_get_sequence(fams),
+        list(c(3L, 0L), 1L, c(4L, 2L))
+    )
+})
+
 test_that("check_family_spec()", {
     fams <- family_spec(list(1, 2:3))
 
@@ -118,6 +167,16 @@ test_that(".prepare_pvals() adjusts within families only when supplied", {
         stats::p.adjust,
         method = "holm"
     ))
+    expect_identical(.prepare_pvals(pvals, fams), unname(expected))
+})
+
+test_that(".prepare_pvals() leaves fixed-sequence families unadjusted", {
+    pvals <- pvals_fixture[1:100, 1:4]
+    fams <- family_spec(list(1, 2:4), test = c("hommel", "fixed-sequence"))
+
+    expected <- pvals
+    expected[, 1] <- pvals[, 1]  # k = 1: hommel is also the identity
+
     expect_identical(.prepare_pvals(pvals, fams), unname(expected))
 })
 
