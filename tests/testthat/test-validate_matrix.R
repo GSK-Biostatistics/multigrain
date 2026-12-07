@@ -131,7 +131,7 @@ test_that("validate_matrix_complete works", {
 })
 
 
-# validate_matrix_upper_bound ----------------------------------------------------
+# validate_matrix_upper_bound --------------------------------------------
 
 test_that("validate_matrix_upper_bound works", {
     expect_validation_pass(
@@ -268,7 +268,7 @@ test_that("validate_matrix_non_negative passes with NAs", {
 })
 
 
-# validate_matrix_complete_row_sum -----------------------------------------------
+# validate_matrix_complete_row_sum ---------------------------------------
 
 test_that("validate_matrix_complete_row_sum passes", {
     mg <- matrix(
