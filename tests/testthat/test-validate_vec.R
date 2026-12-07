@@ -272,3 +272,45 @@ test_that("validate_vec_incomplete_sum with tolerance", {
         "The sum of {.arg hyp_constraint} is less than {.field 1}."
     )
 })
+
+
+# validate_vec_sum -------------------------------------------------------
+test_that("validate_vec_sum works with both complete and incomplete vectors", {
+    vec1 <- c(0, 0.8, 0.1, 0, 0)
+    result1 <- validate_vec_sum(vec1)
+
+    expect_false(result1$passed)
+    expect_identical(
+        result1$message,
+        "The sum of {.arg hyp_constraint} is not {.field 1}."
+    )
+
+    vec2 <- c(NA, 0, 0, NA, 0)
+    result2 <- validate_vec_sum(vec2)
+
+    expect_true(result2$passed)
+    expect_identical(
+        result2$message,
+        "The sum of {.arg hyp_constraint} is less than {.field 1}."
+    )
+
+    # the sum of a complete vector must be 1
+    vec3 <- c(0, 0.9, 0, 0.2, 0)
+    result3 <- validate_vec_sum(vec3)
+
+    expect_false(result3$passed)
+    expect_identical(
+        result3$message,
+        "The sum of {.arg hyp_constraint} is not {.field 1}."
+    )
+
+    # the sum of an incomplete vector must be less than 1
+    vec4 <- c(1, 0, NA, 0, 0)
+    result4 <- validate_vec_sum(vec4)
+
+    expect_false(result4$passed)
+    expect_identical(
+        result4$message,
+        "The sum of {.arg hyp_constraint} is equal to or greater than {.field 1}."
+    )
+})

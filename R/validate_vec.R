@@ -186,8 +186,35 @@ validate_vec_incomplete_sum <- function(
     )
 
     check_result_tibble(
-        check = "vec_sum",
+        check = "vec_incomplete_sum",
         passed = !failed,
         message = if (failed) msg_fail else msg_pass
     )
+}
+
+validate_vec_sum <- function(
+    x,
+    compare_to = 1,
+    arg_name = c("hyp_constraint", "hyp_weight"),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    vec_complete <- vec_is_complete(x)
+
+    if (vec_complete) {
+        validate_vec_complete_sum(
+            x,
+            compare_to = compare_to,
+            arg_name = arg_name,
+            tolerance = tolerance
+        )
+    } else {
+        validate_vec_incomplete_sum(
+            x,
+            compare_to = compare_to,
+            arg_name = arg_name,
+            tolerance = tolerance
+        )
+    }
 }
