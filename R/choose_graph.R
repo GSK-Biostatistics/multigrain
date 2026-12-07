@@ -34,11 +34,13 @@ choose_graph <- function(ga_result, local_result) {
             ga_result$ga_trial_success > local_result$local_trial_success)
 
     if (use_ga) {
-        return(list(
-            hyp_weight = ga_result$ga_hyp_weight,
-            trans_matrix = ga_result$ga_trans_matrix,
-            source = "global"
-        ))
+        return(
+            list(
+                hyp_weight = ga_result$ga_hyp_weight,
+                trans_matrix = ga_result$ga_trans_matrix,
+                source = "global"
+            )
+        )
     }
 
     if (!local_valid && !ga_valid) {

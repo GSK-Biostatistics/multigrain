@@ -94,7 +94,7 @@ assert_trans_constr_values <- function(
     call = rlang::caller_env()
 ) {
     tc <- x$trans_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     if (any(tc - 1 > tolerance, na.rm = TRUE)) {
         cli::cli_abort(
@@ -148,7 +148,7 @@ assert_trans_constr_row_sums <- function(
     call = rlang::caller_env()
 ) {
     tc <- x$trans_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     trans_constraint_row_complete <- vctrs::vec_detect_complete(tc)
     complete_rows <- which(trans_constraint_row_complete)
@@ -271,7 +271,7 @@ diagnose_trans_constr_square <- function(x) {
 
 diagnose_trans_constr_row_sums <- function(x) {
     tc <- x$trans_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     tc_row_complete <- vctrs::vec_detect_complete(tc)
     complete_rows <- which(tc_row_complete)
@@ -362,7 +362,7 @@ diagnose_trans_constr_row_sums <- function(x) {
 
 diagnose_trans_constr_gt1 <- function(x) {
     tc <- x$trans_constraint
-    tolerance <- attr(x, "tolerance")
+    tolerance <- graph_constraint_get_tolerance(x)
 
     if (any(tc - 1 > tolerance, na.rm = TRUE)) {
         cli::cli_alert_danger(
