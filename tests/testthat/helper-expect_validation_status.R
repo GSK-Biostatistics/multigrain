@@ -2,8 +2,8 @@
 #'
 #' e.g. `validate_vec_complete(x)` -> `"vec_complete"`.
 #' @noRd
-derive_check_from_call <- function(call) {
-    fn_name <- rlang::call_name(call)
+derive_check_from_quo <- function(quo) {
+    fn_name <- rlang::call_name(quo)
     sub("^validate_", "", fn_name)
 }
 
@@ -11,7 +11,7 @@ expect_validation_status <- function(expr, status, check = NULL) {
     quo <- rlang::enquo(expr)
 
     if (is.null(check)) {
-        check <- derive_check_from_call(quo)
+        check <- derive_check_from_quo(quo)
     }
 
     result <- rlang::eval_tidy(quo)
