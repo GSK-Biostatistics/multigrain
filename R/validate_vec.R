@@ -8,8 +8,8 @@
 #'   `upper_bound_value`, within `tolerance`.
 #'   * `validate_vec_non_negative()`: checks all values are greater than or
 #'   equal to `lower_bound_value`.
-#'   * `validate_vec_sum()`: checks the vector sums to `compare_to`, within
-#'   `tolerance`.
+#'   * `validate_vec_complete_sum()`: checks the sum of a complete vector is
+#'   equal to `compare_to`, within `tolerance`.
 #'
 #' @param x A numeric vector.
 #' @param arg_name The name of the argument being validated, used in the
@@ -100,16 +100,16 @@ validate_vec_non_negative <- function(
     )
 
     check_result_tibble(
-        check = "vec_lt0",
+        check = "vec_non_negative",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
 }
 
 
-# Validate the vector sum ------------------------------------------------
+# Validate the sum of a complete vector ----------------------------------
 
-validate_vec_sum <- function(
+validate_vec_complete_sum <- function(
     x,
     compare_to = 1,
     arg_name = c("hyp_constraint", "hyp_weight"),
@@ -117,9 +117,8 @@ validate_vec_sum <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    # comparison to 1 only makes sense for complete vectors
-    # incomplete vectors should never sum to 1
-    # -> we do not pass na.rm = TRUE
+    # comparison to 1 only makes sense for complete vectors incomplete vectors
+    # should never sum to 1 -> we do not pass na.rm = TRUE
     vec_sum <- sum(x)
 
     passed <- isTRUE(
@@ -139,7 +138,7 @@ validate_vec_sum <- function(
     )
 
     check_result_tibble(
-        check = "vec_sum",
+        check = "vec_complete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )

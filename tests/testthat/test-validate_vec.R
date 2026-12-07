@@ -130,9 +130,9 @@ test_that("validate_vec_non_negative fails", {
 })
 
 
-# validate_vec_sum -------------------------------------------------------
-test_that("validate_vec_sum passes", {
-    result <- validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1))
+# validate_vec_complete_sum ----------------------------------------------
+test_that("validate_vec_complete_sum passes", {
+    result <- validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1))
 
     expect_s3_class(result, "tbl_df")
     expect_true(result$passed)
@@ -142,8 +142,8 @@ test_that("validate_vec_sum passes", {
     )
 })
 
-test_that("validate_vec_sum fails", {
-    result <- validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0))
+test_that("validate_vec_complete_sum fails", {
+    result <- validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0))
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
@@ -153,9 +153,9 @@ test_that("validate_vec_sum fails", {
     )
 })
 
-test_that("validate_vec_sum with tolerance", {
+test_that("validate_vec_complete_sum with tolerance", {
     # fails with the default tolerance
-    result <- validate_vec_sum(c(0.0001, 0.2, 0.3, 0.4, 0.1))
+    result <- validate_vec_complete_sum(c(0.0001, 0.2, 0.3, 0.4, 0.1))
 
     expect_s3_class(result, "tbl_df")
     expect_false(result$passed)
@@ -165,7 +165,7 @@ test_that("validate_vec_sum with tolerance", {
     )
 
     # passes with more permissive tolerance
-    result <- validate_vec_sum(
+    result <- validate_vec_complete_sum(
         c(0.0001, 0.2, 0.3, 0.4, 0.1),
         tolerance = 0.0001
     )
