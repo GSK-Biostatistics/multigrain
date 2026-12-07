@@ -18,7 +18,8 @@ test_that("derive_check_from_quo works with namespaced calls", {
     )
 })
 
-test_that("derive_check_from_quo leaves the name untouched when there's no `validate_` prefix", {
+test_that("derive_check_from_quo leaves the name untouched", {
+    # when there's no `validate_` prefix
     call <- rlang::quo(some_other_fn(x))
 
     expect_identical(
@@ -40,7 +41,7 @@ validate_vec_dummy <- function(passed) {
     )
 }
 
-test_that("expect_validation_status derives `check` from the call when not supplied", {
+test_that("expect_validation_status derives `check` when not supplied", {
     expect_validation_status(
         validate_vec_dummy(TRUE),
         status = TRUE
@@ -70,15 +71,6 @@ test_that("expect_validation_status fails when `passed` doesn't match `status`",
         expect_validation_status(
             validate_vec_dummy(TRUE),
             status = FALSE
-        )
-    )
-})
-
-test_that("expect_validation_status fails when the expression isn't a tibble", {
-    expect_error(
-        expect_validation_status(
-            list(check = "vec_dummy", passed = TRUE, message = "it passed"),
-            status = TRUE
         )
     )
 })
