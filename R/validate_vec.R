@@ -33,7 +33,10 @@ validate_vec_complete <- function(
     msg_pass <- glue::glue(
         "{{.arg {arg_name}}} does not contain missing values."
     )
-    msg_fail <- glue::glue("{{.arg {arg_name}}} contains missing values.")
+
+    msg_fail <- glue::glue(
+        "{{.arg {arg_name}}} contains missing values."
+    )
 
     check_result_tibble(
         check = "vec_complete",
