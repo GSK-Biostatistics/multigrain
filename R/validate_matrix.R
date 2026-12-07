@@ -9,7 +9,7 @@
 #'   are 0.
 #'   * `validate_matrix_complete()`: checks the matrix does not contain any
 #'   missing values.
-#'   * `validate_matrix_gt1()`: checks no value exceeds an `upper_bound_value`,
+#'   * `validate_matrix_upper_bound()`: checks no value exceeds an `upper_bound_value`,
 #'   within `tolerance`.
 #'   * `validate_matrix_lt0()`: checks all values are greater than or equal to
 #'   `0`.
@@ -34,8 +34,9 @@ validate_matrix_square <- function(
 
     passed <- dim(x)[1] == dim(x)[2]
 
-    msg_pass <- glue::glue("The {{.arg {arg_name}}} is square.")
-    msg_fail <- glue::glue("The {{.arg {arg_name}}} is not square.")
+    msg_pass <- glue::glue("{{.arg {arg_name}}} is a square matrix.")
+
+    msg_fail <- glue::glue("{{.arg {arg_name}}} is not a square matrix.")
 
     check_result_tibble(
         check = "matrix_square",
@@ -128,31 +129,32 @@ validate_matrix_complete <- function(
 }
 
 
-# TODO replace gt1 with upper-bound
-
 # Matrix values are not greater than 1 -----------------------------------
 
-validate_matrix_gt1 <- function(
+validate_matrix_upper_bound <- function(
     x,
+    upper_bound_value = 1,
     arg_name = c("trans_constraint", "trans_matrix"),
     tolerance = sqrt(.Machine$double.eps)
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    # See the comment in `validate_vec_gt1()`: tolerance applies only
+    # See the comment in `validate_vec_upper_bound()`: tolerance applies only
     # to the upper bound, not to the lower bound (`validate_matrix_lt0()`)
-    failed <- any(x - 1 > tolerance, na.rm = TRUE)
+    failed <- any(x - upper_bound_value > tolerance, na.rm = TRUE)
 
     msg_fail <- glue::glue(
-        "Some {{.arg {arg_name}}} values are greater than {{.field 1}}."
+        "Some {{.arg {arg_name}}} values are greater than \\
+        {{.field {upper_bound_value}}}."
     )
 
     msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are less than or equal to {{.field 1}}."
+        "All {{.arg {arg_name}}} values are less than or equal to \\
+        {{.field {upper_bound_value}}}."
     )
 
     check_result_tibble(
-        check = "matrix_gt1",
+        check = "matrix_upper_bound",
         passed = !failed,
         message = if (failed) msg_fail else msg_pass
     )

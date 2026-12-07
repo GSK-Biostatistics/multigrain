@@ -1,98 +1,76 @@
 # validate_matrix_square -------------------------------------------------
-test_that("validate_matrix_square() passes for a square matrix", {
-    result <- validate_matrix_square(matrix(0, nrow = 3, ncol = 3))
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "The {.arg trans_constraint} is square."
+test_that("validate_matrix_square() works", {
+    # a square matrix passes the validation
+    expect_validation_pass(
+        validate_matrix_square(
+            matrix(0, nrow = 3, ncol = 3)
+        )
     )
-})
 
-test_that("validate_matrix_square() fails for a non-square matrix", {
-    result <- validate_matrix_square(matrix(0, nrow = 3, ncol = 2))
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "The {.arg trans_constraint} is not square."
+    # while a non-square one does not
+    expect_validation_fail(
+        validate_matrix_square(
+            matrix(0, nrow = 3, ncol = 2)
+        )
     )
 })
 
 test_that("validate_matrix_square() handles a single row or column", {
-    result <- validate_matrix_square(matrix(0, nrow = 1, ncol = 1))
-
-    expect_true(result$passed)
+    expect_validation_pass(
+        validate_matrix_square(
+            matrix(0, nrow = 1, ncol = 1)
+        )
+    )
 })
 
 
 # validate_matrix_diagonal -----------------------------------------------
 
-test_that("validate_matrix_diagonal() passes with diag value 0", {
-    result <- validate_matrix_diagonal(matrix(0, nrow = 3, ncol = 3))
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All values on the {.arg trans_constraint} diagonal are {.field 0}."
-    )
-})
-
-test_that("validate_matrix_diagonal() fails when any diag values not 0", {
-    mg <- matrix(
-        c(
-            0,   0,   1,
-            0.5, 0, 0.5,
-            0.9, 0, 0.1
-        ),
-        nrow = 3,
-        byrow = TRUE
+test_that("validate_matrix_diagonal() works ", {
+    # passes with diag value 0
+    expect_validation_pass(
+        validate_matrix_diagonal(
+            matrix(0, nrow = 3, ncol = 3)
+        )
     )
 
-    result <- validate_matrix_diagonal(
-        mg,
-        arg_name = "trans_matrix"
-    )
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
+    # fails when any diag values are not 0
+    expect_validation_fail(
+        validate_matrix_diagonal(
+            matrix(
+                c(
+                    0,   0,   1,
+                    0.5, 0, 0.5,
+                    0.9, 0, 0.1
+                ),
+                nrow = 3,
+                byrow = TRUE
+            ),
+            arg_name = "trans_matrix"
+        )
     )
 })
 
 test_that("validate_matrix_diagonal() with NAs on the diagonal fails", {
-    mg <- matrix(
-            c(
-                0, 0, 0,
-                0, 0, 0,
-                0, 0, NA
-            ),
-            nrow = 3,
-            byrow = TRUE
+    expect_validation_fail(
+        validate_matrix_diagonal(
+            matrix(
+                c(
+                    0, 0, 0,
+                    0, 0, 0,
+                    0, 0, NA
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
         )
-
-    result <- validate_matrix_diagonal(
-        mg,
-        arg_name = "trans_matrix"
-    )
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some values on the {.arg trans_matrix} diagonal are not {.field 0}."
     )
 })
 
 
 # validate_matrix_dims ---------------------------------------------------
 
-test_that("validate_matrix_dims passes", {
+test_that("validate_matrix_dims works", {
     mg <- matrix(
         c(
             0, 0, 1,
@@ -103,161 +81,108 @@ test_that("validate_matrix_dims passes", {
         byrow = TRUE
     )
 
-    result <- validate_matrix_dims(
-        mg,
-        m = 3,
-        arg_name = "trans_matrix"
+    expect_validation_pass(
+        validate_matrix_dims(
+            mg,
+            m = 3,
+            arg_name = "trans_matrix"
+        )
     )
 
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "The {.arg trans_matrix} has {.field 3} rows and {.field 3} columns."
-    )
-})
-
-test_that("validate_matrix_dims fails", {
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
-    )
-
-    result <- validate_matrix_dims(
-        mg,
-        m = 4,
-        arg_name = "trans_matrix"
-    )
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        paste0(
-            "The {.arg trans_matrix} must have {.field 4} rows and {.field 4} ",
-            "columns. It has 3 rows and 3 columns."
+    expect_validation_fail(
+        validate_matrix_dims(
+            mg,
+            m = 4,
+            arg_name = "trans_matrix"
         )
     )
 })
 
 
 # validate_matrix_complete -----------------------------------------------
-test_that("validate_matrix_complete passes", {
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
+test_that("validate_matrix_complete works", {
+    expect_validation_pass(
+        validate_matrix_complete(
+            matrix(
+                c(
+                    0, 0, 1,
+                    0.5, 0, 0.5,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 
-    result <- validate_matrix_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "No {.arg trans_constraint} rows contain missing values."
-    )
-})
-
-test_that("validate_matrix_complete fails", {
-    mg <- matrix(
-        c(
-            0, NA, 1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
-    )
-
-    result <- validate_matrix_complete(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "One or more {.arg trans_constraint} rows contain missing values."
+    expect_validation_fail(
+        validate_matrix_complete(
+            matrix(
+                c(
+                    0, NA, 1,
+                    0.5, 0, 0.5,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 })
 
 
-# validate_matrix_gt1 ----------------------------------------------------
+# validate_matrix_upper_bound ----------------------------------------------------
 
-test_that("validate_matrix_gt1 passes", {
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
+test_that("validate_matrix_upper_bound works", {
+    expect_validation_pass(
+        validate_matrix_upper_bound(
+            matrix(
+                c(
+                    0, 0, 1,
+                    0.5, 0, 0.5,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 
-    result <- validate_matrix_gt1(mg, arg_name = "trans_matrix")
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg trans_matrix} values are less than or equal to {.field 1}."
+    expect_validation_fail(
+        validate_matrix_upper_bound(
+            matrix(
+                c(
+                    0, 0, 1.1,
+                    0.5, 0, 0.5,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 })
 
-test_that("validate_matrix_gt1 passes with NAs", {
+test_that("validate_matrix_upper_bound passes with NAs", {
     # NAs are out-of-scope here - handled by `validate_matrix_complete()`
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, NA,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
-    )
 
-    result <- validate_matrix_gt1(mg, arg_name = "trans_matrix")
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg trans_matrix} values are less than or equal to {.field 1}."
+    expect_validation_pass(
+        validate_matrix_upper_bound(
+            matrix(
+                c(
+                    0, 0, 1,
+                    0.5, 0, NA,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 })
 
-test_that("validate_matrix_gt1 fails", {
-    mg <- matrix(
-        c(
-            0, 0, 1.1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
 
-    )
-
-    result <- validate_matrix_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg trans_constraint} values are greater than {.field 1}."
-    )
-})
-
-test_that("validate_matrix_gt1 with tolerance", {
+test_that("validate_matrix_upper_bound with tolerance", {
     mg <- matrix(
         c(
             0, 0, 1.0001,
@@ -269,29 +194,21 @@ test_that("validate_matrix_gt1 with tolerance", {
     )
 
     # fails with the default tolerance
-    result <- validate_matrix_gt1(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "Some {.arg trans_constraint} values are greater than {.field 1}."
+    expect_validation_fail(
+        validate_matrix_upper_bound(mg)
     )
 
     # passes with more permissive tolerance
-    result <- validate_matrix_gt1(
-        mg,
-        arg_name = "trans_matrix",
-        tolerance = 0.0001
-    )
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg trans_matrix} values are less than or equal to {.field 1}."
+    expect_validation_pass(
+        validate_matrix_upper_bound(
+            mg,
+            tolerance = 0.0001
+        )
     )
 })
+
+
+# validate_matrix_non_negative -------------------------------------------
 
 test_that("validate_matrix_lt0 passes", {
     mg <- matrix(
