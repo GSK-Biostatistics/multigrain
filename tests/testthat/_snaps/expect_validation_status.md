@@ -1,4 +1,4 @@
-# expect_validation_status derives `check` from the call when not supplied
+# expect_validation_status derives `check` when not supplied
 
     Code
       cli::format_inline(result$message)
