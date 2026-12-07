@@ -7,7 +7,7 @@
 #'   * `validate_vec_upper_bound()`: checks no value exceeds
 #'   `upper_bound_value`, within `tolerance`.
 #'   * `validate_vec_non_negative()`: checks all values are greater than or
-#'   equal to `lower_bound_value`.
+#'   equal to `0`.
 #'   * `validate_vec_complete_sum()`: checks the sum of a complete vector is
 #'   equal to `compare_to`, within `tolerance`.
 #'
@@ -86,12 +86,11 @@ validate_vec_upper_bound <- function(
 
 validate_vec_non_negative <- function(
     x,
-    lower_bound_value = 0,
     arg_name = c("hyp_constraint", "hyp_weight")
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    passed <- all(x >= lower_bound_value, na.rm = TRUE)
+    passed <- all(x >= 0, na.rm = TRUE)
 
     msg_pass <- glue::glue(
         "All {{.arg {arg_name}}} values are greater than or equal to \\
