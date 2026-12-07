@@ -10,6 +10,8 @@
 #'   equal to `0`.
 #'   * `validate_vec_complete_sum()`: checks the sum of a complete vector is
 #'   equal to `compare_to`, within `tolerance`.
+#'   * `validate_vec_incomplete_sum()`: checks the sum of an incomplete vector
+#'   is strictly less than `compare_to` (no tolerance).
 #'
 #' @param x A numeric vector.
 #' @param arg_name The name of the argument being validated, used in the
