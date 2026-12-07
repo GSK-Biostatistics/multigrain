@@ -1,10 +1,10 @@
 expect_validation_status <- function(expr, status) {
     result <- expr
 
-    expect_s3_class(result, "tbl_df")
-    expect_identical(result$passed, status)
+    testthat::expect_s3_class(result, "tbl_df")
+    testthat::expect_identical(result$passed, status)
 
-    expect_snapshot(
+    testthat::expect_snapshot(
         cli::format_inline(
             result$message
         )
