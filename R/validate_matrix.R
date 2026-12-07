@@ -9,11 +9,12 @@
 #'   are 0.
 #'   * `validate_matrix_complete()`: checks the matrix does not contain any
 #'   missing values.
-#'   * `validate_matrix_upper_bound()`: checks no value exceeds an `upper_bound_value`,
-#'   within `tolerance`.
-#'   * `validate_matrix_non_negative()`: checks all values are greater than or equal to
-#'   `0`.
-#'   * `validate_matrix_row_sums()`:
+#'   * `validate_matrix_upper_bound()`: checks no value exceeds an
+#'   `upper_bound_value`, within `tolerance`.
+#'   * `validate_matrix_non_negative()`: checks all values are greater than or
+#'   equal to `0`.
+#'   * `validate_matrix_complete_row_sum()`: checks the sum of all compete rows
+#'   is 1, within tolerance.
 #'
 #' @param x A numeric matrix.
 #' @param arg_name The name of the argument being validated, used in the
@@ -139,7 +140,7 @@ validate_matrix_non_negative <- validate_vec_non_negative
 
 # Matrix rows sums -------------------------------------------------------
 
-validate_matrix_row_sums <- function(
+validate_matrix_complete_row_sum <- function(
     x,
     arg_name = c("trans_constraint", "trans_matrix"),
     compare_to = 1,
