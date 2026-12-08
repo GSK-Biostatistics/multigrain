@@ -172,35 +172,3 @@ check_matrix_row_sum <- function(
         compare_to = compare_to
     )
 }
-
-check_matrix_complete_row_sum <- function(
-    x,
-    arg_name = c("trans_constraint", "trans_matrix"),
-    compare_to = 1,
-    tolerance = sqrt(.Machine$double.eps)
-) {
-    arg_name <- rlang::arg_match(arg_name)
-
-    row_sums <- rowSums(x)
-    passed <- isTRUE(
-        check_equal(
-            row_sums,
-            compare_to = compare_to,
-            tolerance = tolerance
-        )
-    )
-
-    msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} rows sum up to {{.field 1}}."
-    )
-
-    msg_fail <- glue::glue(
-        "At least one {{.arg {arg_name}}} row does not sum up to {{.field 1}}."
-    )
-
-    check_result_tibble(
-        check = "matrix_complete_row_sum",
-        passed = passed,
-        message = if (passed) msg_pass else msg_fail
-    )
-}
