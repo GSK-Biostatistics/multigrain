@@ -2,7 +2,9 @@ arXiv
 Autoplot
 Biometrika
 Bonferroni
+Brannath
 Bretz
+Brockmann
 CMD
 COBYLA
 FEV
@@ -23,6 +25,7 @@ Mul
 NCPs
 NLOPT
 ORCID
+Posch
 Rabe
 SGRQ
 Secondaries
@@ -40,6 +43,7 @@ geq
 ggplot
 ggraph
 gh
+graphicalMCP
 investigational
 mathbb
 mathbf

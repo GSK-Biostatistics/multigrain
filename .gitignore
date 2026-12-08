@@ -1,9 +1,8 @@
 .Rproj.user
 .Rhistory
-docs
 vignettes/articles/get-started_cache
 debug
-
+/docs/
 /.quarto/
 **/.quarto/
 **/*.quarto_ipynb
