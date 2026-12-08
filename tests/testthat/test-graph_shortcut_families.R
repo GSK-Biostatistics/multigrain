@@ -128,6 +128,56 @@ test_that("graph_shortcut_families validates its inputs", {
     )
 })
 
+test_that(
+    "graph_shortcut_families ignores NULL sequence on non-fixed-seq families",
+    {
+        pvals <- matrix(
+            c(0.001, 0.01, 0.001, 0.5, 0.001, 0.001),
+            nrow = 2,
+            byrow = TRUE
+        )
+        fam_index <- c(0L, 1L, 1L)
+        test <- c(0L, 3L)
+        w <- c(0.5, 0.5)
+        G <- matrix(c(0, 1, 1, 0), nrow = 2)
+
+        ref <- graph_shortcut_families(
+            pvals,
+            fam_index,
+            test,
+            list(0L, c(2L, 1L)),
+            0.025,
+            w,
+            G
+        )
+        expect_identical(
+            graph_shortcut_families(
+                pvals,
+                fam_index,
+                test,
+                list(NULL, c(2L, 1L)),
+                0.025,
+                w,
+                G
+            ),
+            ref
+        )
+        expect_identical(
+            graph_shortcut_families_parallel(
+                pvals,
+                fam_index,
+                test,
+                list(NULL, c(2L, 1L)),
+                0.025,
+                w,
+                G,
+                num_threads = 2L
+            ),
+            ref
+        )
+    }
+)
+
 ### WITHIN-FAMILY ADJUSTMENT ###
 
 test_that("adjust_pvals_families equals stats::p.adjust (k = 1..4)", {
