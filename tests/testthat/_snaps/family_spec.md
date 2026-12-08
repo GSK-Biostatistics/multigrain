@@ -1,7 +1,7 @@
 # family_spec() validates `members`
 
     Code
-      family_spec(1:3)
+      family_spec(1:3, test = "hommel")
     Condition
       Error in `family_spec()`:
       ! `members` must be a non-empty list of integer vectors, not an integer vector.
@@ -9,7 +9,7 @@
 ---
 
     Code
-      family_spec(list())
+      family_spec(list(), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! `members` must be a non-empty list of integer vectors, not an empty list.
@@ -17,7 +17,7 @@
 ---
 
     Code
-      family_spec(list(1, 2.5))
+      family_spec(list(1, 2.5), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! `members[[2]]` must be integer-like, not the number 2.5.
@@ -25,7 +25,7 @@
 ---
 
     Code
-      family_spec(list(1, integer(0), 2))
+      family_spec(list(1, integer(0), 2), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! Every family must contain at least one hypothesis. Family 2 is empty.
@@ -33,7 +33,7 @@
 ---
 
     Code
-      family_spec(list(0:1, 2))
+      family_spec(list(0:1, 2), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! The hypotheses in `members` must be positive whole numbers (columns of the p-value matrix).
@@ -41,7 +41,7 @@
 ---
 
     Code
-      family_spec(list(1:2, 2:3))
+      family_spec(list(1:2, 2:3), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! Each hypothesis must belong to exactly one family. Hypothesis 2 appears in more than one family.
@@ -49,7 +49,7 @@
 ---
 
     Code
-      family_spec(list(1, 3))
+      family_spec(list(1, 3), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! `members` must contain every hypothesis from 1 to 3. Hypothesis 2 is not in any family.
@@ -57,7 +57,7 @@
 ---
 
     Code
-      family_spec(list(1, 4))
+      family_spec(list(1, 4), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! `members` must contain every hypothesis from 1 to 4. Hypotheses 2 and 3 are not in any family.
@@ -65,7 +65,7 @@
 ---
 
     Code
-      family_spec(list(a = 1, 2))
+      family_spec(list(a = 1, 2), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! `members` must be fully named or not named at all.
@@ -73,7 +73,7 @@
 ---
 
     Code
-      family_spec(list(a = 1, a = 2))
+      family_spec(list(a = 1, a = 2), test = "hommel")
     Condition
       Error in `family_spec()`:
       ! Family names in `members` must be unique.

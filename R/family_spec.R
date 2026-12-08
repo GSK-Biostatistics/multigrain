@@ -74,9 +74,9 @@ new_family_spec <- function(
 #'   names are used as family names; otherwise families are named `"F1"`,
 #'   `"F2"`, and so on.
 #' @inheritParams rlang::args_dots_empty
-#' @param test The within-family test: `"hommel"` (default), `"hochberg"`,
-#'   `"holm"` or `"fixed-sequence"`. Either a single test used for every
-#'   family, or one test per family.
+#' @param test The within-family test: `"hommel"`, `"hochberg"`, `"holm"`, or
+#'   `"fixed-sequence"`. Either a single test used for every family, or one
+#'   test per family (optionally named to match the family names in `members`).
 #'
 #' @returns A `multigrain_family_spec` object containing:
 #'   * `members`: a named list with the (sorted) hypotheses in each family.
@@ -113,14 +113,17 @@ new_family_spec <- function(
 #' @examples
 #' # Five hypotheses in three families: H1 alone, H2 to H4 together and H5
 #' # alone. Hommel is used within every family.
-#' family_spec(list(primary = 1, secondary = 2:4, other = 5))
-#'
-#' # One test per family
 #' family_spec(
 #'   list(primary = 1, secondary = 2:4, other = 5),
-#'   test = c("hommel", "hochberg", "holm")
+#'   test = "hommel"
 #' )
-family_spec <- function(members, ..., test = "hommel") {
+#'
+#' # One test per family (optionally named to match the families)
+#' family_spec(
+#'   list(primary = 1, secondary = 2:4, other = 5),
+#'   test = c(primary = "hommel", secondary = "hochberg", other = "holm")
+#' )
+family_spec <- function(members, ..., test) {
     rlang::check_dots_empty()
     check_family_members(members)
     check_character(test)

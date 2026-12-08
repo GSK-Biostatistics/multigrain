@@ -523,7 +523,7 @@ test_that(".eval_custom_power complains", {
 # Families of hypotheses --------------------------------------------------
 
 test_that("calc_power_pvals with families reports power per family", {
-    fams <- family_spec(list(1, 2:3, 4))
+    fams <- family_spec(list(1, 2:3, 4), test = "hommel")
     hyp_weight <- c(1, 0, 0)
     trans_matrix <- matrix(
         c(
@@ -569,7 +569,7 @@ test_that("calc_power_pvals with singleton families equals no families", {
         pvals,
         gr$w,
         gr$G,
-        families = family_spec(as.list(1:4))
+        families = family_spec(as.list(1:4), test = "hommel")
     )
 
     expect_identical(singletons[names(no_fam)], no_fam)
@@ -580,7 +580,7 @@ test_that("calc_power_pvals with singleton families equals no families", {
 })
 
 test_that("calc_power_pvals checks families dimensions", {
-    fams <- family_spec(list(1, 2:3))
+    fams <- family_spec(list(1, 2:3), test = "hommel")
     pvals <- pvals_fixture[1:100, 1:3]
 
     expect_snapshot(error = TRUE, {

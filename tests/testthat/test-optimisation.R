@@ -937,7 +937,10 @@ test_that("graph_optimise with old, logical verbose", {
 
 # Families of hypotheses --------------------------------------------------
 
-fams_4m <- family_spec(list(primary = 1, secondary = 2:3, other = 4))
+fams_4m <- family_spec(
+    list(primary = 1, secondary = 2:3, other = 4),
+    test = "hommel"
+)
 gc_fams <- graph_constraint(
     hyp_constraint = c(1, 0, 0),
     names = names(fams_4m$members)

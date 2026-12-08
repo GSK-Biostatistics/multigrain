@@ -132,7 +132,7 @@
 #'
 #' # Families of hypotheses: H2 and H3 form one family, tested with Hommel,
 #' # and pass alpha on to H1 only when both are rejected
-#' fams <- family_spec(list(1, 2:3))
+#' fams <- family_spec(list(1, 2:3), test = "hommel")
 #' calc_power_pvals(
 #'   pvals = pvals,
 #'   hyp_weight = c(0, 1),

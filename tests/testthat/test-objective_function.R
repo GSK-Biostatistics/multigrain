@@ -825,7 +825,7 @@ test_that("recover_full_trans_matrix errors on wrong opt x length", {
 # Families of hypotheses --------------------------------------------------
 
 test_that("create_obj_func with families uses the families kernel", {
-    fams <- family_spec(list(1, 2:3, 4))
+    fams <- family_spec(list(1, 2:3, 4), test = "hommel")
     gc_fam <- graph_constraint_free(3)
     pvals_fam <- pvals[1:1e4, 1:4]
     x0 <- create_start_params(gc_fam)

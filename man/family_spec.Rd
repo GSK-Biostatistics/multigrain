@@ -4,7 +4,7 @@
 \alias{family_spec}
 \title{Create a \emph{family specification} for graphs of families of hypotheses}
 \usage{
-family_spec(members, ..., test = "hommel")
+family_spec(members, ..., test)
 }
 \arguments{
 \item{members}{A list of integer vectors, one per family, giving the
@@ -15,9 +15,9 @@ names are used as family names; otherwise families are named \code{"F1"},
 
 \item{...}{These dots are for future extensions and must be empty.}
 
-\item{test}{The within-family test: \code{"hommel"} (default), \code{"hochberg"},
-\code{"holm"} or \code{"fixed-sequence"}. Either a single test used for every
-family, or one test per family.}
+\item{test}{The within-family test: \code{"hommel"}, \code{"hochberg"}, \code{"holm"}, or
+\code{"fixed-sequence"}. Either a single test used for every family, or one
+test per family (optionally named to match the family names in \code{members}).}
 }
 \value{
 A \code{multigrain_family_spec} object containing:
@@ -72,12 +72,15 @@ whole family is written as a conjunction, for example \code{r2 && r3}.
 \examples{
 # Five hypotheses in three families: H1 alone, H2 to H4 together and H5
 # alone. Hommel is used within every family.
-family_spec(list(primary = 1, secondary = 2:4, other = 5))
-
-# One test per family
 family_spec(
   list(primary = 1, secondary = 2:4, other = 5),
-  test = c("hommel", "hochberg", "holm")
+  test = "hommel"
+)
+
+# One test per family (optionally named to match the families)
+family_spec(
+  list(primary = 1, secondary = 2:4, other = 5),
+  test = c(primary = "hommel", secondary = "hochberg", other = "holm")
 )
 }
 \references{

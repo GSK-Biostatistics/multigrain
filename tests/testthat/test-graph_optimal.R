@@ -209,7 +209,10 @@ test_that("graph_optimal print & summary methods with families", {
     obj <- graph_optimal(
         hyp_weight = c(primary = 1, secondary = 0),
         trans_matrix = trans_matrix,
-        families = family_spec(list(primary = 1, secondary = 2:3)),
+        families = family_spec(
+            list(primary = 1, secondary = 2:3),
+            test = "hommel"
+        ),
         power = list(
             local_power = c(0.9, 0.7, 0.6),
             exp_rejections = 2.2,

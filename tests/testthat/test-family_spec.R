@@ -8,7 +8,10 @@ test_that("new_family_spec() can create an empty object", {
 })
 
 test_that("family_spec() works", {
-    fams <- family_spec(list(primary = 1, secondary = c(4, 2, 3)))
+    fams <- family_spec(
+        list(primary = 1, secondary = c(4, 2, 3)),
+        test = "hommel"
+    )
 
     expect_s3_class(fams, "multigrain_family_spec")
     expect_identical(
@@ -20,7 +23,10 @@ test_that("family_spec() works", {
 })
 
 test_that("family_spec() preserves the as-supplied order in `sequence`", {
-    fams <- family_spec(list(primary = 1, secondary = c(4, 2, 3)))
+    fams <- family_spec(
+        list(primary = 1, secondary = c(4, 2, 3)),
+        test = "hommel"
+    )
 
     # members is sorted; sequence keeps the order as supplied
     expect_identical(fams$members, list(primary = 1L, secondary = 2:4))
@@ -36,7 +42,7 @@ test_that("family_spec() preserves the as-supplied order in `sequence`", {
 })
 
 test_that("family_spec() names unnamed families", {
-    fams <- family_spec(list(1, 2:3))
+    fams <- family_spec(list(1, 2:3), test = "hommel")
 
     expect_named(fams$members, c("F1", "F2"))
     expect_named(fams$test, c("F1", "F2"))
@@ -64,42 +70,48 @@ test_that("family_spec() accepts \"fixed-sequence\"", {
 
 test_that("family_spec() validates `members`", {
     expect_snapshot(error = TRUE, {
-        family_spec(1:3)
+        family_spec(1:3, test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list())
+        family_spec(list(), test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list(1, 2.5))
+        family_spec(list(1, 2.5), test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list(1, integer(0), 2))
+        family_spec(list(1, integer(0), 2), test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list(0:1, 2))
+        family_spec(list(0:1, 2), test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list(1:2, 2:3))
+        family_spec(list(1:2, 2:3), test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list(1, 3))
+        family_spec(list(1, 3), test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list(1, 4))
+        family_spec(list(1, 4), test = "hommel")
     })
     expect_snapshot(error = TRUE, {
-        family_spec(list(a = 1, 2))
+        family_spec(list(a = 1, 2), test = "hommel")
     })
+    # nolint start: duplicate_argument_linter.
     expect_snapshot(error = TRUE, {
-        family_spec(list(a = 1, a = 2)) # nolint: duplicate_argument_linter.
+        family_spec(list(a = 1, a = 2), test = "hommel")
     })
+    # nolint end
     expect_error(
-        family_spec(list(1, Inf)),
+        family_spec(list(1, Inf), test = "hommel"),
         "must be positive whole numbers"
     )
 })
 
 test_that("family_spec() validates `test`", {
+    expect_error(
+        family_spec(list(1, 2)),
+        "`test` must be a character vector, not absent."
+    )
     expect_snapshot(error = TRUE, {
         family_spec(list(1, 2), test = "bonferroni")
     })
@@ -169,7 +181,7 @@ test_that("family_spec() matches named `test` by family name", {
 })
 
 test_that("family_spec_get_index() gives the family of each hypothesis", {
-    fams <- family_spec(list(c(1, 4), 2, c(3, 5)))
+    fams <- family_spec(list(c(1, 4), 2, c(3, 5)), test = "hommel")
 
     expect_identical(family_spec_get_index(fams), c(1L, 2L, 3L, 1L, 3L))
 })
@@ -177,27 +189,29 @@ test_that("family_spec_get_index() gives the family of each hypothesis", {
 test_that(
     "family_spec_get_test() gives the 0-based method code of each family",
     {
-    fams <- family_spec(
-        list(1, 2:3, 4:5, 6),
-        test = c("hommel", "hochberg", "holm", "fixed-sequence")
-    )
+        fams <- family_spec(
+            list(1, 2:3, 4:5, 6),
+            test = c("hommel", "hochberg", "holm", "fixed-sequence")
+        )
 
-    expect_identical(family_spec_get_test(fams), c(0L, 1L, 2L, 3L))
-})
+        expect_identical(family_spec_get_test(fams), c(0L, 1L, 2L, 3L))
+    }
+)
 
 test_that(
     "family_spec_get_sequence() gives the as-supplied order of each family",
     {
-    fams <- family_spec(list(c(4, 1), 2, c(5, 3)))
+        fams <- family_spec(list(c(4, 1), 2, c(5, 3)), test = "hommel")
 
-    expect_identical(
-        family_spec_get_sequence(fams),
-        list(c(3L, 0L), 1L, c(4L, 2L))
-    )
-})
+        expect_identical(
+            family_spec_get_sequence(fams),
+            list(c(3L, 0L), 1L, c(4L, 2L))
+        )
+    }
+)
 
 test_that("check_family_spec()", {
-    fams <- family_spec(list(1, 2:3))
+    fams <- family_spec(list(1, 2:3), test = "hommel")
 
     expect_no_error(check_family_spec(fams))
     expect_no_error(check_family_spec(NULL, allow_null = TRUE))
@@ -228,7 +242,7 @@ test_that("check_family_spec()", {
 })
 
 test_that("check_families_dims()", {
-    fams <- family_spec(list(1, 2:3))
+    fams <- family_spec(list(1, 2:3), test = "hommel")
     pvals <- matrix(0.5, nrow = 2, ncol = 3)
 
     expect_no_error(check_families_dims(fams, pvals, num_nodes = 2))
