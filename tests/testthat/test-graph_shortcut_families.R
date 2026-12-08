@@ -676,6 +676,64 @@ test_that("graph_shortcut_families_parallel equals the serial kernel", {
 })
 
 test_that(
+    "parallel kernel handles multi-member non-emptied fixed-sequence families",
+    {
+        withr::local_seed(42)
+        members <- list(c(3, 1, 2), c(6, 4, 5), c(8, 7))
+        test <- c("fixed-sequence", "hommel", "fixed-sequence")
+        fs <- family_spec(members, test = test)
+        gr <- random_family_graph(3)
+        pvals <- matrix(stats::rbeta(5000 * 8, 0.4, 1), nrow = 5000, ncol = 8)
+        padj <- .prepare_pvals(pvals, fs)
+        fam_index <- family_spec_get_index(fs) - 1L
+        test_code_vec <- family_spec_get_test(fs)
+        sequence0 <- family_spec_get_sequence(fs)
+
+        out_ref <- graph_shortcut_families(
+            padj,
+            fam_index,
+            test_code_vec,
+            sequence0,
+            0.05,
+            gr$w,
+            gr$G
+        )
+
+        # Verify partial rejections actually occur in the fixed-sequence
+        # families (exercising step 3b of shortcut_families_trial)
+        fam1_sum <- rowSums(out_ref[, c(3, 1, 2)])
+        fam3_sum <- rowSums(out_ref[, c(8, 7)])
+        expect_true(any(fam1_sum > 0L & fam1_sum < 3L))
+        expect_true(any(fam3_sum > 0L & fam3_sum < 2L))
+
+        # Verify zero order violations in both fixed-sequence families
+        expect_false(any(!out_ref[, 3] & (out_ref[, 1] | out_ref[, 2])))
+        expect_false(any(!out_ref[, 1] & out_ref[, 2]))
+        expect_false(any(!out_ref[, 8] & out_ref[, 7]))
+
+        for (nt in c(1L, 2L, 4L)) {
+            for (gs in c(-1L, 1L, 17L, 5000L)) {
+                expect_identical(
+                    graph_shortcut_families_parallel(
+                        padj,
+                        fam_index,
+                        test_code_vec,
+                        sequence0,
+                        0.05,
+                        gr$w,
+                        gr$G,
+                        num_threads = nt,
+                        grain_size = gs
+                    ),
+                    out_ref,
+                    info = paste("nt =", nt, "gs =", gs)
+                )
+            }
+        }
+    }
+)
+
+test_that(
     "mixed fixed-sequence and other-method families don't cross-contaminate",
     {
         withr::local_seed(99)

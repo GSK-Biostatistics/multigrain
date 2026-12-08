@@ -897,4 +897,35 @@ test_that(
         )
         expect_identical(obj_func(x0), expected, info = paste("threads", nt))
     }
+
+    # Non-conjunctive objective so partial fixed-sequence rejections count
+    sum_4m_power <- trial_success(r1 + r2 + r3 + r4, verbose = "silent")
+    expected_sum <- sum_4m_power$func(
+        graph_shortcut_families(
+            .prepare_pvals(pvals_fam, fams),
+            family = family_spec_get_index(fams) - 1L,
+            test = family_spec_get_test(fams),
+            sequence = family_spec_get_sequence(fams),
+            alpha = 0.025,
+            w = w,
+            G = G
+        )
+    )
+
+    for (nt in c(1L, 2L)) {
+        obj_func_sum <- create_obj_func(
+            4,
+            power_criterion = sum_4m_power$func,
+            hyp_constraint = gc_fam$hyp_constraint,
+            trans_constraint = gc_fam$trans_constraint,
+            pvals = pvals_fam,
+            num_threads = nt,
+            families = fams
+        )
+        expect_identical(
+            obj_func_sum(x0),
+            expected_sum,
+            info = paste("sum threads", nt)
+        )
+    }
 })
