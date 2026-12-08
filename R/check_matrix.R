@@ -165,56 +165,34 @@ check_matrix_row_sum <- function(
         }
     )
 
-    a <- check_result |>
+    check_results_df <- check_result |>
         purrr::list_rbind()
 
-    b <- a |>
-        dplyr::group_by(.data$check) |>
-        dplyr::summarise(
-            passed = all(.data$passed)
-        ) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-            complete = .data$check == "vec_complete_sum",
-            complete_string = dplyr::if_else(
-                .data$complete,
-                "complete",
-                "incomplete"
-            ),
-            status_string = dplyr::case_when(
-                complete & passed ~ paste("are equal to", compare_to),
-                complete & !passed ~ paste("are not equal to", compare_to),
-                !complete & passed ~ paste("are less than", compare_to),
-                !complete &
-                    !passed ~ paste("as greater than or equal to", compare_to)
-            ),
-            msg = dplyr::if_else(
-                .data$passed,
-                glue::glue("All {complete_string} rows sums {status_string}"),
-                glue::glue("Some {complete_string} rows sums {status_string}")
-            ),
-            message = as.character(.data$msg)
-        ) |>
-        dplyr::select("check", "passed", "message")
+    process_row_sum_results(
+        check_results_df,
+        compare_to = compare_to
+    )
 
-    dplyr::bind_rows(a, b) |>
-        dplyr::mutate(
-            row_num = extract_row_num(message)
-        ) |>
-        dplyr::group_by(.data$check) |>
-        dplyr::mutate(
-            group = min(.data$row_num, na.rm = TRUE)
-        ) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-            row_num = dplyr::if_else(
-                is.na(.data$row_num),
-                0,
-                .data$row_num
-            )
-        ) |>
-        dplyr::arrange(.data$group, .data$row_num) |>
-        dplyr::select(-"row_num", -"group")
+    # agg_check_results_df <- aggregate_row_sum_results(check_results_df)
+
+    # dplyr::bind_rows(check_results_df, agg_check_results_df) |>
+    #     dplyr::mutate(
+    #         row_num = extract_row_num(message)
+    #     ) |>
+    #     dplyr::group_by(.data$check) |>
+    #     dplyr::mutate(
+    #         group = min(.data$row_num, na.rm = TRUE)
+    #     ) |>
+    #     dplyr::ungroup() |>
+    #     dplyr::mutate(
+    #         row_num = dplyr::if_else(
+    #             is.na(.data$row_num),
+    #             0,
+    #             .data$row_num
+    #         )
+    #     ) |>
+    #     dplyr::arrange(.data$group, .data$row_num) |>
+    #     dplyr::select(-"row_num", -"group")
 }
 
 check_matrix_complete_row_sum <- function(
