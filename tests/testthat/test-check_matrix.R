@@ -1,14 +1,14 @@
 # check_matrix_square -------------------------------------------------
 test_that("check_matrix_square() works", {
     # a square matrix passes the validation
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_square(
             matrix(0, nrow = 3, ncol = 3)
         )
     )
 
     # while a non-square one does not
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_square(
             matrix(0, nrow = 3, ncol = 2)
         )
@@ -16,7 +16,7 @@ test_that("check_matrix_square() works", {
 })
 
 test_that("check_matrix_square() handles a single row or column", {
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_square(
             matrix(0, nrow = 1, ncol = 1)
         )
@@ -28,14 +28,14 @@ test_that("check_matrix_square() handles a single row or column", {
 
 test_that("check_matrix_diagonal() works ", {
     # passes with diag value 0
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_diagonal(
             matrix(0, nrow = 3, ncol = 3)
         )
     )
 
     # fails when any diag values are not 0
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_diagonal(
             matrix(
                 c(
@@ -52,7 +52,7 @@ test_that("check_matrix_diagonal() works ", {
 })
 
 test_that("check_matrix_diagonal() with NAs on the diagonal fails", {
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_diagonal(
             matrix(
                 c(
@@ -81,7 +81,7 @@ test_that("check_matrix_dims works", {
         byrow = TRUE
     )
 
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_dims(
             mg,
             m = 3,
@@ -89,7 +89,7 @@ test_that("check_matrix_dims works", {
         )
     )
 
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_dims(
             mg,
             m = 4,
@@ -101,7 +101,7 @@ test_that("check_matrix_dims works", {
 
 # check_matrix_complete -----------------------------------------------
 test_that("check_matrix_complete works", {
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_complete(
             matrix(
                 c(
@@ -115,7 +115,7 @@ test_that("check_matrix_complete works", {
         )
     )
 
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_complete(
             matrix(
                 c(
@@ -134,7 +134,7 @@ test_that("check_matrix_complete works", {
 # check_matrix_upper_bound --------------------------------------------
 
 test_that("check_matrix_upper_bound works", {
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_upper_bound(
             matrix(
                 c(
@@ -149,7 +149,7 @@ test_that("check_matrix_upper_bound works", {
         )
     )
 
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_upper_bound(
             matrix(
                 c(
@@ -168,7 +168,7 @@ test_that("check_matrix_upper_bound works", {
 test_that("check_matrix_upper_bound passes with NAs", {
     # NAs are out-of-scope here - handled by `check_matrix_complete()`
 
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_upper_bound(
             matrix(
                 c(
@@ -197,7 +197,7 @@ test_that("check_matrix_upper_bound with tolerance", {
     )
 
     # fails with the default tolerance
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_upper_bound(
             mg,
             arg_name = "trans_constraint"
@@ -205,7 +205,7 @@ test_that("check_matrix_upper_bound with tolerance", {
     )
 
     # passes with more permissive tolerance
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_upper_bound(
             mg,
             tolerance = 0.0001,
@@ -218,7 +218,7 @@ test_that("check_matrix_upper_bound with tolerance", {
 # check_matrix_non_negative -------------------------------------------
 
 test_that("check_matrix_non_negative works", {
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_non_negative(
             matrix(
                 c(
@@ -233,7 +233,7 @@ test_that("check_matrix_non_negative works", {
         )
     )
 
-    expect_validation_fail(
+    expect_check_fail(
         check_matrix_non_negative(
             matrix(
                 c(
@@ -251,7 +251,7 @@ test_that("check_matrix_non_negative works", {
 
 test_that("check_matrix_non_negative passes with NAs", {
     # NAs are out-of-scope here - handled by `check_matrix_complete()`
-    expect_validation_pass(
+    expect_check_pass(
         check_matrix_non_negative(
             matrix(
                 c(
