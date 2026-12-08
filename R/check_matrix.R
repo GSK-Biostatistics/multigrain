@@ -169,13 +169,13 @@ check_matrix_row_sum <- function(
         purrr::list_rbind()
 
     b <- a |>
-        dplyr::group_by(check) |>
+        dplyr::group_by(.data$check) |>
         dplyr::summarise(
             passed = all(.data$passed)
         ) |>
         dplyr::ungroup() |>
         dplyr::mutate(
-            complete = check == "vec_complete_sum",
+            complete = .data$check == "vec_complete_sum",
             complete_string = dplyr::if_else(
                 .data$complete,
                 "complete",
@@ -199,10 +199,9 @@ check_matrix_row_sum <- function(
 
     dplyr::bind_rows(a, b) |>
         dplyr::mutate(
-            row_num = stringr::str_extract(message, "(?<=Row )\\d+"),
-            row_num = as.integer(.data$row_num)
+            row_num = extract_row_num(message)
         ) |>
-        dplyr::group_by(check) |>
+        dplyr::group_by(.data$check) |>
         dplyr::mutate(
             group = min(.data$row_num, na.rm = TRUE)
         ) |>
