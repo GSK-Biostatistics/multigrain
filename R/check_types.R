@@ -92,3 +92,19 @@ check_integerish <- function(
         call = call
     )
 }
+
+check_pvals <- function(
+    pvals,
+    arg = rlang::caller_arg(pvals),
+    call = rlang::caller_env()
+) {
+    if (anyNA(pvals) || any(!is.finite(pvals) | pvals < 0 | pvals > 1)) {
+        cli::cli_abort(
+            "{.arg {arg}} must contain values between 0 and 1 \\
+            (no missing or infinite values).",
+            call = call
+        )
+    }
+
+    invisible(NULL)
+}

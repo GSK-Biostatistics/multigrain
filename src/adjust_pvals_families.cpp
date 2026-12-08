@@ -160,6 +160,14 @@ NumericMatrix adjust_pvals_families(const NumericMatrix& pvals,
   const double* p_ptr = REAL(pvals);
   double* out_ptr = REAL(out);
 
+  const std::size_t n_elem =
+      static_cast<std::size_t>(N) * static_cast<std::size_t>(m);
+  for (std::size_t idx = 0; idx < n_elem; ++idx) {
+    if (R_IsNA(p_ptr[idx]) || R_IsNaN(p_ptr[idx])) {
+      stop("pvals must not contain NA or NaN values.");
+    }
+  }
+
   // Scratch buffers sized for the largest family
   std::size_t k_max = 0;
   for (int f = 0; f < M; ++f) {

@@ -153,6 +153,7 @@ calc_power_pvals <- function(
 ) {
     check_numeric_matrix(pvals)
     pvals <- safe_cast_to_double(pvals)
+    check_pvals(pvals, call = call)
 
     check_numeric(hyp_weight)
     hyp_weight <- safe_cast_to_double(hyp_weight)

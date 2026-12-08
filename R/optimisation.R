@@ -120,6 +120,7 @@ graph_optimise <- function(
 ) {
     check_numeric_matrix(pvals)
     pvals <- safe_cast_to_double(pvals)
+    check_pvals(pvals)
 
     check_graph_constraint(graph_constraint)
     check_trial_success(trial_success)

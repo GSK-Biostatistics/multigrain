@@ -190,7 +190,7 @@ check_family_members <- function(members, call = rlang::caller_env()) {
     }
 
     idx <- unlist(members, use.names = FALSE)
-    if (anyNA(idx) || any(idx < 1)) {
+    if (anyNA(idx) || any(!is.finite(idx)) || any(idx < 1)) {
         cli::cli_abort(
             "The hypotheses in {.arg members} must be positive whole numbers \\
             (columns of the p-value matrix).",

@@ -12,6 +12,9 @@
 
 ## Changes
 
+* `calc_power_pvals()` and `graph_optimise()` now error if `pvals` contains
+  `NA`, `NaN`, infinite, or out-of-range (`< 0` or `> 1`) values. Previously,
+  `NA` p-values were silently never rejected when `families = NULL`.
 * Renamed the `multigrain_verbosity`option to `multigrain.verbosity`. The retrieval function (`multigrain_verbosity()`) remains unchanged.
 
 ## Minor improvements and bug fixes
