@@ -291,6 +291,20 @@ check_family_spec <- function(
 ) {
     if (!missing(families)) {
         if (is_family_spec(families)) {
+            valid <- is.list(families) &&
+                all(c("members", "test", "sequence") %in% names(families)) &&
+                is.integer(attr(families, "m")) &&
+                length(families$sequence) == length(families$members)
+            if (!valid) {
+                cli::cli_abort(
+                    c(
+                        "{.arg {arg}} is a malformed or outdated \\
+                        {.cls multigrain_family_spec} object.",
+                        i = "Recreate it with {.fn family_spec}."
+                    ),
+                    call = call
+                )
+            }
             return(invisible(NULL))
         }
 

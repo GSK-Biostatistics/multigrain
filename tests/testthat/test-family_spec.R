@@ -204,6 +204,27 @@ test_that("check_family_spec()", {
     expect_snapshot(error = TRUE, {
         check_family_spec(list(1, 2:3))
     })
+
+    stale <- fams
+    stale$sequence <- NULL
+    expect_error(
+        check_family_spec(stale),
+        "malformed or outdated"
+    )
+
+    bad_m <- fams
+    attr(bad_m, "m") <- 3
+    expect_error(
+        check_family_spec(bad_m),
+        "Recreate it with"
+    )
+
+    bad_seq_len <- fams
+    bad_seq_len$sequence <- list(1L)
+    expect_error(
+        check_family_spec(bad_seq_len),
+        "malformed or outdated"
+    )
 })
 
 test_that("check_families_dims()", {
