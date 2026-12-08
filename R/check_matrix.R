@@ -139,15 +139,91 @@ check_matrix_non_negative <- check_vec_non_negative
 
 # Matrix rows sums -------------------------------------------------------
 
-check_matrix_row_sum <- function(x) {
+check_matrix_row_sum <- function(
+    x,
+    compare_to = 1,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    tolerance = sqrt(.Machine$double.eps)
+) {
     # * should pull the rows into separate vectors
     # * validate each row with the corresponding sum validation function
     # * aggregate results into a single statement / or two statements (one for complete and one for incomplete rows)
     # * print offending rows
 
-    pull_rows(x)
+    arg_name <- rlang::arg_match(arg_name)
 
-    browser()
+    matrix_rows <- pull_rows(x)
+
+    check_result <- purrr::imap(
+        matrix_rows,
+        \(x, idx) {
+            check_vec_sum(
+                x,
+                compare_to = compare_to,
+                arg_name = arg_name,
+                tolerance = tolerance,
+                row_num = idx
+            )
+        }
+    )
+    # browser()
+    a <- check_result |>
+        purrr::list_rbind()
+
+    b <- a |>
+        dplyr::group_by(check) |>
+        dplyr::summarise(
+            passed = all(passed)
+        ) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+            complete = dplyr::if_else(
+                check == "vec_complete_sum",
+                TRUE,
+                FALSE
+            ),
+            complete_string = dplyr::if_else(
+                complete,
+                "complete",
+                "incomplete"
+            ),
+            status_string = dplyr::case_when(
+                complete & passed ~ paste("are equal to", compare_to),
+                complete & !passed ~ paste("are not equal to", compare_to),
+                !complete & passed ~ paste("are less than", compare_to),
+                !complete &
+                    !passed ~ paste("as greater than or equal to", compare_to),
+            ),
+            msg = dplyr::if_else(
+                passed,
+                glue::glue(
+                    "All {complete_string} rows sums {status_string}"
+                ),
+                glue::glue("Some {complete_string} rows sums {status_string}")
+            ),
+            message = as.character(msg)
+        ) |>
+        dplyr::select(check, passed, message)
+
+    dplyr::bind_rows(a, b) |>
+        dplyr::mutate(
+            row_num = stringr::str_extract(message, "(?<=Row )\\d+"),
+            # row_num = dplyr::if_else(is.na(row_num), "0", row_num)
+            row_num = as.integer(row_num)
+        ) |>
+        dplyr::group_by(check) |>
+        dplyr::mutate(
+            group = min(row_num, na.rm = TRUE)
+        ) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+            row_num = dplyr::if_else(is.na(row_num), 0, row_num)
+        ) |>
+        dplyr::arrange(group, row_num) |>
+        dplyr::select(-row_num, -group)
 }
 
 check_matrix_complete_row_sum <- function(
@@ -176,7 +252,7 @@ check_matrix_complete_row_sum <- function(
     )
 
     check_result_tibble(
-        check = "matrix_row_sums",
+        check = "matrix_complete_row_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )

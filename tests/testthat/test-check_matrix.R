@@ -268,11 +268,12 @@ test_that("check_matrix_non_negative passes with NAs", {
 })
 
 
-# check_matrix_complete_row_sum ---------------------------------------
+# check_matrix_row_sum ---------------------------------------
 
-test_that("check_matrix_complete_row_sum works", {
+test_that("check_matrix_row_sum works with complete rows", {
+    # all checks pass
     expect_check_pass(
-        check_matrix_complete_row_sum(
+        check_matrix_row_sum(
             matrix(
                 c(
                     0, 0, 1,
@@ -282,11 +283,17 @@ test_that("check_matrix_complete_row_sum works", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "vec_complete_sum", # aggregate row for complete rows sum check
+            "vec_complete_sum", # for row 1
+            "vec_complete_sum", # for row 2
+            "vec_complete_sum" # for row 3
         )
     )
 
     expect_check_fail(
-        check_matrix_complete_row_sum(
+        check_matrix_row_sum(
             matrix(
                 c(
                     0, 0, 1,
@@ -296,11 +303,17 @@ test_that("check_matrix_complete_row_sum works", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "vec_complete_sum", # overall
+            "vec_complete_sum", # row 1
+            "vec_complete_sum", # row 2
+            "vec_complete_sum" # row 3
         )
     )
 })
 
-test_that("check_matrix_complete_row_sum with tolerance", {
+test_that("check_matrix_row_sum with tolerance", {
     mg <- matrix(
         c(
             0, 0.0001, 1,
@@ -313,14 +326,153 @@ test_that("check_matrix_complete_row_sum with tolerance", {
 
     # fails with the default tolerance
     expect_check_fail(
-        check_matrix_complete_row_sum(mg)
+        check_matrix_row_sum(mg),
+        check = c(
+            "vec_complete_sum", # overall
+            "vec_complete_sum", # row 1
+            "vec_complete_sum", # row 2
+            "vec_complete_sum" # row 3
+        )
     )
 
     # passes with more permissive tolerance
     expect_check_pass(
-        check_matrix_complete_row_sum(
+        check_matrix_row_sum(
             mg,
             tolerance = 0.0001
+        ),
+        check = c(
+            "vec_complete_sum", # overall
+            "vec_complete_sum", # row 1
+            "vec_complete_sum", # row 2
+            "vec_complete_sum" # row 3
         )
     )
+})
+
+
+test_that("check_matrix_row_sum works with incomplete rows", {
+    expect_check_pass(
+        check_matrix_row_sum(
+            matrix(
+                c(
+                    0,   NA,  NA, 0.3,
+                    0.5,  0, 0.4,  NA,
+                    0.9, NA,   0,  NA,
+                    0.6, NA,  NA,   0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            )
+        ),
+        check = c(
+            "vec_incomplete_sum",
+            "vec_incomplete_sum",
+            "vec_incomplete_sum",
+            "vec_incomplete_sum",
+            "vec_incomplete_sum"
+        )
+    )
+
+    expect_check_fail(
+        check_matrix_row_sum(
+            matrix(
+                c(
+                    0,   NA,  NA,   1, # this row fails - incomplete & sum is 1
+                    0.5,  0, 0.4,  NA,
+                    0.9, NA,   0,  NA,
+                    0.6, NA,  NA,   0
+                ),
+                nrow = 4,
+                byrow = TRUE
+            )
+        ),
+        check = c(
+            "vec_incomplete_sum",
+            "vec_incomplete_sum",
+            "vec_incomplete_sum",
+            "vec_incomplete_sum",
+            "vec_incomplete_sum"
+        )
+    )
+})
+
+test_that("check_matrix_row_sum with a mix of complete and incomplete rows", {
+    # some rows fail and some pass validation
+    mg <- matrix(
+        c(
+            0, 0.0001,   1,  0, # complete row - fails with default tolerance
+            0.5,    0, 0.5,  0, # complete row - passes
+            0.9,  0.1,   0, NA, # incomplete row - fails as it sums to 1
+            NA,    NA, 0.5,  0  # incomplete row - passes as sum < 1
+        ),
+        nrow = 4,
+        byrow = TRUE
+    )
+
+    expect_check_fail(
+        check_matrix_row_sum(mg),
+        check = c(
+            "vec_complete_sum", # summary for complete rows
+            "vec_complete_sum", # row 1
+            "vec_complete_sum", # row 2
+            "vec_incomplete_sum", # summary for incomplete rows
+            "vec_incomplete_sum", # row 3
+            "vec_incomplete_sum" # row 4
+        )
+    )
+
+    mg <- matrix(
+        c(
+            0, 0.0001,   1,  0, # complete row - passes with relaxed tolerance
+            0.5,    0, 0.5,  0, # complete row - passes
+            0.9,  0.1,   0,  0, # complete row - passes as it sums to 1
+            NA,    NA, 0.5,  0  # incomplete row - passes as sum < 1
+        ),
+        nrow = 4,
+        byrow = TRUE
+    )
+
+    expect_check_pass(
+        check_matrix_row_sum(
+            mg,
+            tolerance = 0.0001
+        ),
+        check = c(
+            "vec_complete_sum", # summary for complete rows
+            "vec_complete_sum", # row 1
+            "vec_complete_sum", # row 2
+            "vec_complete_sum", # row 3
+            "vec_incomplete_sum", # summary for incomplete rows
+            "vec_incomplete_sum" # row 4
+        )
+    )
+
+    # all rows pass validation
+    expect_check_pass(
+        check_matrix_row_sum(
+            matrix(
+                c(
+                    0,   0, 0.8,  NA,  NA,
+                    0,   0, 0.4, 0.1, 0.5,
+                    0, 0.4,   0, 0.6,   0,
+                    0,   0,   0,   0,   1,
+                    0,   0,  NA,  NA,   0
+                ),
+                nrow = 5,
+                byrow = TRUE
+            )
+        ),
+        check = c(
+            "vec_incomplete_sum", # summary for incomplete rows
+            "vec_incomplete_sum", # row 1
+            "vec_incomplete_sum", # row 5
+            "vec_complete_sum", # summary for complete rows
+            "vec_complete_sum", # row 2
+            "vec_complete_sum", # row 3
+            "vec_complete_sum" # row 4
+        )
+    )
+
+    # all rows fail
 })
