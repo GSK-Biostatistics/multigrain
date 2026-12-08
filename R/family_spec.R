@@ -431,13 +431,25 @@ summary.multigrain_family_spec <- function(object, ...) {
     invisible(object)
 }
 
-# One line per family: "name (test): 2 3 4".
+# One line per family: "name (test): 2 3 4" (or "4 -> 2 -> 3" for
+# fixed-sequence).
 format_families <- function(families) {
+    members_str <- vapply(
+        seq_along(families$members),
+        function(i) {
+            if (families$test[[i]] == "fixed-sequence") {
+                paste(families$sequence[[i]], collapse = " -> ")
+            } else {
+                paste(families$members[[i]], collapse = " ")
+            }
+        },
+        character(1)
+    )
     paste0(
         format(names(families$members)),
         " (",
         families$test,
         "): ",
-        vapply(families$members, paste, character(1), collapse = " ")
+        members_str
     )
 }

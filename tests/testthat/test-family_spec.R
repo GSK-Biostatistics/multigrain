@@ -193,3 +193,13 @@ test_that("family_spec print and summary methods", {
     expect_snapshot(print(fams))
     expect_snapshot(summary(fams))
 })
+
+test_that("family_spec print and summary show declared order for fixed-seq", {
+    fams <- family_spec(
+        list(primary = 1, secondary = c(4, 2, 3), other = 5),
+        test = c("hommel", "fixed-sequence", "fixed-sequence")
+    )
+
+    expect_snapshot(print(fams))
+    expect_snapshot(summary(fams))
+})

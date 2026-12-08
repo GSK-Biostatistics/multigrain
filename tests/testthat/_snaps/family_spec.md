@@ -147,3 +147,25 @@
       primary   (hommel): 1
       secondary (hochberg): 2 3 4
 
+# family_spec print and summary show declared order for fixed-seq
+
+    Code
+      print(fams)
+    Output
+      <multigrain_family_spec>
+      Hypotheses (columns of the p-value matrix) in each family:
+      primary   (hommel): 1
+      secondary (fixed-sequence): 4 -> 2 -> 3
+      other     (fixed-sequence): 5
+
+---
+
+    Code
+      summary(fams)
+    Output
+      
+      Families of hypotheses:
+      primary   (hommel): 1
+      secondary (fixed-sequence): 4 -> 2 -> 3
+      other     (fixed-sequence): 5
+
