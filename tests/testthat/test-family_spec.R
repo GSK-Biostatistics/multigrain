@@ -111,6 +111,63 @@ test_that("family_spec() validates `test`", {
     })
 })
 
+test_that("family_spec() matches named `test` by family name", {
+    fams <- family_spec(
+        list(prim = 1, sec = 2:3, other = 4),
+        test = c(sec = "holm", other = "hochberg", prim = "hommel")
+    )
+    expect_identical(
+        fams$test,
+        c(prim = "hommel", sec = "holm", other = "hochberg")
+    )
+
+    # Named scalar works for a single named family
+    fams1 <- family_spec(list(prim = 1:2), test = c(prim = "holm"))
+    expect_identical(fams1$test, c(prim = "holm"))
+
+    # Named test with unnamed members
+    expect_error(
+        family_spec(list(1, 2), test = c(a = "holm", b = "hommel")),
+        "can only be named when"
+    )
+    # Partial names
+    expect_error(
+        family_spec(list(prim = 1, sec = 2), test = c(prim = "holm", "hommel")),
+        "fully named or not named at all"
+    )
+    # Duplicate names
+    # nolint start: duplicate_argument_linter.
+    expect_error(
+        family_spec(
+            list(prim = 1, sec = 2),
+            test = c(prim = "holm", prim = "hommel")
+        ),
+        "must be unique"
+    )
+    # nolint end
+    # Unknown name (with matching length)
+    expect_error(
+        family_spec(
+            list(prim = 1, sec = 2),
+            test = c(prim = "holm", wrong = "hommel")
+        ),
+        "wrong"
+    )
+    # Missing name (named vector too short)
+    expect_error(
+        family_spec(
+            list(prim = 1, sec = 2, other = 3),
+            test = c(prim = "holm", sec = "hommel")
+        ),
+        "other"
+    )
+    # Named scalar with >1 families
+    expect_error(
+        family_spec(list(prim = 1, sec = 2), test = c(prim = "holm")),
+        "sec"
+    )
+})
+
 test_that("family_spec_get_index() gives the family of each hypothesis", {
     fams <- family_spec(list(c(1, 4), 2, c(3, 5)))
 
