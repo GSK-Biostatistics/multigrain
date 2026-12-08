@@ -611,14 +611,13 @@ test_that("calc_power_pvals checks families dimensions", {
 
 test_that("calc_power_pvals checks node count when families is NULL", {
     pvals <- pvals_fixture[1:100, 1:4]
-    expect_error(
+    expect_snapshot(error = TRUE, {
         calc_power_pvals(
             pvals,
             hyp_weight = c(0.5, 0.25, 0.25),
             trans_matrix = matrix(0.5, 3, 3) - diag(0.5, 3)
-        ),
-        "If each node represents a family of hypotheses, pass `families`."
-    )
+        )
+    })
 })
 
 test_that("calc_power_pvals rejects NA, NaN, Inf, and out-of-range pvals", {

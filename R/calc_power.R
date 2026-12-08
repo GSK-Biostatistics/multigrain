@@ -173,6 +173,16 @@ calc_power_pvals <- function(
             num_nodes = length(hyp_weight),
             call = call
         )
+    } else if (length(hyp_weight) != ncol(pvals)) {
+        cli::cli_abort(
+            c(
+                "The graph has {length(hyp_weight)} node{?s} but {.arg pvals} \\
+                has {ncol(pvals)} column{?s}.",
+                i = "If each node represents a family of hypotheses, pass \\
+                {.arg families}."
+            ),
+            call = call
+        )
     }
 
     mg <- multigrain_graph(

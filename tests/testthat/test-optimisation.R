@@ -1015,15 +1015,14 @@ test_that("graph_optimise with families checks graph dimensions", {
 })
 
 test_that("graph_optimise checks node count when families is NULL", {
-    expect_error(
+    expect_snapshot(error = TRUE, {
         graph_optimise(
             pvals = pvals_4m[1:100, ],
             graph_constraint = graph_constraint_free(3),
             trial_success = conjunctive_4m_power,
             verbose = "silent"
-        ),
-        "If each node represents a family of hypotheses, pass `families`."
-    )
+        )
+    })
 })
 
 test_that("graph_optimise rejects NA, NaN, Inf, and out-of-range pvals", {

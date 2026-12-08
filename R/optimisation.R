@@ -160,6 +160,18 @@ graph_optimise <- function(
             num_nodes = graph_constraint_get_m(graph_constraint)
         )
         num_nodes <- length(families$members)
+    } else {
+        gc_m <- graph_constraint_get_m(graph_constraint)
+        if (gc_m != ncol(pvals)) {
+            cli::cli_abort(
+                c(
+                    "The graph constraint has {gc_m} node{?s} but \\
+                    {.arg pvals} has {ncol(pvals)} column{?s}.",
+                    i = "If each node represents a family of hypotheses, pass \\
+                    {.arg families}."
+                )
+            )
+        }
     }
 
     .validate_start_graphs(

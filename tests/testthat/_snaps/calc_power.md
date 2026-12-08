@@ -48,3 +48,13 @@
       Error in `calc_power_pvals()`:
       ! `families` must be a multigrain family specification object or `NULL`, not a list.
 
+# calc_power_pvals checks node count when families is NULL
+
+    Code
+      calc_power_pvals(pvals, hyp_weight = c(0.5, 0.25, 0.25), trans_matrix = matrix(
+        0.5, 3, 3) - diag(0.5, 3))
+    Condition
+      Error:
+      ! The graph has 3 nodes but `pvals` has 4 columns.
+      i If each node represents a family of hypotheses, pass `families`.
+

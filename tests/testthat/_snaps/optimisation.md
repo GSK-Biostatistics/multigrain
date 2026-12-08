@@ -473,3 +473,13 @@
       Error in `graph_optimise()`:
       ! `start_graph[[1]]$hyp_weight` has length 4; expected 3.
 
+# graph_optimise checks node count when families is NULL
+
+    Code
+      graph_optimise(pvals = pvals_4m[1:100, ], graph_constraint = graph_constraint_free(
+        3), trial_success = conjunctive_4m_power, verbose = "silent")
+    Condition
+      Error in `graph_optimise()`:
+      ! The graph constraint has 3 nodes but `pvals` has 4 columns.
+      i If each node represents a family of hypotheses, pass `families`.
+
