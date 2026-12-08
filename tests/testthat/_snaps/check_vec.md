@@ -110,3 +110,45 @@
     Output
       [1] "The sum of the incomplete `hyp_constraint` is greater than or equal to 1."
 
+# vec_sum dispatches to the correct function
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "The sum of the complete `hyp_constraint` is equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "The sum of the complete `hyp_constraint` is not equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "The sum of the complete `hyp_constraint` is not equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "The sum of the complete `hyp_constraint` is equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "The sum of the incomplete `hyp_constraint` is less than 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "The sum of the incomplete `hyp_constraint` is greater than or equal to 1."
+

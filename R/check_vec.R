@@ -183,3 +183,27 @@ check_vec_incomplete_sum <- function(
 vec_is_complete <- function(x) {
     !anyNA(x)
 }
+
+check_vec_sum <- function(
+    x,
+    compare_to = 1,
+    arg_name = c("hyp_constraint", "hyp_weight"),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    if (vec_is_complete(x)) {
+        check_vec_complete_sum(
+            x = x,
+            compare_to = compare_to,
+            arg_name = arg_name,
+            tolerance = tolerance
+        )
+    } else {
+        check_vec_incomplete_sum(
+            x = x,
+            compare_to = compare_to,
+            arg_name = arg_name
+        )
+    }
+}
