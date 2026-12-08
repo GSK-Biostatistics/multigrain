@@ -40,6 +40,7 @@ create_obj_func <- function(
     force(families)
 
     pvals <- .prepare_pvals(pvals, families)
+    family_args <- .extract_family_args(families)
 
     function(x) {
         theta <- split_theta(x, hyp_constraint)
@@ -74,7 +75,8 @@ create_obj_func <- function(
             trans_matrix = trans_matrix,
             alpha = alpha,
             families = families,
-            num_threads = num_threads
+            num_threads = num_threads,
+            family_args = family_args
         )
 
         power_criterion(rej_matrix)
@@ -99,17 +101,30 @@ create_obj_func <- function(
 #' @returns A logical matrix (`nsim × m`) of rejections, one column per
 #'   hypothesis.
 #' @noRd
+.extract_family_args <- function(families) {
+    if (is.null(families)) {
+        return(NULL)
+    }
+
+    list(
+        index = family_spec_get_index(families) - 1L,
+        test = family_spec_get_test(families),
+        sequence = family_spec_get_sequence(families)
+    )
+}
+
 .reject_matrix <- function(
     pvals,
     hyp_weight,
     trans_matrix,
     alpha,
     families = NULL,
-    num_threads = 1L
+    num_threads = 1L,
+    family_args = NULL
 ) {
     use_parallel <- num_threads >= 2L
 
-    if (is.null(families)) {
+    if (is.null(families) && is.null(family_args)) {
         if (use_parallel) {
             graph_shortcut_parallel(
                 pvals = pvals,
@@ -128,16 +143,14 @@ create_obj_func <- function(
             )
         }
     } else {
-        family_index <- family_spec_get_index(families) - 1L
-        family_test <- family_spec_get_test(families)
-        family_sequence <- family_spec_get_sequence(families)
+        fa <- family_args %||% .extract_family_args(families)
 
         if (use_parallel) {
             graph_shortcut_families_parallel(
                 pvals = pvals,
-                family = family_index,
-                test = family_test,
-                sequence = family_sequence,
+                family = fa$index,
+                test = fa$test,
+                sequence = fa$sequence,
                 alpha = alpha,
                 w = hyp_weight,
                 G = trans_matrix,
@@ -147,9 +160,9 @@ create_obj_func <- function(
         } else {
             graph_shortcut_families(
                 pvals = pvals,
-                family = family_index,
-                test = family_test,
-                sequence = family_sequence,
+                family = fa$index,
+                test = fa$test,
+                sequence = fa$sequence,
                 alpha = alpha,
                 w = hyp_weight,
                 G = trans_matrix

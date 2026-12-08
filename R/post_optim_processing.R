@@ -188,9 +188,19 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
 #'
 #' @returns Logical scalar; `TRUE` if any constraint is violated.
 #' @noRd
+# Note: when `families` is non-NULL, `marg_power` (`local_power`) is indexed
+# by elementary hypothesis (1..m) whereas `hyp_weight` is indexed by family
+# (1..M). `power_constraint` is not currently supported alongside `families`
+# (guarded in `prune_graph()`).
 .marginal_violated <- function(marg_power, constrained_idx, power_constraint) {
     if (length(constrained_idx) == 0L) {
         return(FALSE)
+    }
+    if (length(power_constraint) != length(marg_power)) {
+        cli::cli_abort(
+            "{.arg power_constraint} must have length {length(marg_power)}, \\
+            not {length(power_constraint)}."
+        )
     }
     any(marg_power[constrained_idx] < power_constraint[constrained_idx])
 }
@@ -510,6 +520,14 @@ prune_graph <- function(
     verbose = c("info", "detail", "silent")
 ) {
     verbose <- rlang::arg_match(verbose)
+
+    if (!is.null(families) && !is.null(power_constraint)) {
+        cli::cli_abort(
+            "{.arg power_constraint} is not supported when {.arg families} \\
+            is supplied (local power is indexed by hypothesis while graph \\
+            weights are indexed by family)."
+        )
+    }
 
     if (verbose != "silent") {
         cli::cli_progress_step("Pruning redundant weights and edges")
