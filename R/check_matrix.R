@@ -172,27 +172,6 @@ check_matrix_row_sum <- function(
         check_results_df,
         compare_to = compare_to
     )
-
-    # agg_check_results_df <- aggregate_row_sum_results(check_results_df)
-
-    # dplyr::bind_rows(check_results_df, agg_check_results_df) |>
-    #     dplyr::mutate(
-    #         row_num = extract_row_num(message)
-    #     ) |>
-    #     dplyr::group_by(.data$check) |>
-    #     dplyr::mutate(
-    #         group = min(.data$row_num, na.rm = TRUE)
-    #     ) |>
-    #     dplyr::ungroup() |>
-    #     dplyr::mutate(
-    #         row_num = dplyr::if_else(
-    #             is.na(.data$row_num),
-    #             0,
-    #             .data$row_num
-    #         )
-    #     ) |>
-    #     dplyr::arrange(.data$group, .data$row_num) |>
-    #     dplyr::select(-"row_num", -"group")
 }
 
 check_matrix_complete_row_sum <- function(
