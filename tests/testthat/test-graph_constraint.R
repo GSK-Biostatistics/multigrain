@@ -905,8 +905,8 @@ test_that("auto_names attribute survives validation and modification", {
     # Validation with diagnose = FALSE and diagnose = TRUE (#60 / #63)
     gc_val <- validate_graph_constraint(gc, diagnose = FALSE)
     expect_true(attr(gc_val, "auto_names"))
-    suppressMessages(
-        gc_diag <- validate_graph_constraint(gc, diagnose = TRUE)
+    gc_diag <- suppressMessages(
+        validate_graph_constraint(gc, diagnose = TRUE)
     )
     expect_true(attr(gc_diag, "auto_names"))
 

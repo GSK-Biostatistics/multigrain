@@ -178,7 +178,7 @@ check_family_members <- function(members, call = rlang::caller_env()) {
     }
 
     idx <- unlist(members, use.names = FALSE)
-    if (anyNA(idx) || any(!is.finite(idx)) || any(idx < 1)) {
+    if (anyNA(idx) || !all(is.finite(idx)) || any(idx < 1)) {
         cli::cli_abort(
             "The hypotheses in {.arg members} must be positive whole numbers \\
             (columns of the p-value matrix).",
@@ -206,6 +206,12 @@ check_family_members <- function(members, call = rlang::caller_env()) {
         )
     }
 
+    check_family_names(members, call = call)
+
+    invisible(NULL)
+}
+
+check_family_names <- function(members, call = rlang::caller_env()) {
     fam_names <- names(members)
     if (!is.null(fam_names) && (anyNA(fam_names) || any(fam_names == ""))) {
         cli::cli_abort(

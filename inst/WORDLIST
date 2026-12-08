@@ -1,4 +1,5 @@
 Autoplot
+Biometrie
 Biometrika
 Bonferroni
 Brannath
@@ -16,6 +17,9 @@ Hochberg
 Hochberg's
 Hommel
 Hommel's
+Hothorn
+Industrie
+Lehmacher
 MTP
 MVN
 Mander
@@ -30,9 +34,12 @@ SGRQ
 Secondaries
 Simes
 ULP
+Verlag
+Vol
 aphical
 bmatrix
 boldsymbol
+chemisch
 covr
 doi
 esting
@@ -51,6 +58,7 @@ md
 mprove
 multigrain's
 operatorname
+pharmazeutischen
 pproaches
 reprex
 rlang's

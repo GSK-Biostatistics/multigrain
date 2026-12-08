@@ -160,7 +160,7 @@ graph_optimise <- function(
             num_nodes = graph_constraint_get_m(graph_constraint)
         )
         num_nodes <- length(families$members)
-        graph_constraint <- .resolve_family_constraint_names(
+        graph_constraint <- .resolve_family_names(
             graph_constraint,
             families
         )
@@ -305,7 +305,7 @@ graph_optimise <- function(
     ]
 }
 
-.resolve_family_constraint_names <- function(
+.resolve_family_names <- function(
     graph_constraint,
     families,
     call = rlang::caller_env()
@@ -327,8 +327,8 @@ graph_optimise <- function(
             c(
                 "Node names in {.arg graph_constraint} do not match the \\
                 family names in {.arg families}.",
-                i = "{.arg graph_constraint} names: {.val {gc_names}}.",
-                i = "{.arg families} names: {.val {fam_names}}.",
+                x = "{.arg graph_constraint} has {.val {gc_names}}, \\
+                while {.arg families} has {.val {fam_names}}.",
                 i = "Omit {.arg names} in {.fn graph_constraint} to adopt \\
                 family names automatically."
             ),
