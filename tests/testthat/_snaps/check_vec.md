@@ -96,6 +96,20 @@
     Output
       [1] "The sum of the complete `hyp_constraint` is equal to 1."
 
+# check_vec_complete_sum with a matrix row
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: complete row with a sum equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: complete row with a sum not equal to 1."
+
 # check_vec_incomplete_sum works
 
     Code
@@ -109,6 +123,20 @@
       cli::format_inline(result$message)
     Output
       [1] "The sum of the incomplete `hyp_constraint` is greater than or equal to 1."
+
+# check_vec_incomplete_sum with a matrix row
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: incomplete row with a sum less than 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: incomplete row with a sum greater than or equal to 1."
 
 # vec_sum dispatches to the correct function
 
@@ -151,4 +179,46 @@
       cli::format_inline(result$message)
     Output
       [1] "The sum of the incomplete `hyp_constraint` is greater than or equal to 1."
+
+# vec_sum with matrix row
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: complete row with a sum equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: complete row with a sum not equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: complete row with a sum not equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: complete row with a sum equal to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: incomplete row with a sum less than 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "Row 1: incomplete row with a sum greater than or equal to 1."
 
