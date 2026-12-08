@@ -113,7 +113,9 @@ test_that("family_spec_get_index() gives the family of each hypothesis", {
     expect_identical(family_spec_get_index(fams), c(1L, 2L, 3L, 1L, 3L))
 })
 
-test_that("family_spec_get_test() gives the 0-based method code of each family", {
+test_that(
+    "family_spec_get_test() gives the 0-based method code of each family",
+    {
     fams <- family_spec(
         list(1, 2:3, 4:5, 6),
         test = c("hommel", "hochberg", "holm", "fixed-sequence")
@@ -122,7 +124,9 @@ test_that("family_spec_get_test() gives the 0-based method code of each family",
     expect_identical(family_spec_get_test(fams), c(0L, 1L, 2L, 3L))
 })
 
-test_that("family_spec_get_sequence() gives the as-supplied order of each family", {
+test_that(
+    "family_spec_get_sequence() gives the as-supplied order of each family",
+    {
     fams <- family_spec(list(c(4, 1), 2, c(5, 3)))
 
     expect_identical(

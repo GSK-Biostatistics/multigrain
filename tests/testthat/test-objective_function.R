@@ -859,7 +859,9 @@ test_that("create_obj_func with families uses the families kernel", {
     }
 })
 
-test_that("create_obj_func with a fixed-sequence family uses the families kernel", {
+test_that(
+    "create_obj_func with a fixed-sequence family uses the families kernel",
+    {
     fams <- family_spec(
         list(1, c(4, 2, 3)),
         test = c("hommel", "fixed-sequence")

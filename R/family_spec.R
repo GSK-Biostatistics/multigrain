@@ -6,7 +6,11 @@ family_tests <- c("hommel", "hochberg", "holm", "fixed-sequence")
 
 ## constructor ------------------------------------------------------------
 
-new_family_spec <- function(members = list(), test = character(), sequence = members) {
+new_family_spec <- function(
+    members = list(),
+    test = character(),
+    sequence = members
+) {
     stopifnot(
         is.list(members),
         is.character(test),
@@ -140,13 +144,13 @@ family_spec <- function(members, ..., test = "hommel") {
     )
 
     fam_names <- names(members) %||% build_family_names(num_fam)
-    sequence <- lapply(members, as.integer)
+    fam_sequence <- lapply(members, as.integer)
     members <- lapply(members, function(x) sort(as.integer(x)))
     names(members) <- fam_names
-    names(sequence) <- fam_names
+    names(fam_sequence) <- fam_names
     names(test) <- fam_names
 
-    new_family_spec(members = members, test = test, sequence = sequence)
+    new_family_spec(members = members, test = test, sequence = fam_sequence)
 }
 
 ## helpers ----------------------------------------------------------------

@@ -182,7 +182,7 @@ calc_power_pvals <- function(
     )
 
     rej_counts <- rowSums(rej_mat)
-    power <- list(
+    res <- list(
         local_power = colMeans(rej_mat),
         exp_rejections = sum(rej_mat) / nrow(rej_mat),
         disj_power = mean(rej_counts > 0L),
@@ -190,14 +190,14 @@ calc_power_pvals <- function(
     )
 
     if (!is.null(families)) {
-        power$family_power <- vapply(
+        res$family_power <- vapply(
             families$members,
             \(idx) mean(rowSums(rej_mat[, idx, drop = FALSE]) == length(idx)),
             FUN.VALUE = numeric(1L)
         )
     }
 
-    c(power, .eval_custom_power(custom_power, rej_mat))
+    c(res, .eval_custom_power(custom_power, rej_mat))
 }
 
 

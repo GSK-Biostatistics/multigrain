@@ -30,7 +30,15 @@ test_that("graph_shortcut_families validates its inputs", {
     seq2 <- list(integer(0), integer(0))
 
     expect_error(
-        graph_shortcut_families(pvals, c(0L, 0L, 1L), test2, seq2, 0.025, w, diag(3)),
+        graph_shortcut_families(
+            pvals,
+            c(0L, 0L, 1L),
+            test2,
+            seq2,
+            0.025,
+            w,
+            diag(3)
+        ),
         "M x M"
     )
     expect_error(
@@ -46,15 +54,31 @@ test_that("graph_shortcut_families validates its inputs", {
         "at least one hypothesis"
     )
     expect_error(
-        graph_shortcut_families(pvals, c(0L, 0L, 1L), c(0L), seq2, 0.025, w, G),
+        graph_shortcut_families(pvals, c(0L, 0L, 1L), 0L, seq2, 0.025, w, G),
         "test must have length"
     )
     expect_error(
-        graph_shortcut_families(pvals, c(0L, 0L, 1L), c(0L, 4L), seq2, 0.025, w, G),
+        graph_shortcut_families(
+            pvals,
+            c(0L, 0L, 1L),
+            c(0L, 4L),
+            seq2,
+            0.025,
+            w,
+            G
+        ),
         "test must take values"
     )
     expect_error(
-        graph_shortcut_families(pvals, c(0L, 0L, 1L), test2, list(integer(0)), 0.025, w, G),
+        graph_shortcut_families(
+            pvals,
+            c(0L, 0L, 1L),
+            test2,
+            list(integer(0)),
+            0.025,
+            w,
+            G
+        ),
         "sequence must have length"
     )
     expect_error(
@@ -65,7 +89,13 @@ test_that("graph_shortcut_families validates its inputs", {
     )
     expect_error(
         graph_shortcut_families(
-            pvals, c(0L, 0L, 1L), c(3L, 0L), list(c(0L, 0L), integer(0)), 0.025, w, G
+            pvals,
+            c(0L, 0L, 1L),
+            c(3L, 0L),
+            list(c(0L, 0L), integer(0)),
+            0.025,
+            w,
+            G
         ),
         "must be a permutation of family f's own hypotheses"
     )
@@ -167,27 +197,46 @@ test_that("all-singleton families are identical to graph_shortcut", {
         seq_m <- replicate(m, integer(0), simplify = FALSE)
 
         expect_identical(
-            graph_shortcut_families(pvals, 0:(m - 1), test_m, seq_m, 0.025, gr$w, gr$G),
+            graph_shortcut_families(
+                pvals,
+                0:(m - 1),
+                test_m,
+                seq_m,
+                0.025,
+                gr$w,
+                gr$G
+            ),
             graph_shortcut(pvals, 0.025, gr$w, gr$G),
             info = paste("m =", m)
         )
     }
 })
 
-test_that("all-singleton fixed-sequence families are identical to graph_shortcut", {
-    for (m in 2:4) {
-        gr <- make_test_graph(m, seed = 400 + m)
-        pvals <- pvals_fixture[1:5000, seq_len(m)]
-        test_m <- rep(3L, m)
-        seq_m <- as.list(0:(m - 1))
+test_that(
+    "all-singleton fixed-sequence families are identical to graph_shortcut",
+    {
+        for (m in 2:4) {
+            gr <- make_test_graph(m, seed = 400 + m)
+            pvals <- pvals_fixture[1:5000, seq_len(m)]
+            test_m <- rep(3L, m)
+            seq_m <- as.list(0:(m - 1))
 
-        expect_identical(
-            graph_shortcut_families(pvals, 0:(m - 1), test_m, seq_m, 0.025, gr$w, gr$G),
-            graph_shortcut(pvals, 0.025, gr$w, gr$G),
-            info = paste("m =", m)
-        )
+            expect_identical(
+                graph_shortcut_families(
+                    pvals,
+                    0:(m - 1),
+                    test_m,
+                    seq_m,
+                    0.025,
+                    gr$w,
+                    gr$G
+                ),
+                graph_shortcut(pvals, 0.025, gr$w, gr$G),
+                info = paste("m =", m)
+            )
+        }
     }
-})
+)
 
 test_that("graph_shortcut_families matches literal Algorithm 5.7", {
     withr::local_seed(57)
@@ -408,7 +457,9 @@ test_that("fixed-sequence empties the family only when every member passes", {
     expect_identical(unname(out_fail), matrix(c(FALSE, TRUE, FALSE), nrow = 1))
 })
 
-test_that("alpha-recycling raises a fixed-sequence family's level mid-algorithm", {
+test_that(
+    "alpha-recycling raises a fixed-sequence family's level mid-algorithm",
+    {
     # Family 1 (Hommel) empties first and recycles all its weight to family 2
     # (fixed-sequence). H2's raw p is below the post-recycling level but at or
     # above the initial (near-zero) level of family 2.
@@ -475,7 +526,14 @@ test_that("alpha recycles between a Holm family and a fixed-sequence family", {
     # Family 2's members now fail Holm at 0.0125, so it never empties and
     # never recycles into family 3, which stays stuck below H4's raw p.
     pvals2 <- matrix(c(0.001, 0.3, 0.4, 0.02, 0.015), nrow = 1)
-    out2 <- shortcut_families_r(pvals2, members, test, w, G, sequence = sequence)
+    out2 <- shortcut_families_r(
+        pvals2,
+        members,
+        test,
+        w,
+        G,
+        sequence = sequence
+    )
     expect_identical(
         unname(out2),
         matrix(c(TRUE, FALSE, FALSE, FALSE, FALSE), nrow = 1)
@@ -531,7 +589,17 @@ test_that("read-only inputs are not mutated", {
 
     padj <- adjust_pvals_families(pvals, fam_index, test = c(0L, 0L, 0L))
     padj_before <- padj
-    invisible(graph_shortcut_families(padj, fam_index, test, sequence, 0.025, w, G))
+    invisible(
+        graph_shortcut_families(
+            padj,
+            fam_index,
+            test,
+            sequence,
+            0.025,
+            w,
+            G
+        )
+    )
     invisible(
         graph_shortcut_families_parallel(
             padj,
@@ -607,21 +675,39 @@ test_that("graph_shortcut_families_parallel equals the serial kernel", {
     }
 })
 
-test_that("mixed fixed-sequence and other-method families don't cross-contaminate", {
-    withr::local_seed(99)
-    members <- list(1:2, 3:4)
-    test <- c("holm", "fixed-sequence")
-    sequence <- list(1:2, c(4, 3))
-    w <- c(0.5, 0.5)
-    G <- matrix(c(0, 0.5, 0.5, 0), nrow = 2, byrow = TRUE)
-    pvals <- matrix(stats::runif(500 * 4)^4, ncol = 4)
+test_that(
+    "mixed fixed-sequence and other-method families don't cross-contaminate",
+    {
+        withr::local_seed(99)
+        members <- list(1:2, 3:4)
+        test <- c("holm", "fixed-sequence")
+        sequence <- list(1:2, c(4, 3))
+        w <- c(0.5, 0.5)
+        G <- matrix(c(0, 0.5, 0.5, 0), nrow = 2, byrow = TRUE)
+        pvals <- matrix(stats::runif(500 * 4)^4, ncol = 4)
 
-    out <- shortcut_families_r(pvals, members, test, w, G, sequence = sequence)
-    for (order in c("lowest", "random")) {
-        expect_identical(
-            unname(out),
-            alg57_oracle(pvals, members, test, w, G, order = order, sequence = sequence),
-            info = order
+        out <- shortcut_families_r(
+            pvals,
+            members,
+            test,
+            w,
+            G,
+            sequence = sequence
         )
+        for (order in c("lowest", "random")) {
+            expect_identical(
+                unname(out),
+                alg57_oracle(
+                    pvals,
+                    members,
+                    test,
+                    w,
+                    G,
+                    order = order,
+                    sequence = sequence
+                ),
+                info = order
+            )
+        }
     }
-})
+)
