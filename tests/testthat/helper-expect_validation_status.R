@@ -1,10 +1,10 @@
 #' Derive the expected `check` identifier from a `validate_vec_*()` call
 #'
-#' e.g. `validate_vec_complete(x)` -> `"vec_complete"`.
+#' e.g. `check_vec_complete(x)` -> `"vec_complete"`.
 #' @noRd
 derive_check_from_quo <- function(quo) {
     fn_name <- rlang::call_name(quo)
-    sub("^validate_", "", fn_name)
+    sub("^check_", "", fn_name)
 }
 
 expect_validation_status <- function(expr, status, check = NULL) {

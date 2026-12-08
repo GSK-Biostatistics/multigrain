@@ -1,7 +1,7 @@
 # derive_check_from_quo -------------------------------------------------
 
 test_that("derive_check_from_quo strips the `validate_` prefix", {
-    call <- rlang::quo(validate_vec_complete(x))
+    call <- rlang::quo(check_vec_complete(x))
 
     expect_identical(
         derive_check_from_quo(call),
