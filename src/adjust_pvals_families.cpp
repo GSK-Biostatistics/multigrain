@@ -175,6 +175,13 @@ NumericMatrix adjust_pvals_families(const NumericMatrix& pvals,
     const std::vector<int>& cols = members[f];
     const int k = cols.size();
 
+    if (test[f] == 3) {
+      for (int col : cols) {
+        std::copy(p_ptr + col * N, p_ptr + (col + 1) * N, out_ptr + col * N);
+      }
+      continue;
+    }
+
     for (int set = 0; set < N; ++set) {
       for (int i = 0; i < k; ++i) {
         raw[i] = p_ptr[set + cols[i] * N];
