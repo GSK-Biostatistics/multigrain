@@ -209,7 +209,12 @@ print.multigrain_graph_optimal <- function(x, ...) {
         "on graph and computational resources):"
     )
 
-    cli::cat_line("\nHypothesis weights:")
+    weights_label <- if (is.null(x$families)) {
+        "\nHypothesis weights:"
+    } else {
+        "\nFamily weights:"
+    }
+    cli::cat_line(weights_label)
     print(round(x$hyp_weight, 4))
 
     cli::cat_line("\nTransition matrix:")
@@ -247,7 +252,12 @@ summary.multigrain_graph_optimal <- function(object, ...) {
         ":"
     )
 
-    cli::cat_line("\nHypothesis weights:")
+    weights_label <- if (is.null(object$families)) {
+        "\nHypothesis weights:"
+    } else {
+        "\nFamily weights:"
+    }
+    cli::cat_line(weights_label)
     print(round(object$hyp_weight, 4))
 
     cli::cat_line("\nTransition matrix:")

@@ -63,10 +63,12 @@ new_graph_constraint <- function(
 #' hypotheses.
 #'
 #' @param hyp_constraint A numeric vector defining the constraints on the
-#'   hypothesis weight vector. If `NULL`, all hypothesis weights are free
-#'   parameters to be optimised.
+#'   hypothesis weight vector (or on family weights when `families` is supplied
+#'   to [graph_optimise()]). If `NULL`, all weights are free parameters to be
+#'   optimised.
 #' @param trans_constraint A numeric matrix defining the constraints on the
-#'   transition matrix between hypotheses. If `NULL`, all transition matrix
+#'   transition matrix between hypotheses (or between families when `families`
+#'   is supplied to [graph_optimise()]). If `NULL`, all transition matrix
 #'   weights are free parameters to be optimised, except for diagonal elements
 #'   which remain set to 0.
 #' @inheritParams rlang::args_dots_empty

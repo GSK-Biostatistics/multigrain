@@ -14,9 +14,10 @@
 #' `custom_power`.
 #'
 #' With `families`, each node of the graph is a family of hypotheses (see
-#' [family_spec()]). `pvals` still holds one column per hypothesis, power
-#' metrics still refer to the individual hypotheses, and the output also
-#' contains `family_power`.
+#' [family_spec()]). `hyp_weight` and `trans_matrix` represent family weights
+#' and transitions between families, while `pvals` still holds one column per
+#' hypothesis, power metrics still refer to the individual hypotheses, and the
+#' output also contains `family_power`.
 #'
 #' @inheritParams graph_optimise pvals families
 #' @inheritParams is_graph_valid hyp_weight trans_matrix

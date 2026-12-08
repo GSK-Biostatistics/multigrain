@@ -113,9 +113,10 @@ Optionally, you can specify user-defined trial success criteria via
 }
 
 With \code{families}, each node of the graph is a family of hypotheses (see
-\code{\link[=family_spec]{family_spec()}}). \code{pvals} still holds one column per hypothesis, power
-metrics still refer to the individual hypotheses, and the output also
-contains \code{family_power}.
+\code{\link[=family_spec]{family_spec()}}). \code{hyp_weight} and \code{trans_matrix} represent family weights
+and transitions between families, while \code{pvals} still holds one column per
+hypothesis, power metrics still refer to the individual hypotheses, and the
+output also contains \code{family_power}.
 }
 \examples{
 

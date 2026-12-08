@@ -1064,6 +1064,32 @@ test_that("graph_optimise with families adopts or validates node names", {
     )
 })
 
+test_that(
+    "graph_optimise with families and global search returns valid graph",
+    {
+    ctrl <- multigrain_control() |>
+        control_global(maxiter = 10, run = 5, popSize = 20) |>
+        control_nsim_global(1e3) |>
+        control_local(maxeval = 50)
+
+    withr::local_seed(17)
+    res <- graph_optimise(
+        pvals = pvals_4m[1:2e3, ],
+        graph_constraint = graph_constraint_free(3),
+        trial_success = conjunctive_4m_power,
+        families = fams_4m,
+        global_search = TRUE,
+        control = ctrl,
+        verbose = "silent"
+    )
+
+    expect_true(res$global_search)
+    expect_true(is_graph_valid(res$hyp_weight, res$trans_matrix))
+    expect_length(res$hyp_weight, 3L)
+    expect_identical(dim(res$trans_matrix), c(3L, 3L))
+    expect_named(res$hyp_weight, c("primary", "secondary", "other"))
+})
+
 test_that("graph_optimise with families checks graph dimensions", {
     # graph constraint with one node per hypothesis instead of per family
     expect_snapshot(error = TRUE, {

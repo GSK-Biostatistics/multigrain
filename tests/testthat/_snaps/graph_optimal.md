@@ -247,7 +247,7 @@
       <multigrain_graph_optimal>
       Optimal graph found (given user-defined constraints on graph and computational resources):
       
-      Hypothesis weights:
+      Family weights:
         primary secondary 
               1         0 
       
@@ -275,7 +275,7 @@
       
       Optimisation results:
       
-      Hypothesis weights:
+      Family weights:
         primary secondary 
               1         0 
       
