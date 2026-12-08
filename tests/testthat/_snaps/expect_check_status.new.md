@@ -1,0 +1,84 @@
+# expect_check_status derives `check` when not supplied
+
+    Code
+      expression
+    Output
+      check_vec_dummy(TRUE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy TRUE   it passed
+
+# expect_check_status accepts an explicit `check`
+
+    Code
+      expression
+    Output
+      check_vec_dummy(FALSE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy FALSE  it failed
+
+# expect_check_pass works
+
+    Code
+      expression
+    Output
+      check_vec_dummy(TRUE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy TRUE   it passed
+
+# expect_check_fail works
+
+    Code
+      expression
+    Output
+      check_vec_dummy(FALSE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy FALSE  it failed
+
+# expect_check_pass & _fail forward an explicit `check`
+
+    Code
+      expression
+    Output
+      check_vec_dummy(TRUE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy TRUE   it passed
+
+---
+
+    Code
+      expression
+    Output
+      check_vec_dummy(FALSE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy FALSE  it failed
+
