@@ -286,8 +286,12 @@ The columns after `gain` are the probabilities that each family is emptied, i.e.
 
 Hochberg, Y. (1988). A sharper Bonferroni procedure for multiple tests of significance. _Biometrika_, 75(4), 800–802.
 
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. _Scandinavian Journal of Statistics_, 6(2), 65–70.
+
 Hommel, G. (1988). A stagewise rejective multiple test procedure based on a modified Bonferroni test. _Biometrika_, 75(2), 383–386.
 
 Maurer, W. and Bretz, F. (2014). A note on testing families of hypotheses using graphical procedures. _Statistics in Medicine_, 33(30), 5340–5346.
+
+Maurer, W., Hothorn, L.A. and Lehmacher, W. (1995). Multiple comparisons in drug clinical trials and preclinical assays: a priori ordered hypotheses. In _Biometrie in der chemisch-pharmazeutischen Industrie_, Vol. 6, 3–18. Fischer Verlag, Stuttgart.
 
 Rabe, K. F., Martinez, F. J., Ferguson, G. T., et al. (2020). Triple inhaled therapy at two glucocorticoid doses in moderate-to-very-severe COPD. _New England Journal of Medicine_, 383(1), 35–48. <https://doi.org/10.1056/NEJMoa1916046>
