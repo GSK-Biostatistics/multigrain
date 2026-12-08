@@ -139,7 +139,7 @@ check_vec_complete_sum <- function(
         "trans_matrix"
     ),
     tolerance = sqrt(.Machine$double.eps),
-    row_num = NULL
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -154,7 +154,7 @@ check_vec_complete_sum <- function(
             tolerance = tolerance
         )
     )
-
+    # browser()
     vec_validation <- startsWith(arg_name, "hyp_")
 
     if (vec_validation) {
@@ -197,7 +197,7 @@ check_vec_incomplete_sum <- function(
         "trans_constraint",
         "trans_matrix"
     ),
-    row_num = NULL
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -224,7 +224,7 @@ check_vec_incomplete_sum <- function(
         )
 
         msg_fail <- glue::glue(
-            "Row {row_num}: {{.emph incomplete}} row with a the sum greater \\
+            "Row {row_num}: {{.emph incomplete}} row with a sum greater \\
             than or equal to {{.field {compare_to}}}."
         )
     }
@@ -250,7 +250,7 @@ check_vec_sum <- function(
         "trans_matrix"
     ),
     tolerance = sqrt(.Machine$double.eps),
-    row_num = NULL
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
