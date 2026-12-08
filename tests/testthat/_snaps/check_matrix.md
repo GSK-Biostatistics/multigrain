@@ -124,3 +124,31 @@
     Output
       [1] "All `trans_constraint` values are greater than or equal to 0."
 
+# check_matrix_complete_row_sum works
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "All `trans_constraint` rows sum up to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "At least one `trans_constraint` row does not sum up to 1."
+
+# check_matrix_complete_row_sum with tolerance
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "At least one `trans_constraint` row does not sum up to 1."
+
+---
+
+    Code
+      cli::format_inline(result$message)
+    Output
+      [1] "All `trans_constraint` rows sum up to 1."
+

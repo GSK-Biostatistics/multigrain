@@ -270,45 +270,33 @@ test_that("check_matrix_non_negative passes with NAs", {
 
 # check_matrix_complete_row_sum ---------------------------------------
 
-test_that("check_matrix_complete_row_sum passes", {
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, 0.5,
-            0.9, 0.1, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
+test_that("check_matrix_complete_row_sum works", {
+    expect_check_pass(
+        check_matrix_complete_row_sum(
+            matrix(
+                c(
+                    0, 0, 1,
+                    0.5, 0, 0.5,
+                    0.9, 0.1, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 
-    result <- check_matrix_complete_row_sum(mg)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg trans_constraint} rows sum up to {.field 1}."
-    )
-})
-
-test_that("check_matrix_complete_row_sum fails", {
-    mg <- matrix(
-        c(
-            0, 0, 1,
-            0.5, 0, 0.5,
-            0.9, 0.2, 0
-        ),
-        nrow = 3,
-        byrow = TRUE
-    )
-
-    result <- check_matrix_complete_row_sum(mg, arg_name = "trans_matrix")
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "At least one {.arg trans_matrix} row does not sum up to {.field 1}."
+    expect_check_fail(
+        check_matrix_complete_row_sum(
+            matrix(
+                c(
+                    0, 0, 1,
+                    0.5, 0, 0.5,
+                    0.9, 0.2, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 })
 
@@ -324,22 +312,15 @@ test_that("check_matrix_complete_row_sum with tolerance", {
     )
 
     # fails with the default tolerance
-    result <- check_matrix_complete_row_sum(mg, arg_name = "trans_matrix")
-
-    expect_s3_class(result, "tbl_df")
-    expect_false(result$passed)
-    expect_identical(
-        result$message,
-        "At least one {.arg trans_matrix} row does not sum up to {.field 1}."
+    expect_check_fail(
+        check_matrix_complete_row_sum(mg)
     )
 
     # passes with more permissive tolerance
-    result <- check_matrix_complete_row_sum(mg, tolerance = 0.0001)
-
-    expect_s3_class(result, "tbl_df")
-    expect_true(result$passed)
-    expect_identical(
-        result$message,
-        "All {.arg trans_constraint} rows sum up to {.field 1}."
+    expect_check_pass(
+        check_matrix_complete_row_sum(
+            mg,
+            tolerance = 0.0001
+        )
     )
 })
