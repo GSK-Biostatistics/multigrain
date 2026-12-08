@@ -53,7 +53,9 @@ get_diag_idx <- function(n) {
 #' # Custom significance level
 #' calc_ncp(power = c(0.8, 0.9), alpha = 0.01)
 calc_ncp <- function(power, alpha = 0.025) {
-    check_double(power)
+    check_numeric(power)
+    power <- safe_cast_to_double(power)
+
     rlang::check_number_decimal(alpha, min = 0, max = 1)
 
     rep(stats::qnorm(1 - alpha), length(power)) - stats::qnorm(1 - power)
@@ -85,119 +87,79 @@ t_stat_power <- function(npc, alpha = 0.025) {
 #'   where both the transition matrix rows are not constrained to sum-to-one,
 #'   for example in a fixed sequence. Defaults to `TRUE`.
 #' @param tolerance numeric >= 0. The tolerance when evaluating the sum-to-one
-#'   constraints of the hypothesis weights and transition matrix rows. The
-#'   default value is close to `1.5e-8` - i.e. `sqrt(.Machine$double.eps)` (the
-#'   standard R definition of  "practically equal", as used by
-#'   [base::all.equal()]).
+#'   and upper-bound constraints of the hypothesis weights and transition
+#'   matrix rows. The default value is close to `1.5e-8` - i.e.
+#'   `sqrt(.Machine$double.eps)` (the standard R definition of
+#'   "practically equal", as used by [base::all.equal()]).
+#' @param verbose An optional string controlling verbosity (`"detail"` >
+#'   `"info"` > `"silent"`). Verbosity can also be set at package level with the
+#'   `multigrain.verbosity` option (see [multigrain_verbosity()]):
+#'     * `"info"` (default): for this function it has the same effect as
+#'     `"silent"` (no information about the granular checks is printed).
+#'     * `"detail"`: will show detail information about individual checks.
+#'     * `"silent"`: no information about the granular checks is printed to the
+#'     console.
 #'
 #' @returns A logical value: `TRUE` if the graph is valid, otherwise `FALSE`.
-#' The function issues warnings if any of the validity checks fail.
+#' A message is issued for each validity check (indicating whether it passed or
+#' failed).
 #'
 #' @details
 #' The function performs the following checks to determine graph validity:
-#'   * `trans_matrix` is a square matrix.
-#'   * the length of `hyp_weight` matches the number of rows and columns in
-#'   `trans_matrix`.
-#'   * all diagonal elements of `trans_matrix` are 0.
+#'   * both `hyp_weight` and `trans_matrix` are complete (they do not contain
+#'   any missing values).
 #'   * all elements of `hyp_weight` and `trans_matrix` lie in the interval
 #'   \[0, 1\].
 #'   * the sum of `hyp_weight` equals 1.
+#'   * `trans_matrix` is a square matrix.
+#'   * the dimensions of `trans_matrix` match the length of `hyp_weight`.
+#'   * all diagonal elements of `trans_matrix` are 0.
 #'   * each row of `trans_matrix` sums to 1.
 #'
-#' If any of these conditions are not satisfied, the function returns `FALSE`
-#' and issues the corresponding warning message.
+#' If any of these conditions are not satisfied, the function returns `FALSE`.
 #'
 #' @export
+#'
 #' @examples
 #' hyp_weight <- c(0.4, 0.3, 0.3)
 #' trans_matrix <- matrix(
-#'                     c(0, 0.5, 0.5, 0.3, 0, 0.7, 0.6, 0.4, 0),
-#'                     nrow = 3,
-#'                     byrow = TRUE
-#'                 )
+#'     c(
+#'         0, 0.5, 0.5,
+#'         0.3, 0, 0.7,
+#'         0.6, 0.4, 0
+#'     ),
+#'     nrow = 3,
+#'     byrow = TRUE
+#' )
+#'
 #' is_graph_valid(hyp_weight, trans_matrix)
+#'
 is_graph_valid <- function(
     hyp_weight,
     trans_matrix,
     sum_to_one_constraint = TRUE,
-    tolerance = sqrt(.Machine$double.eps)
+    tolerance = sqrt(.Machine$double.eps),
+    verbose = multigrain_verbosity()
 ) {
-    check_logical(sum_to_one_constraint)
+    check_numeric(hyp_weight)
+    hyp_weight <- safe_cast_to_double(hyp_weight)
+
+    check_numeric_matrix(trans_matrix)
+    trans_matrix <- safe_cast_to_double(trans_matrix)
+
+    check_logical(sum_to_one_constraint, allow_na = FALSE)
     rlang::check_number_decimal(tolerance, min = 0)
 
-    # Check if the matrix is square
-    if (!is.matrix(trans_matrix)) {
-        warning(
-            "trans_matrix is not a matrix.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-    if (nrow(trans_matrix) != ncol(trans_matrix)) {
-        warning(
-            "`trans_matrix` is not a square matrix.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
+    mg <- multigrain_graph(
+        hyp_weight = hyp_weight,
+        trans_matrix = trans_matrix,
+        sum_to_one_constraint = sum_to_one_constraint,
+        tolerance = tolerance,
+        error_on_fail = FALSE,
+        verbose = verbose
+    )
 
-    # Check if the length of the weight vector matches the matrix dimensions
-    if (length(hyp_weight) != nrow(trans_matrix)) {
-        warning(
-            "Length of `hyp_weight` does not match the dimensions of `trans_matrix`.", # nolint
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    # Check if matrix diagonals are all 0
-    if (any(diag(trans_matrix) != 0)) {
-        warning(
-            "Diagonals of `trans_matrix` are not all zero.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    # Check if all elements of the weight vector are in [0, 1]
-    if (any(hyp_weight < 0 | hyp_weight > 1)) {
-        warning(
-            "`hyp_weight` contains elements outside the interval [0, 1].",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    # Check if all elements of the matrix are in [0, 1]
-    if (any(trans_matrix < 0 | trans_matrix > 1)) {
-        warning(
-            "`trans_matrix` contains elements outside the interval [0, 1].",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    s <- sum(hyp_weight)
-    if (is.na(s) || abs(s - 1) > tolerance) {
-        warning(
-            "`hyp_weight` does not sum to 1 within tolerance.",
-            call. = FALSE
-        )
-        return(FALSE)
-    }
-
-    if (sum_to_one_constraint) {
-        row_sums <- rowSums(trans_matrix)
-        if (anyNA(row_sums) || any(abs(row_sums - 1) > tolerance)) {
-            warning(
-                "One or more rows of `trans_matrix` do not sum to 1 within tolerance.", # nolint: line_length_linter
-                call. = FALSE
-            )
-            return(FALSE)
-        }
-    }
-
-    TRUE
+    is_valid_multigrain_graph(mg)
 }
 
 
@@ -264,7 +226,9 @@ normalise_sum <- function(
     target = 1,
     tolerance = sqrt(.Machine$double.eps)
 ) {
-    check_double(x)
+    check_numeric(x)
+    x <- safe_cast_to_double(x)
+
     rlang::check_dots_empty()
     check_integerish(fixed_idx)
     rlang::check_number_decimal(target)

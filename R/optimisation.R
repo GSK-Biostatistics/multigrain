@@ -40,7 +40,7 @@
 #'   various graph optimisation parameters. Created with [multigrain_control()].
 #' @param verbose An optional string controlling verbosity (`"detail"` >
 #'   `"info"` > `"silent"`). Verbosity can also be set at package level with the
-#'   `multigrain_verbosity` option (see [multigrain_verbosity()]):
+#'   `multigrain.verbosity` option (see [multigrain_verbosity()]):
 #'     * `"info"` (default): will only show milestones / informational messages
 #'     highlighting the progress of the optimisation at coarse-grained level.
 #'     * `"detail"`: will show milestones and information about fine-grained
@@ -118,7 +118,9 @@ graph_optimise <- function(
     control = multigrain_control(),
     verbose = multigrain_verbosity()
 ) {
-    check_double_matrix(pvals)
+    check_numeric_matrix(pvals)
+    pvals <- safe_cast_to_double(pvals)
+
     check_graph_constraint(graph_constraint)
     check_trial_success(trial_success)
     rlang::check_dots_empty()
@@ -136,6 +138,9 @@ graph_optimise <- function(
         rlang::check_string(verbose)
         verbose <- rlang::arg_match(verbose, values = verbosity_levels)
     }
+
+    # extract tolerance
+    tolerance <- graph_constraint_get_tolerance(graph_constraint)
 
     # Create objective functions
     if (trial_success$m != ncol(pvals)) {
@@ -237,8 +242,11 @@ graph_optimise <- function(
         hyp_weight = clean_graph$hyp_weight,
         trans_matrix = clean_graph$trans_matrix,
         alpha = alpha,
-        custom_power = list(trial_success = trial_success),
-        families = families
+        custom_power = list(
+            trial_success = trial_success
+        ),
+        families = families,
+        tolerance = tolerance
     )
 
     # Apply hypothesis names
@@ -351,7 +359,14 @@ graph_optimise <- function(
     best_raw <- ga_res@solution[1, ]
     sol <- param_to_solution(best_raw, graph_constraint, process = TRUE)
 
-    is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
+    sol_graph <- multigrain_graph(
+        hyp_weight = sol$hyp_weight,
+        trans_matrix = sol$trans_matrix,
+        tolerance = graph_constraint_get_tolerance(graph_constraint),
+        error_on_fail = FALSE
+    )
+
+    is_valid <- is_valid_multigrain_graph(sol_graph)
 
     ga_subset_power <- NULL
     ga_trial_success <- NULL
@@ -362,13 +377,17 @@ graph_optimise <- function(
                 "Evaluating trial success of globally optimised graph"
             )
         }
+
         ga_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_global samples
             hyp_weight = sol$hyp_weight,
             trans_matrix = sol$trans_matrix,
             alpha = alpha,
-            custom_power = list(trial_success = trial_success),
-            families = families
+            custom_power = list(
+                trial_success = trial_success
+            ),
+            families = families,
+            tolerance = graph_constraint_get_tolerance(graph_constraint)
         )
 
         rej_mat <- .reject_matrix(
@@ -475,7 +494,14 @@ graph_optimise <- function(
     )
     sol <- repair_graph(sol$hyp_weight, sol$trans_matrix, graph_constraint)
 
-    is_valid <- is_graph_valid(sol$hyp_weight, sol$trans_matrix)
+    sol_graph <- multigrain_graph(
+        hyp_weight = sol$hyp_weight,
+        trans_matrix = sol$trans_matrix,
+        tolerance = graph_constraint_get_tolerance(graph_constraint),
+        error_on_fail = FALSE
+    )
+
+    is_valid <- is_valid_multigrain_graph(sol_graph)
 
     local_subset_power <- NULL
     local_trial_success <- NULL
@@ -486,13 +512,17 @@ graph_optimise <- function(
                 "Evaluating trial success of locally optimised graph"
             )
         }
+
         local_subset_power <- calc_power_pvals(
             pvals_sampled, # calculated using nsim_local samples
             hyp_weight = sol$hyp_weight,
             trans_matrix = sol$trans_matrix,
             alpha = alpha,
-            custom_power = list(trial_success = trial_success),
-            families = families
+            custom_power = list(
+                trial_success = trial_success
+            ),
+            families = families,
+            tolerance = graph_constraint_get_tolerance(graph_constraint)
         )
 
         rej_mat <- .reject_matrix(

@@ -69,7 +69,7 @@
       gc$hyp_constraint <- "A"
     Condition
       Error in `graph_constraint()`:
-      ! `hyp_constraint` must be a double or `NA`, not the string "A".
+      ! `hyp_constraint` must be a numeric or `NA`, not the string "A".
 
 ---
 
@@ -116,7 +116,6 @@
     Condition
       Error in `graph_constraint()`:
       ! Values in the hypothesis weight constraint vector cannot be greater than 1.
-      i For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`.
 
 ---
 
@@ -150,7 +149,7 @@
       gc$trans_constraint <- "A"
     Condition
       Error in `graph_constraint()`:
-      ! `trans_constraint` must be a double matrix, not the string "A".
+      ! `trans_constraint` must be a numeric matrix, not the string "A".
 
 ---
 
@@ -202,7 +201,6 @@
     Condition
       Error in `graph_constraint()`:
       ! Some transition matrix values are greater than 1.
-      i For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`.
 
 ---
 

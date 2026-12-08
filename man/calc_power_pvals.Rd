@@ -13,6 +13,7 @@ calc_power_pvals(
   custom_power = NULL,
   sum_to_one_constraint = TRUE,
   families = NULL,
+  tolerance = sqrt(.Machine$double.eps),
   call = rlang::caller_env()
 )
 }
@@ -64,6 +65,12 @@ hypotheses are rejected (Maurer and Bretz, 2014). \code{graph_constraint} and
 \code{start_graph} have one node per family, while \code{pvals} and
 \code{trial_success} still refer to the individual hypotheses. If \code{NULL}
 (default), each node is a single hypothesis.}
+
+\item{tolerance}{numeric >= 0. The tolerance when evaluating the sum-to-one
+and upper-bound constraints of the hypothesis weights and transition
+matrix rows. The default value is close to \code{1.5e-8} - i.e.
+\code{sqrt(.Machine$double.eps)} (the standard R definition of
+"practically equal", as used by \code{\link[base:all.equal]{base::all.equal()}}).}
 
 \item{call}{The execution environment of a currently
 running function, e.g. \code{caller_env()}. The function will be

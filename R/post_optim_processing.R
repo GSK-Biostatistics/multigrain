@@ -225,7 +225,8 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
     constrained_idx,
     power_constraint,
     alpha = 0.025,
-    families = NULL
+    families = NULL,
+    tolerance = sqrt(.Machine$double.eps)
 ) {
     power_all <- calc_power_pvals(
         pvals,
@@ -233,7 +234,8 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
         trans_matrix = trans_matrix,
         alpha = alpha,
         custom_power = trial_success,
-        families = families
+        families = families,
+        tolerance = tolerance
     )
 
     violated <- .marginal_violated(
@@ -307,7 +309,8 @@ prune_hyp_weights <- function(
         trans_matrix = trans_matrix,
         alpha = alpha,
         custom_power = trial_success,
-        families = families
+        families = families,
+        tolerance = tolerance
     )
     power_best <- power_all$custom_power
 
@@ -346,7 +349,8 @@ prune_hyp_weights <- function(
             power_best = power_best,
             constrained_idx = constrained_idx,
             power_constraint = power_constraint,
-            families = families
+            families = families,
+            tolerance = tolerance
         )
 
         if (result$accepted) {
@@ -450,7 +454,8 @@ prune_edges <- function(
                 power_best = power_best,
                 constrained_idx = constrained_idx,
                 power_constraint = power_constraint,
-                families = families
+                families = families,
+                tolerance = tolerance
             )
 
             if (result$accepted) {

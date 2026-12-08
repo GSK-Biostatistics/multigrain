@@ -29,7 +29,7 @@ test_that("calc_power_pvals throws errors for incorrect graph structure", {
 
     expect_error(
         calc_power_pvals(pvals),
-        "`hyp_weight` must be a double, not absent."
+        "`hyp_weight` must be a numeric, not absent."
     )
 })
 
@@ -68,6 +68,28 @@ test_that("calc_power_pvals calculates power metrics", {
     )
     expect_length(result$local_power, 3)
     expect_type(result$exp_rejections, "double")
+})
+
+test_that("calc_power_pvals accepts an integer tolerance", {
+    pvals <- matrix(runif(30), nrow = 10)
+    hyp_weight <- c(0.5, 0.3, 0.2)
+    trans_matrix <- matrix(
+        c(
+            0, 0.5, 0.5,
+            0.5, 0, 0.5,
+            0.5, 0.5, 0
+        ),
+        ncol = 3
+    )
+
+    expect_no_error(
+        calc_power_pvals(
+            pvals,
+            hyp_weight,
+            trans_matrix,
+            tolerance = 0L
+        )
+    )
 })
 
 
@@ -290,17 +312,17 @@ test_that("calc_power_pvals validates input types", {
 
     expect_error(
         calc_power_pvals("not_a_matrix", hyp_weight, trans_matrix),
-        '`pvals` must be a double matrix, not the string "not_a_matrix"'
+        '`pvals` must be a numeric matrix, not the string "not_a_matrix"'
     )
 
     expect_error(
         calc_power_pvals(pvals, hyp_weight = "foo"),
-        '`hyp_weight` must be a double, not the string "foo"'
+        '`hyp_weight` must be a numeric, not the string "foo"'
     )
 
     expect_error(
         calc_power_pvals(pvals, hyp_weight, trans_matrix = "bar"),
-        '`trans_matrix` must be a double matrix, not the string "bar"'
+        '`trans_matrix` must be a numeric matrix, not the string "bar"'
     )
 
     expect_error(
@@ -316,6 +338,42 @@ test_that("calc_power_pvals validates input types", {
             sum_to_one_constraint = "yes"
         ),
         '`sum_to_one_constraint` must be a logical vector, not the string "yes"'
+    )
+})
+
+test_that("calc_power_pvals accepts integer hyp_weight or trans_matrix", {
+    pvals <- matrix(runif(30), nrow = 10)
+
+    expect_no_error(
+        calc_power_pvals(
+            pvals,
+            hyp_weight = c(1L, 0L, 0L),
+            trans_matrix = matrix(
+                c(
+                    0, 0, 1,
+                    1, 0, 0,
+                    1, 0, 0
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
+    )
+
+    expect_no_error(
+        calc_power_pvals(
+            pvals,
+            hyp_weight = c(1 / 3, 1 / 3, 1 / 3),
+            trans_matrix = matrix(
+                c(
+                    0L, 0L, 1L,
+                    1L, 0L, 0L,
+                    1L, 0L, 0L
+                ),
+                nrow = 3,
+                byrow = TRUE
+            )
+        )
     )
 })
 

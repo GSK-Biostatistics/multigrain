@@ -74,7 +74,10 @@ control_prepare <- function(
     call = rlang::caller_env()
 ) {
     check_control(ctrl, call = call)
-    check_double_matrix(pvals, call = call)
+
+    check_numeric_matrix(pvals, call = call)
+    pvals <- safe_cast_to_double(pvals)
+
     rlang::check_number_whole(num_nodes, min = 1, call = call)
     rlang::check_string(verbose, call = call)
 

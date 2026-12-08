@@ -8,7 +8,8 @@ is_graph_valid(
   hyp_weight,
   trans_matrix,
   sum_to_one_constraint = TRUE,
-  tolerance = sqrt(.Machine$double.eps)
+  tolerance = sqrt(.Machine$double.eps),
+  verbose = multigrain_verbosity()
 )
 }
 \arguments{
@@ -25,14 +26,26 @@ where both the transition matrix rows are not constrained to sum-to-one,
 for example in a fixed sequence. Defaults to \code{TRUE}.}
 
 \item{tolerance}{numeric >= 0. The tolerance when evaluating the sum-to-one
-constraints of the hypothesis weights and transition matrix rows. The
-default value is close to \code{1.5e-8} - i.e. \code{sqrt(.Machine$double.eps)} (the
-standard R definition of  "practically equal", as used by
-\code{\link[base:all.equal]{base::all.equal()}}).}
+and upper-bound constraints of the hypothesis weights and transition
+matrix rows. The default value is close to \code{1.5e-8} - i.e.
+\code{sqrt(.Machine$double.eps)} (the standard R definition of
+"practically equal", as used by \code{\link[base:all.equal]{base::all.equal()}}).}
+
+\item{verbose}{An optional string controlling verbosity (\code{"detail"} >
+\code{"info"} > \code{"silent"}). Verbosity can also be set at package level with the
+\code{multigrain.verbosity} option (see \code{\link[=multigrain_verbosity]{multigrain_verbosity()}}):
+\itemize{
+\item \code{"info"} (default): for this function it has the same effect as
+\code{"silent"} (no information about the granular checks is printed).
+\item \code{"detail"}: will show detail information about individual checks.
+\item \code{"silent"}: no information about the granular checks is printed to the
+console.
+}}
 }
 \value{
 A logical value: \code{TRUE} if the graph is valid, otherwise \code{FALSE}.
-The function issues warnings if any of the validity checks fail.
+A message is issued for each validity check (indicating whether it passed or
+failed).
 }
 \description{
 Check that a given weight vector and transition matrix satisfy several
@@ -46,25 +59,31 @@ row summing to 1.
 \details{
 The function performs the following checks to determine graph validity:
 \itemize{
-\item \code{trans_matrix} is a square matrix.
-\item the length of \code{hyp_weight} matches the number of rows and columns in
-\code{trans_matrix}.
-\item all diagonal elements of \code{trans_matrix} are 0.
+\item both \code{hyp_weight} and \code{trans_matrix} are complete (they do not contain
+any missing values).
 \item all elements of \code{hyp_weight} and \code{trans_matrix} lie in the interval
 [0, 1].
 \item the sum of \code{hyp_weight} equals 1.
+\item \code{trans_matrix} is a square matrix.
+\item the dimensions of \code{trans_matrix} match the length of \code{hyp_weight}.
+\item all diagonal elements of \code{trans_matrix} are 0.
 \item each row of \code{trans_matrix} sums to 1.
 }
 
-If any of these conditions are not satisfied, the function returns \code{FALSE}
-and issues the corresponding warning message.
+If any of these conditions are not satisfied, the function returns \code{FALSE}.
 }
 \examples{
 hyp_weight <- c(0.4, 0.3, 0.3)
 trans_matrix <- matrix(
-                    c(0, 0.5, 0.5, 0.3, 0, 0.7, 0.6, 0.4, 0),
-                    nrow = 3,
-                    byrow = TRUE
-                )
+    c(
+        0, 0.5, 0.5,
+        0.3, 0, 0.7,
+        0.6, 0.4, 0
+    ),
+    nrow = 3,
+    byrow = TRUE
+)
+
 is_graph_valid(hyp_weight, trans_matrix)
+
 }

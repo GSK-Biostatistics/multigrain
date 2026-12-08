@@ -47,6 +47,7 @@
 #' @param sum_to_one_constraint A logical value controlling whether to allow
 #'   graphs where transition matrix rows are not constrained to sum to one,
 #'   for example in a fixed sequence. Defaults to `TRUE`.
+#' @inheritParams is_graph_valid tolerance
 #' @inheritParams rlang::args_error_context call
 #'
 #' @returns A list containing:
@@ -147,11 +148,18 @@ calc_power_pvals <- function(
     custom_power = NULL,
     sum_to_one_constraint = TRUE,
     families = NULL,
+    tolerance = sqrt(.Machine$double.eps),
     call = rlang::caller_env()
 ) {
-    check_double_matrix(pvals)
-    check_double(hyp_weight)
-    check_double_matrix(trans_matrix)
+    check_numeric_matrix(pvals)
+    pvals <- safe_cast_to_double(pvals)
+
+    check_numeric(hyp_weight)
+    hyp_weight <- safe_cast_to_double(hyp_weight)
+
+    check_numeric_matrix(trans_matrix)
+    trans_matrix <- safe_cast_to_double(trans_matrix)
+
     rlang::check_dots_empty()
     rlang::check_number_decimal(alpha, min = 0)
     check_logical(sum_to_one_constraint)
@@ -166,26 +174,20 @@ calc_power_pvals <- function(
         )
     }
 
-    if (
-        !is_graph_valid(
-            hyp_weight = hyp_weight,
-            trans_matrix = trans_matrix,
-            sum_to_one_constraint = sum_to_one_constraint
-        )
-    ) {
-        cli::cli_abort(
-            "The supplied {.arg hyp_weight} and {.arg trans_matrix} do not \\
-            build a valid graph.",
-            call = call
-        )
-    }
+    mg <- multigrain_graph(
+        hyp_weight = hyp_weight,
+        trans_matrix = trans_matrix,
+        sum_to_one_constraint = sum_to_one_constraint,
+        tolerance = tolerance,
+        call = call
+    )
 
     custom_power <- .auto_name_custom_power(custom_power)
 
     rej_mat <- .reject_matrix(
         pvals = .prepare_pvals(pvals, families),
-        hyp_weight = hyp_weight,
-        trans_matrix = trans_matrix,
+        hyp_weight = mg$hyp_weight,
+        trans_matrix = mg$trans_matrix,
         alpha = alpha,
         families = families
     )

@@ -10,6 +10,10 @@
   `families`, `calc_power_pvals()` also returns `family_power`. See the new
   article "Families of hypotheses".
 
+## Changes
+
+* Renamed the `multigrain_verbosity`option to `multigrain.verbosity`. The retrieval function (`multigrain_verbosity()`) remains unchanged.
+
 ## Minor improvements and bug fixes
 
 * The global search in `graph_optimise()` now uses a "split-merge" mutation
@@ -18,7 +22,16 @@
   (the smaller gives its weight to the larger) or moves weight between two edges
   by a reflected Cauchy step. The default global search disables crossover
   (`pcrossover = 0`) and mutates every individual (`pmutation = 1`).
-
+* `calc_power_pvals()` now validates `hyp_weight` and `trans_matrix` with an
+  optional `tolerance` (similar to `is_graph_valid()`).
+* `is_graph_valid()` now prints a detailed, per-check breakdown of why a
+  graph is invalid (rather than a single warning), and errors (rather than
+  warning and returning `FALSE`) when `hyp_weight` is not numeric or
+  `trans_matrix` is not a numeric matrix.
+* `tolerance` is applied only to the upper-bound checks (`hyp_weight`/
+  `trans_matrix` values compared to `1`), not to the lower-bound checks
+  (values compared to `0`), since negative values are never valid and there
+  is no equivalent floating-point "expected equality" to be tolerant of.
 * The graphical shortcut used to score candidate graphs (in `graph_optimise()`,
   `calc_power_pvals()` and pruning) now pre-computes the local critical values
   for every intersection once per graph and looks them up in each simulated
@@ -28,6 +41,11 @@
   is no user-visible API change. The approach follows
   `graph_test_shortcut_fast()` in the graphicalMCP package (Xi and Brockmann,
   2024).
+* When `graph_constraint(..., diagnose = TRUE)` encounters an invalid
+  constraint, the resulting error message no longer includes the suggestion
+  to re-run with `diagnose = TRUE`, since that mode is already active.
+* Fixed a bug in `check_equal()` that was affecting equality checks with
+  tolerance for vectors of length > 1. (#64, @dragosmg)
 
 # multigrain 1.0.0
 
