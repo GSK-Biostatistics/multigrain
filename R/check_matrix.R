@@ -139,6 +139,17 @@ check_matrix_non_negative <- check_vec_non_negative
 
 # Matrix rows sums -------------------------------------------------------
 
+check_matrix_row_sum <- function(x) {
+    # * should pull the rows into separate vectors
+    # * validate each row with the corresponding sum validation function
+    # * aggregate results into a single statement / or two statements (one for complete and one for incomplete rows)
+    # * print offending rows
+
+    pull_rows(x)
+
+    browser()
+}
+
 check_matrix_complete_row_sum <- function(
     x,
     arg_name = c("trans_constraint", "trans_matrix"),
