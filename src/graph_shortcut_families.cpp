@@ -233,12 +233,15 @@ static void check_families_inputs(const int            m,
   }
 }
 
-// Precomputes each family's as-supplied member order once per kernel call
-// (not per trial).
-static std::vector<std::vector<int>> build_family_sequence(const List& sequence,
-                                                            const int   M) {
+// Precomputes each fixed-sequence family's as-supplied member order once per
+// kernel call (not per trial).
+static std::vector<std::vector<int>> build_family_sequence(
+    const List&          sequence,
+    const IntegerVector& test,
+    const int            M) {
   std::vector<std::vector<int>> out(M);
   for (int f = 0; f < M; ++f) {
+    if (test[f] != FIXED_SEQUENCE) continue;
     IntegerVector seq_f = sequence[f];
     out[f].assign(seq_f.begin(), seq_f.end());
   }
@@ -301,7 +304,8 @@ LogicalMatrix graph_shortcut_families(const NumericMatrix& pvals,
     init_a[i] = w[i] * alpha;
   }
 
-  std::vector<std::vector<int>> family_sequence = build_family_sequence(sequence, M);
+  std::vector<std::vector<int>> family_sequence =
+      build_family_sequence(sequence, test, M);
 
   FamiliesScratch s(m, M);
 
@@ -403,7 +407,8 @@ LogicalMatrix graph_shortcut_families_parallel(const NumericMatrix& pvals,
   // Read-only copies shared across threads
   std::vector<int> family_vec(family.begin(), family.end());
   std::vector<int> test_vec(test.begin(), test.end());
-  std::vector<std::vector<int>> family_sequence = build_family_sequence(sequence, M);
+  std::vector<std::vector<int>> family_sequence =
+      build_family_sequence(sequence, test, M);
   std::vector<double> G_vec(G.begin(), G.end());
   std::vector<double> init_a(M);
   for (int i = 0; i < M; ++i) {
