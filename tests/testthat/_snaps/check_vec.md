@@ -1,7 +1,7 @@
 # check_vec_complete works
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete(c(0, 0, 0))
     Code
@@ -15,7 +15,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete(c(0, 0, 0, NA))
     Code
@@ -29,7 +29,7 @@
 # check_vec_upper_bound works
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_upper_bound(c(0, 0, 0))
     Code
@@ -43,7 +43,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_upper_bound(c(0, 0, 1.1))
     Code
@@ -57,7 +57,7 @@
 # check_vec_upper_bound with NAs
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_upper_bound(c(0, 0, 0, NA))
     Code
@@ -71,7 +71,7 @@
 # check_vec_upper_bound with tolerance
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_upper_bound(c(0, 0, 1.0001))
     Code
@@ -85,7 +85,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_upper_bound(c(0, 0, 1.0001), tolerance = 0.001)
     Code
@@ -99,7 +99,7 @@
 # check_vec_non_negative works
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_non_negative(c(0, 0, 0), arg_name = "hyp_weight")
     Code
@@ -113,7 +113,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_non_negative(c(0, 0, -0.1))
     Code
@@ -127,7 +127,7 @@
 # check_vec_non_negative with NAs
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_non_negative(c(0, 0, 0, NA), arg_name = "hyp_weight")
     Code
@@ -141,7 +141,7 @@
 # check_vec_complete_sum works
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1))
     Code
@@ -155,7 +155,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0))
     Code
@@ -169,7 +169,7 @@
 # check_vec_complete_sum with tolerance
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
     Code
@@ -183,7 +183,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
     Code
@@ -197,7 +197,7 @@
 # check_vec_complete_sum with a matrix row
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
@@ -211,7 +211,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
     Code
@@ -225,7 +225,7 @@
 # check_vec_incomplete_sum works
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
     Code
@@ -239,7 +239,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
     Code
@@ -253,7 +253,7 @@
 # check_vec_incomplete_sum with a matrix row
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
@@ -267,7 +267,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
     Code
@@ -281,7 +281,7 @@
 # vec_sum dispatches to the correct function
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1))
     Code
@@ -295,7 +295,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, 0))
     Code
@@ -309,7 +309,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
     Code
@@ -323,7 +323,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
     Code
@@ -337,7 +337,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
     Code
@@ -351,7 +351,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
     Code
@@ -365,7 +365,7 @@
 # vec_sum with matrix row
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
@@ -379,7 +379,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
     Code
@@ -393,7 +393,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
@@ -407,7 +407,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04, 
           arg_name = "trans_matrix")
@@ -422,7 +422,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
@@ -436,7 +436,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
     Code

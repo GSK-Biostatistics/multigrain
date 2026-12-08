@@ -1,7 +1,7 @@
 # check_matrix_square() works
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_square(matrix(0, nrow = 3, ncol = 3))
     Code
@@ -15,7 +15,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_square(matrix(0, nrow = 3, ncol = 2))
     Code
@@ -29,7 +29,7 @@
 # check_matrix_square() handles a single row or column
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_square(matrix(0, nrow = 1, ncol = 1))
     Code
@@ -43,7 +43,7 @@
 # check_matrix_diagonal() works 
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_diagonal(matrix(0, nrow = 3, ncol = 3))
     Code
@@ -57,7 +57,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_diagonal(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0, 
           0.1), nrow = 3, byrow = TRUE), arg_name = "trans_matrix")
@@ -72,7 +72,7 @@
 # check_matrix_diagonal() with NAs on the diagonal fails
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_diagonal(matrix(c(0, 0, 0, 0, 0, 0, 0, 0, NA), nrow = 3, 
           byrow = TRUE))
@@ -87,7 +87,7 @@
 # check_matrix_dims works
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_dims(mg, m = 3, arg_name = "trans_matrix")
     Code
@@ -101,7 +101,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_dims(mg, m = 4, arg_name = "trans_matrix")
     Code
@@ -115,7 +115,7 @@
 # check_matrix_complete works
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_complete(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 
           0), nrow = 3, byrow = TRUE))
@@ -130,7 +130,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_complete(matrix(c(0, NA, 1, 0.5, 0, 0.5, 0.9, 0.1, 
           0), nrow = 3, byrow = TRUE))
@@ -145,7 +145,7 @@
 # check_matrix_upper_bound works
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
@@ -160,7 +160,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_upper_bound(matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
@@ -175,7 +175,7 @@
 # check_matrix_upper_bound passes with NAs
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 0.1, 
           0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
@@ -190,7 +190,7 @@
 # check_matrix_upper_bound with tolerance
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_upper_bound(mg, arg_name = "trans_constraint")
     Code
@@ -204,7 +204,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_upper_bound(mg, tolerance = 1e-04, arg_name = "trans_constraint")
     Code
@@ -218,7 +218,7 @@
 # check_matrix_non_negative works
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
@@ -233,7 +233,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_non_negative(matrix(c(0, -0.1, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
@@ -248,7 +248,7 @@
 # check_matrix_non_negative passes with NAs
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
@@ -263,7 +263,7 @@
 # check_matrix_row_sum works with complete rows
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 
           0), nrow = 3, byrow = TRUE))
@@ -281,7 +281,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.2, 
           0), nrow = 3, byrow = TRUE))
@@ -299,7 +299,7 @@
 # check_matrix_row_sum with tolerance
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(mg)
     Code
@@ -316,7 +316,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(mg, tolerance = 1e-04)
     Code
@@ -333,7 +333,7 @@
 # check_matrix_row_sum works with incomplete rows
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(matrix(c(0, NA, NA, 0.3, 0.5, 0, 0.4, NA, 
           0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
@@ -352,7 +352,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(matrix(c(0, NA, NA, 1, 0.5, 0, 0.4, NA, 
           0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
@@ -371,7 +371,7 @@
 # check_matrix_row_sum with a mix of complete and incomplete rows
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(mg)
     Code
@@ -390,7 +390,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(mg, tolerance = 1e-04)
     Code
@@ -409,7 +409,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_matrix_row_sum(matrix(c(0, 0, 0.8, NA, NA, 0, 0, 0.4, 0.1, 
           0.5, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 1, 0, 0, NA, NA, 0), 

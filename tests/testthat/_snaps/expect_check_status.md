@@ -1,7 +1,7 @@
 # expect_check_status derives `check` when not supplied
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_dummy(TRUE)
     Code
@@ -15,7 +15,7 @@
 # expect_check_status accepts an explicit `check`
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_dummy(FALSE)
     Code
@@ -29,7 +29,7 @@
 # expect_check_pass works
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_dummy(TRUE)
     Code
@@ -43,7 +43,7 @@
 # expect_check_fail works
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_dummy(FALSE)
     Code
@@ -57,7 +57,7 @@
 # expect_check_pass & _fail forward an explicit `check`
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_dummy(TRUE)
     Code
@@ -71,7 +71,7 @@
 ---
 
     Code
-      expression
+      expr_to_print
     Output
       check_vec_dummy(FALSE)
     Code
