@@ -19,6 +19,8 @@
 
 ## Minor improvements and bug fixes
 
+* Fixed a bug where passing `names = "auto"` explicitly to
+  `graph_constraint_free()` or `graph_constraint()` failed with a length error.
 * The global search in `graph_optimise()` now uses a "split-merge" mutation
   instead of the per-parameter truncated Cauchy mutation. Each mutation works
   on one decoded weight vector or transition row: it either merges two edges

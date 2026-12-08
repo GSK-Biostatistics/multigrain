@@ -160,6 +160,10 @@ graph_optimise <- function(
             num_nodes = graph_constraint_get_m(graph_constraint)
         )
         num_nodes <- length(families$members)
+        graph_constraint <- .resolve_family_constraint_names(
+            graph_constraint,
+            families
+        )
     } else {
         gc_m <- graph_constraint_get_m(graph_constraint)
         if (gc_m != ncol(pvals)) {
@@ -299,6 +303,40 @@ graph_optimise <- function(
         ,
         drop = FALSE
     ]
+}
+
+.resolve_family_constraint_names <- function(
+    graph_constraint,
+    families,
+    call = rlang::caller_env()
+) {
+    fam_names <- names(families$members)
+    gc_names <- graph_constraint_get_names(graph_constraint)
+
+    if (isTRUE(attr(graph_constraint, "auto_names"))) {
+        names(graph_constraint$hyp_constraint) <- fam_names
+        dimnames(graph_constraint$trans_constraint) <- list(
+            fam_names,
+            fam_names
+        )
+        return(graph_constraint)
+    }
+
+    if (!identical(gc_names, fam_names)) {
+        cli::cli_abort(
+            c(
+                "Node names in {.arg graph_constraint} do not match the \\
+                family names in {.arg families}.",
+                i = "{.arg graph_constraint} names: {.val {gc_names}}.",
+                i = "{.arg families} names: {.val {fam_names}}.",
+                i = "Omit {.arg names} in {.fn graph_constraint} to adopt \\
+                family names automatically."
+            ),
+            call = call
+        )
+    }
+
+    graph_constraint
 }
 
 

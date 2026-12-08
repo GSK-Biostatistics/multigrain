@@ -992,6 +992,78 @@ test_that("graph_optimise with families: end to end", {
     expect_identical(result_again$power, result$power)
 })
 
+test_that("graph_optimise with families adopts or validates node names", {
+    ctrl <- multigrain_control() |>
+        control_local(maxeval = 50)
+    pvals_fam <- pvals_4m[1:1e3, ]
+
+    # (a) graph_constraint_free() auto-adopts family names
+    res_free <- graph_optimise(
+        pvals = pvals_fam,
+        graph_constraint = graph_constraint_free(3),
+        trial_success = conjunctive_4m_power,
+        families = fams_4m,
+        global_search = FALSE,
+        control = ctrl,
+        verbose = "silent"
+    )
+    expect_named(res_free$hyp_weight, c("primary", "secondary", "other"))
+    expect_identical(
+        dimnames(res_free$trans_matrix),
+        list(
+            c("primary", "secondary", "other"),
+            c("primary", "secondary", "other")
+        )
+    )
+    expect_identical(
+        graph_constraint_get_names(res_free$constraints),
+        c("primary", "secondary", "other")
+    )
+
+    # (b) graph_constraint() without names auto-adopts family names
+    gc_auto <- graph_constraint(hyp_constraint = c(1, 0, 0))
+    res_auto <- graph_optimise(
+        pvals = pvals_fam,
+        graph_constraint = gc_auto,
+        trial_success = conjunctive_4m_power,
+        families = fams_4m,
+        global_search = FALSE,
+        control = ctrl,
+        verbose = "silent"
+    )
+    expect_named(res_auto$hyp_weight, c("primary", "secondary", "other"))
+
+    # (c) matching explicit names succeed
+    res_match <- graph_optimise(
+        pvals = pvals_fam,
+        graph_constraint = gc_fams,
+        trial_success = conjunctive_4m_power,
+        families = fams_4m,
+        global_search = FALSE,
+        control = ctrl,
+        verbose = "silent"
+    )
+    expect_named(res_match$hyp_weight, c("primary", "secondary", "other"))
+
+    # (d) mismatched explicit names error
+    gc_wrong <- graph_constraint(
+        hyp_constraint = c(1, 0, 0),
+        names = c("A", "B", "C")
+    )
+    expect_error(
+        graph_optimise(
+            pvals = pvals_fam,
+            graph_constraint = gc_wrong,
+            trial_success = conjunctive_4m_power,
+            families = fams_4m,
+            global_search = FALSE,
+            control = ctrl,
+            verbose = "silent"
+        ),
+        "do not match the family names"
+    )
+})
+
 test_that("graph_optimise with families checks graph dimensions", {
     # graph constraint with one node per hypothesis instead of per family
     expect_snapshot(error = TRUE, {
