@@ -91,7 +91,6 @@ check_matrix_diagonal <- function(
         "All values on the {{.arg {arg_name}}} diagonal are {{.field 0}}."
     )
 
-    # TODO use cli::col_blue instead of .field
     msg_fail <- glue::glue(
         "Some values on the {{.arg {arg_name}}} diagonal are not {{.field 0}}."
     )
