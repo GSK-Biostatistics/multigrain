@@ -1,11 +1,11 @@
-# expect_validation_status derives `check` when not supplied
+# expect_check_status derives `check` when not supplied
 
     Code
       cli::format_inline(result$message)
     Output
       [1] "it passed"
 
-# expect_validation_status accepts an explicit `check`
+# expect_check_status accepts an explicit `check`
 
     Code
       cli::format_inline(result$message)

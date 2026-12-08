@@ -3,14 +3,14 @@
 #' A family of validators for a numeric vector (e.g. `hyp_constraint` or
 #' `hyp_weight`), each returning a 1-row `check_result_tibble()` with a
 #' `passed` flag and a `cli`-formatted message:
-#'   * `validate_vec_complete()`: checks the vector has no missing values.
-#'   * `validate_vec_upper_bound()`: checks no value exceeds
+#'   * `check_vec_complete()`: checks the vector has no missing values.
+#'   * `check_vec_upper_bound()`: checks no value exceeds
 #'   `upper_bound_value`, within `tolerance`.
-#'   * `validate_vec_non_negative()`: checks all values are greater than or
+#'   * `check_vec_non_negative()`: checks all values are greater than or
 #'   equal to `0`.
-#'   * `validate_vec_complete_sum()`: checks the sum of a complete vector is
+#'   * `check_vec_complete_sum()`: checks the sum of a complete vector is
 #'   equal to `compare_to`, within `tolerance`.
-#'   * `validate_vec_incomplete_sum()`: checks the sum of an incomplete vector
+#'   * `check_vec_incomplete_sum()`: checks the sum of an incomplete vector
 #'   is strictly less than `compare_to` (no tolerance).
 #'
 #' @param x A numeric vector.
@@ -18,13 +18,13 @@
 #'   returned message.
 #'
 #' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
-#' @name validate_vec
+#' @name check_vec
 #' @noRd
 NULL
 
 # Complete vector --------------------------------------------------------
 
-validate_vec_complete <- function(
+check_vec_complete <- function(
     x,
     arg_name = c("hyp_constraint", "hyp_weight")
 ) {
@@ -50,7 +50,7 @@ validate_vec_complete <- function(
 
 # Values not greater than an upper bound ---------------------------------
 
-validate_vec_upper_bound <- function(
+check_vec_upper_bound <- function(
     x,
     upper_bound_value = 1,
     arg_name = c(
@@ -66,7 +66,7 @@ validate_vec_upper_bound <- function(
     # `tolerance` only applies to the upper bound (e.g. comparisons to 1):
     # values a hair above the upper bound are floating-point noise around an
     # expected equality. The lower bound (>= 0, see
-    # `validate_vec_non_negative()`) is a hard constraint with no equivalent
+    # `check_vec_non_negative()`) is a hard constraint with no equivalent
     # "expected equality" to be tolerant of, so negative values are never
     # accepted regardless of tolerance.
     failed <- any(x - upper_bound_value > tolerance, na.rm = TRUE)
@@ -94,7 +94,7 @@ validate_vec_upper_bound <- function(
 
 # Values are not negative ------------------------------------------------
 
-validate_vec_non_negative <- function(
+check_vec_non_negative <- function(
     x,
     arg_name = c(
         "hyp_constraint",
@@ -129,7 +129,7 @@ validate_vec_non_negative <- function(
 
 # Validate the sum of a complete vector ----------------------------------
 
-validate_vec_complete_sum <- function(
+check_vec_complete_sum <- function(
     x,
     compare_to = 1,
     arg_name = c("hyp_constraint", "hyp_weight"),
@@ -168,7 +168,7 @@ validate_vec_complete_sum <- function(
 
 
 # Validate the sum of an incomplete vector -------------------------------
-validate_vec_incomplete_sum <- function(
+check_vec_incomplete_sum <- function(
     x,
     compare_to = 1,
     arg_name = c("hyp_constraint", "hyp_weight")
@@ -194,4 +194,32 @@ validate_vec_incomplete_sum <- function(
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
+}
+
+vec_is_complete <- function(x) {
+    !anyNA(x)
+}
+
+check_vec_sum <- function(
+    x,
+    compare_to = 1,
+    arg_name = c("hyp_constraint", "hyp_weight"),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    if (vec_is_complete(x)) {
+        check_vec_complete_sum(
+            x = x,
+            compare_to = compare_to,
+            arg_name = arg_name,
+            tolerance = tolerance
+        )
+    } else {
+        check_vec_incomplete_sum(
+            x = x,
+            compare_to = compare_to,
+            arg_name = arg_name
+        )
+    }
 }
