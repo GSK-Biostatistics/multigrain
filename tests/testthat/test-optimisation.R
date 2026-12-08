@@ -1013,3 +1013,29 @@ test_that("graph_optimise with families checks graph dimensions", {
         )
     })
 })
+
+test_that("graph_optimise rejects NA, NaN, Inf, and out-of-range pvals", {
+    for (bad in list(NA_real_, NaN, -0.1, 1.5, Inf)) {
+        p <- pvals_4m[1:10, ]
+        p[1, 1] <- bad
+        expect_error(
+            graph_optimise(
+                pvals = p,
+                graph_constraint = graph_constraint_free(4),
+                trial_success = conjunctive_4m_power,
+                verbose = "silent"
+            ),
+            "must contain values between 0 and 1"
+        )
+        expect_error(
+            graph_optimise(
+                pvals = p,
+                graph_constraint = gc_fams,
+                trial_success = conjunctive_4m_power,
+                families = fams_4m,
+                verbose = "silent"
+            ),
+            "must contain values between 0 and 1"
+        )
+    }
+})

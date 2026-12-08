@@ -609,3 +609,28 @@ test_that("calc_power_pvals checks families dimensions", {
         )
     })
 })
+
+test_that("calc_power_pvals rejects NA, NaN, Inf, and out-of-range pvals", {
+    fams <- family_spec(list(1:2, 3), test = c("hommel", "hommel"))
+    w3 <- c(0.5, 0.5, 0)
+    G3 <- matrix(c(0, 0.5, 0.5, 0.5, 0, 0.5, 0.5, 0.5, 0), nrow = 3)
+    w2 <- c(1, 0)
+    G2 <- matrix(c(0, 1, 1, 0), nrow = 2)
+
+    for (bad in list(NA_real_, NaN, -0.1, 1.5, Inf)) {
+        p <- matrix(c(bad, 0.001, 0.5), nrow = 1)
+        expect_error(
+            calc_power_pvals(p, hyp_weight = w3, trans_matrix = G3),
+            "must contain values between 0 and 1"
+        )
+        expect_error(
+            calc_power_pvals(
+                p,
+                hyp_weight = w2,
+                trans_matrix = G2,
+                families = fams
+            ),
+            "must contain values between 0 and 1"
+        )
+    }
+})

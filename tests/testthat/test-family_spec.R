@@ -93,6 +93,10 @@ test_that("family_spec() validates `members`", {
     expect_snapshot(error = TRUE, {
         family_spec(list(a = 1, a = 2)) # nolint: duplicate_argument_linter.
     })
+    expect_error(
+        family_spec(list(1, Inf)),
+        "must be positive whole numbers"
+    )
 })
 
 test_that("family_spec() validates `test`", {

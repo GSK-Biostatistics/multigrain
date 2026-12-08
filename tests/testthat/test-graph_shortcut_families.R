@@ -20,6 +20,18 @@ test_that("adjust_pvals_families validates family and test codes", {
         adjust_pvals_families(pvals, family = c(0L, 0L, 1L), test = c(0L, 4L)),
         "test must take values"
     )
+    for (bad in list(NA_real_, NaN)) {
+        p_bad <- pvals
+        p_bad[1, 1] <- bad
+        expect_error(
+            adjust_pvals_families(
+                p_bad,
+                family = c(0L, 0L, 1L),
+                test = c(0L, 0L)
+            ),
+            "must not contain NA or NaN"
+        )
+    }
 })
 
 test_that("graph_shortcut_families validates its inputs", {
