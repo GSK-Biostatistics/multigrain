@@ -126,22 +126,7 @@ family_spec <- function(members, ..., test = "hommel") {
     check_character(test)
 
     num_fam <- length(members)
-
-    if (!length(test) %in% c(1L, num_fam)) {
-        cli::cli_abort(
-            "{.arg test} must have length 1 or {num_fam} (one per family), \\
-            not {length(test)}."
-        )
-    }
-    test <- vapply(
-        rep_len(test, num_fam),
-        rlang::arg_match0,
-        character(1),
-        values = family_tests,
-        arg_nm = "test",
-        error_call = rlang::current_env(),
-        USE.NAMES = FALSE
-    )
+    test <- match_family_tests(test, members)
 
     fam_names <- names(members) %||% build_family_names(num_fam)
     fam_sequence <- lapply(members, as.integer)
@@ -233,6 +218,65 @@ check_family_members <- function(members, call = rlang::caller_env()) {
     }
 
     invisible(NULL)
+}
+
+match_family_tests <- function(test, members, call = rlang::caller_env()) {
+    num_fam <- length(members)
+    test_names <- names(test)
+
+    if (!is.null(test_names)) {
+        member_names <- names(members)
+        if (is.null(member_names)) {
+            cli::cli_abort(
+                "{.arg test} can only be named when {.arg members} is named.",
+                call = call
+            )
+        }
+        if (anyNA(test_names) || any(test_names == "")) {
+            cli::cli_abort(
+                "{.arg test} must be fully named or not named at all.",
+                call = call
+            )
+        }
+        if (anyDuplicated(test_names) > 0L) {
+            cli::cli_abort(
+                "Names of {.arg test} must be unique.",
+                call = call
+            )
+        }
+        if (length(test) != num_fam || !setequal(test_names, member_names)) {
+            missing_fams <- setdiff(member_names, test_names)
+            unknown_fams <- setdiff(test_names, member_names)
+            bullets <- c(
+                "Names of {.arg test} must match the family names in \\
+                {.arg members}.",
+                if (length(missing_fams) > 0L) {
+                    c(x = "Missing: {.val {missing_fams}}.")
+                },
+                if (length(unknown_fams) > 0L) {
+                    c(x = "Unknown: {.val {unknown_fams}}.")
+                }
+            )
+            cli::cli_abort(bullets, call = call)
+        }
+        test <- unname(test[member_names])
+    } else if (!length(test) %in% c(1L, num_fam)) {
+        cli::cli_abort(
+            "{.arg test} must have length 1 or {num_fam} (one per family), \\
+            not {length(test)}.",
+            call = call
+        )
+    }
+
+    vapply(
+        rep_len(test, num_fam),
+        rlang::arg_match0,
+        character(1),
+        values = family_tests,
+        arg_nm = "test",
+        error_call = call,
+        USE.NAMES = FALSE
+    )
 }
 
 is_family_spec <- function(x) {
