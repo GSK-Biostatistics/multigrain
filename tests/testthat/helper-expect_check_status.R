@@ -27,7 +27,7 @@ expect_check_status <- function(expr, status, check = NULL) {
     )
 }
 
-expect_validation_pass <- function(expr, check = NULL) {
+expect_check_pass <- function(expr, check = NULL) {
     expect_check_status(
         expr = {{ expr }},
         status = TRUE,
@@ -35,7 +35,7 @@ expect_validation_pass <- function(expr, check = NULL) {
     )
 }
 
-expect_validation_fail <- function(expr, check = NULL) {
+expect_check_fail <- function(expr, check = NULL) {
     expect_check_status(
         expr = {{ expr }},
         status = FALSE,

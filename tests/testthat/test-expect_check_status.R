@@ -67,43 +67,43 @@ test_that("expect_check_status complains", {
 })
 
 
-# expect_validation_pass / expect_validation_fail -------------------------
+# expect_check_pass / expect_check_fail -------------------------
 
-test_that("expect_validation_pass works", {
+test_that("expect_check_pass works", {
     # expects a passing result
-    expect_validation_pass(
+    expect_check_pass(
         check_vec_dummy(TRUE)
     )
 
     # fails on a failing result
     expect_error(
-        expect_validation_pass(
+        expect_check_pass(
             check_vec_dummy(FALSE)
         )
     )
 })
 
-test_that("expect_validation_fail works", {
+test_that("expect_check_fail works", {
     # expects a failing result
-    expect_validation_fail(
+    expect_check_fail(
         check_vec_dummy(FALSE)
     )
 
     # fails on a passing result
     expect_error(
-        expect_validation_fail(
+        expect_check_fail(
             check_vec_dummy(TRUE)
         )
     )
 })
 
-test_that("expect_validation_pass & _fail forward an explicit `check`", {
-    expect_validation_pass(
+test_that("expect_check_pass & _fail forward an explicit `check`", {
+    expect_check_pass(
         check_vec_dummy(TRUE),
         check = "vec_dummy"
     )
 
-    expect_validation_fail(
+    expect_check_fail(
         check_vec_dummy(FALSE),
         check = "vec_dummy"
     )
