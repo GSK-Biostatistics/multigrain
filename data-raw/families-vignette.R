@@ -66,7 +66,14 @@ fams <- family_spec(
         lung_low = 9:10,
         sec_low = 11:12
     ),
-    test = c("hommel", "hommel", "hochberg", "hommel", "hommel", "hochberg")
+    test = c(
+        exac_high = "hommel",
+        lung_high = "hommel",
+        sec_high = "hochberg",
+        exac_low = "hommel",
+        lung_low = "hommel",
+        sec_low = "hochberg"
+    )
 )
 
 # All initial weight on the high-dose exacerbation family; NA = free edge
@@ -83,8 +90,7 @@ fam_constraint <- graph_constraint(
         ),
         nrow = 6,
         byrow = TRUE
-    ),
-    names = names(fams$members)
+    )
 )
 
 gain <- trial_success(

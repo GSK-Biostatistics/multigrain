@@ -36,7 +36,7 @@ Multiplicity strategies are often drawn as boxes of hypotheses rather than singl
 - the hypotheses in a family are tested at the family's local significance level, with a procedure such as Hommel's, Hochberg's or Holm's, or one at a time in a fixed sequence;
 - a family passes its significance level on along the graph only when **every** hypothesis in it is rejected.
 
-The procedure strongly controls the family-wise error rate, provided the procedure used within each family controls its own error rate at the family's level (see [Things to know](#things-to-know)).
+The procedure strongly controls the family-wise error rate, provided the test used within each family strongly controls its own error rate at the family's local level and is $\alpha$-consistent. $\alpha$-consistency means that any hypothesis rejected at a lower local level is also rejected at any higher level. All four supported within-family tests satisfy this property, with Hommel and Hochberg additionally requiring positive dependence within the family (see [Things to know](#things-to-know)).
 
 `graph_optimise()` can optimise such a graph. The nodes of the graph are the families, so the weights and the transition matrix it optimises are those between families. You describe the families with `family_spec()` and pass the result as the `families` argument.
 
@@ -109,7 +109,7 @@ pvals <- simulate_pvalues(
 
 ## Families
 
-`family_spec()` lists the hypotheses (columns of `pvals`) in each family and the test used within each family. The names become the names of the graph's nodes.
+`family_spec()` lists the hypotheses (columns of `pvals`) in each family and the test used within each family; when `test` is named, its entries are matched by family name. When you pass `families` to `graph_optimise()` without specifying explicit `names` in `graph_constraint()`, the graph's nodes automatically adopt these family names.
 
 ```{r}
 #| label: families-spec
@@ -122,7 +122,14 @@ fams <- family_spec(
         lung_low = 9:10,
         sec_low = 11:12
     ),
-    test = c("hommel", "hommel", "hochberg", "hommel", "hommel", "hochberg")
+    test = c(
+        exac_high = "hommel",
+        lung_high = "hommel",
+        sec_high = "hochberg",
+        exac_low = "hommel",
+        lung_low = "hommel",
+        sec_low = "hochberg"
+    )
 )
 
 fams
@@ -197,8 +204,7 @@ fam_constraint <- graph_constraint(
         ),
         nrow = 6,
         byrow = TRUE
-    ),
-    names = fam_names
+    )
 )
 
 plot(fam_constraint)
@@ -274,6 +280,81 @@ rbind(
 
 The columns after `gain` are the probabilities that each family is emptied, i.e. passes its $\alpha$ on.
 
+## Testing a family in a fixed sequence
+
+Instead of Hochberg's procedure, a family can be tested in a fixed sequence (`test = "fixed-sequence"`), where the testing order is given by the order of hypotheses in `members`. For `sec_high` (H5 = time to first exacerbation, H6 = SGRQ), a team might rank SGRQ first because patient-reported symptom relief is clinically prioritised for labelling ahead of time to first exacerbation:
+
+```{r}
+#| label: families-fixed-seq-spec
+fams_fs_65 <- family_spec(
+    list(
+        exac_high = 1:2,
+        lung_high = 3:4,
+        sec_high = c(6, 5),
+        exac_low = 7:8,
+        lung_low = 9:10,
+        sec_low = 11:12
+    ),
+    test = c(
+        exac_high = "hommel",
+        lung_high = "hommel",
+        sec_high = "fixed-sequence",
+        exac_low = "hommel",
+        lung_low = "hommel",
+        sec_low = "hochberg"
+    )
+)
+
+fams_fs_65
+```
+
+Evaluating the same optimised graph on `pvals_new` with `calc_power_pvals()` compares Hochberg against both fixed-sequence orders for `sec_high` without re-optimising:
+
+```{r}
+#| label: families-fixed-seq-compare
+fams_fs_56 <- family_spec(
+    list(
+        exac_high = 1:2,
+        lung_high = 3:4,
+        sec_high = c(5, 6),
+        exac_low = 7:8,
+        lung_low = 9:10,
+        sec_low = 11:12
+    ),
+    test = c(
+        exac_high = "hommel",
+        lung_high = "hommel",
+        sec_high = "fixed-sequence",
+        exac_low = "hommel",
+        lung_low = "hommel",
+        sec_low = "hochberg"
+    )
+)
+
+eval_sec_high <- function(spec) {
+    res <- calc_power_pvals(
+        pvals_new,
+        hyp_weight = graph_fam$hyp_weight,
+        trans_matrix = graph_fam$trans_matrix,
+        families = spec
+    )
+    c(
+        H5 = res$local_power[5],
+        H6 = res$local_power[6],
+        sec_high = unname(res$family_power["sec_high"])
+    )
+}
+
+rbind(
+    "Hochberg" = eval_sec_high(fams),
+    "Fixed sequence (5 -> 6)" = eval_sec_high(fams_fs_56),
+    "Fixed sequence (6 -> 5)" = eval_sec_high(fams_fs_65)
+) |>
+    knitr::kable(digits = 3)
+```
+
+In a fixed sequence, the first hypothesis receives the family's full local level and no dependence assumption is needed within the family. The trade-off is that later hypotheses are tested only if every earlier one is rejected, so putting a weaker hypothesis first reduces power for the hypotheses behind it.
+
 # Things to know {#things-to-know}
 
 - **Dependence within families.** Hommel's and Hochberg's procedures control the error rate when the test statistics within a family are positively dependent, for example one-sided tests based on multivariate normal statistics with non-negative correlations, as here. This cannot be checked from `pvals`. Use `test = "holm"` for a family where negative dependence is possible.
@@ -281,6 +362,7 @@ The columns after `gain` are the probabilities that each family is emptied, i.e.
 - **All or nothing.** A family passes its $\alpha$ on only when all of its hypotheses are rejected, so its least powerful hypothesis decides. A large family with one weak hypothesis rarely passes anything on; splitting it into smaller families is a design option that `graph_optimise()` can evaluate.
 - **Two kinds of index.** `pvals`, `trial_success()` and `local_power` refer to the individual hypotheses. `graph_constraint()`, `start_graph`, the optimised weights and transition matrix, and `family_power` refer to the families.
 - **What is optimised.** Families are combined with a weighted Bonferroni test, and only the weights and transitions between families are optimised. The tests within families are fixed.
+- **Comparison with `graphicalMCP`.** `multigrain`'s `families` implements the family-level graph of Maurer and Bretz (2014), where each node is a family and weight passes on only when the whole family is emptied. In contrast, `graphicalMCP`'s `test_groups` and `test_types` keep one node per hypothesis so each hypothesis passes its own weight immediately, and grouping affects only the intersection tests.
 
 # References
 
