@@ -148,11 +148,6 @@ check_matrix_row_sum <- function(
     ),
     tolerance = sqrt(.Machine$double.eps)
 ) {
-    # * should pull the rows into separate vectors
-    # * validate each row with the corresponding sum validation function
-    # * aggregate results into a single statement / or two statements (one for complete and one for incomplete rows)
-    # * print offending rows
-
     arg_name <- rlang::arg_match(arg_name)
 
     matrix_rows <- pull_rows(x)
@@ -169,24 +164,20 @@ check_matrix_row_sum <- function(
             )
         }
     )
-    # browser()
+
     a <- check_result |>
         purrr::list_rbind()
 
     b <- a |>
         dplyr::group_by(check) |>
         dplyr::summarise(
-            passed = all(passed)
+            passed = all(.data$passed)
         ) |>
         dplyr::ungroup() |>
         dplyr::mutate(
-            complete = dplyr::if_else(
-                check == "vec_complete_sum",
-                TRUE,
-                FALSE
-            ),
+            complete = check == "vec_complete_sum",
             complete_string = dplyr::if_else(
-                complete,
+                .data$complete,
                 "complete",
                 "incomplete"
             ),
@@ -195,35 +186,36 @@ check_matrix_row_sum <- function(
                 complete & !passed ~ paste("are not equal to", compare_to),
                 !complete & passed ~ paste("are less than", compare_to),
                 !complete &
-                    !passed ~ paste("as greater than or equal to", compare_to),
+                    !passed ~ paste("as greater than or equal to", compare_to)
             ),
             msg = dplyr::if_else(
-                passed,
-                glue::glue(
-                    "All {complete_string} rows sums {status_string}"
-                ),
+                .data$passed,
+                glue::glue("All {complete_string} rows sums {status_string}"),
                 glue::glue("Some {complete_string} rows sums {status_string}")
             ),
-            message = as.character(msg)
+            message = as.character(.data$msg)
         ) |>
-        dplyr::select(check, passed, message)
+        dplyr::select("check", "passed", "message")
 
     dplyr::bind_rows(a, b) |>
         dplyr::mutate(
             row_num = stringr::str_extract(message, "(?<=Row )\\d+"),
-            # row_num = dplyr::if_else(is.na(row_num), "0", row_num)
-            row_num = as.integer(row_num)
+            row_num = as.integer(.data$row_num)
         ) |>
         dplyr::group_by(check) |>
         dplyr::mutate(
-            group = min(row_num, na.rm = TRUE)
+            group = min(.data$row_num, na.rm = TRUE)
         ) |>
         dplyr::ungroup() |>
         dplyr::mutate(
-            row_num = dplyr::if_else(is.na(row_num), 0, row_num)
+            row_num = dplyr::if_else(
+                is.na(.data$row_num),
+                0,
+                .data$row_num
+            )
         ) |>
-        dplyr::arrange(group, row_num) |>
-        dplyr::select(-row_num, -group)
+        dplyr::arrange(.data$group, .data$row_num) |>
+        dplyr::select(-"row_num", -"group")
 }
 
 check_matrix_complete_row_sum <- function(

@@ -154,7 +154,7 @@ check_vec_complete_sum <- function(
             tolerance = tolerance
         )
     )
-    # browser()
+
     vec_validation <- startsWith(arg_name, "hyp_")
 
     if (vec_validation) {

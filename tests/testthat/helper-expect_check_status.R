@@ -20,10 +20,10 @@ expect_check_status <- function(expr, status, check = NULL) {
     testthat::expect_identical(result$check, check)
     testthat::expect_identical(all(result$passed), status)
 
-    expression <- rlang::quo_get_expr(quo)
+    expr_to_print <- rlang::quo_get_expr(quo)
 
     testthat::expect_snapshot({
-        expression
+        expr_to_print
         result
     })
 }
