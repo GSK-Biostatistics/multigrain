@@ -24,7 +24,7 @@ test_that("derive_check_from_quo leaves the name untouched", {
 
 # a minimal stand-in for a `check_vec_*()` function, so these tests don't
 # depend on any specific validator
-check_vec_dummy <- function(passed) {
+validate_vec_dummy <- function(passed) {
     check_result_tibble(
         check = "vec_dummy",
         passed = passed,
@@ -34,14 +34,14 @@ check_vec_dummy <- function(passed) {
 
 test_that("expect_check_status derives `check` when not supplied", {
     expect_check_status(
-        check_vec_dummy(TRUE),
+        validate_vec_dummy(TRUE),
         status = TRUE
     )
 })
 
 test_that("expect_check_status accepts an explicit `check`", {
     expect_check_status(
-        check_vec_dummy(FALSE),
+        validate_vec_dummy(FALSE),
         status = FALSE,
         check = "vec_dummy"
     )
@@ -51,7 +51,7 @@ test_that("expect_check_status complains", {
     # when `check` doesn't match
     expect_error(
         expect_check_status(
-            check_vec_dummy(TRUE),
+            validate_vec_dummy(TRUE),
             status = TRUE,
             check = "not_the_right_check"
         )
@@ -60,7 +60,7 @@ test_that("expect_check_status complains", {
     # when `passed` doesn't match `status`
     expect_error(
         expect_check_status(
-            check_vec_dummy(TRUE),
+            validate_vec_dummy(TRUE),
             status = FALSE
         )
     )
@@ -72,13 +72,13 @@ test_that("expect_check_status complains", {
 test_that("expect_check_pass works", {
     # expects a passing result
     expect_check_pass(
-        check_vec_dummy(TRUE)
+        validate_vec_dummy(TRUE)
     )
 
     # fails on a failing result
     expect_error(
         expect_check_pass(
-            check_vec_dummy(FALSE)
+            validate_vec_dummy(FALSE)
         )
     )
 })
@@ -86,25 +86,25 @@ test_that("expect_check_pass works", {
 test_that("expect_check_fail works", {
     # expects a failing result
     expect_check_fail(
-        check_vec_dummy(FALSE)
+        validate_vec_dummy(FALSE)
     )
 
     # fails on a passing result
     expect_error(
         expect_check_fail(
-            check_vec_dummy(TRUE)
+            validate_vec_dummy(TRUE)
         )
     )
 })
 
 test_that("expect_check_pass & _fail forward an explicit `check`", {
     expect_check_pass(
-        check_vec_dummy(TRUE),
+        validate_vec_dummy(TRUE),
         check = "vec_dummy"
     )
 
     expect_check_fail(
-        check_vec_dummy(FALSE),
+        validate_vec_dummy(FALSE),
         check = "vec_dummy"
     )
 })
