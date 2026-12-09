@@ -69,7 +69,6 @@
 validate_graph_constraint <- function(
     x,
     diagnose = FALSE,
-    verbose = "silent",
     call = rlang::caller_env()
 ) {
     if (diagnose) {
