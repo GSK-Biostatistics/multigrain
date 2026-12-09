@@ -118,6 +118,8 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
                     {status_string}."
                 ),
                 glue::glue(
+                    # TODO Alternative wording: "At least one `trans_matrix`
+                    # complete row does not sum up to 1" / "One or more"
                     "Some {{.emph {complete_string}}} row sums are \\
                     {status_string}."
                 )

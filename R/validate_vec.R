@@ -159,6 +159,7 @@ validate_vec_complete_sum <- function(
 
     if (vec_validation) {
         msg_pass <- glue::glue(
+            # TODO "hyp_weight is complete and it sums up to one"
             "The sum of the {{.emph complete}} {{.arg {arg_name}}} is equal \\
             to {{.field {compare_to}}}."
         )
