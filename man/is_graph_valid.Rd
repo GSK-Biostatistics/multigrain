@@ -9,7 +9,7 @@ is_graph_valid(
   trans_matrix,
   sum_to_one_constraint = TRUE,
   tolerance = sqrt(.Machine$double.eps),
-  verbose = "silent"
+  verbose = multigrain_verbosity()
 )
 }
 \arguments{
@@ -35,11 +35,11 @@ matrix rows. The default value is close to \code{1.5e-8} - i.e.
 \code{"info"} > \code{"silent"}). Verbosity can also be set at package level with the
 \code{multigrain.verbosity} option (see \code{\link[=multigrain_verbosity]{multigrain_verbosity()}}):
 \itemize{
-\item \code{"info"}: similar to \code{"silent"} in this case, no information regarding
-the graph validation will be shown.
-\item \code{"detail"}: will information about the steps of the graph validation.
-\item \code{"silent"} (default): no information about graph validation is
-printed to the console. Errors and warnings are still thrown normally.
+\item \code{"info"} (default): for this function it has the same effect as
+\code{"silent"} (no information about the granular checks is printed).
+\item \code{"detail"}: will show detail information about individual checks.
+\item \code{"silent"}: no information about the granular checks is printed to the
+console.
 }}
 }
 \value{

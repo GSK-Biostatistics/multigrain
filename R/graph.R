@@ -42,7 +42,6 @@ multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
     tolerance = sqrt(.Machine$double.eps),
-    tolerance = sqrt(.Machine$double.eps),
     sum_to_one_constraint = TRUE,
     error_on_fail = TRUE,
     verbose = "silent",
@@ -267,13 +266,13 @@ validate_hyp_weight <- function(x) {
 
     hyp_weight_complete <- validate_vec_complete(hw, arg_name = arg_name)
 
-    hyp_weight_gt1 <- validate_vec_gt1(
+    hyp_weight_gt1 <- validate_vec_upper_bound(
         hw,
         arg_name = arg_name,
         tolerance = tolerance
     )
 
-    hyp_weight_lt0 <- validate_vec_lt0(hw, arg_name = arg_name)
+    hyp_weight_lt0 <- validate_vec_non_negative(hw, arg_name = arg_name)
 
     hyp_weight_sum <- validate_vec_sum(
         hw,
