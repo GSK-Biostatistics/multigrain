@@ -1,7 +1,5 @@
 # Low-level constructor --------------------------------------------------
 
-# Low-level constructor --------------------------------------------------
-
 new_multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
