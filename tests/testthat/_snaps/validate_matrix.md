@@ -273,7 +273,7 @@
       # A tibble: 4 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   All {.emph complete} rows sums are equal to {.field 1~
+      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
       2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
       3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
       4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
@@ -291,7 +291,7 @@
       # A tibble: 4 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Some {.emph complete} rows sums are not equal to {.fi~
+      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
       2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
       3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
       4 vec_complete_sum FALSE  Row 3: {.emph complete} row with a sum not equal to {~
@@ -308,7 +308,7 @@
       # A tibble: 4 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Some {.emph complete} rows sums are not equal to {.fi~
+      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
       2 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
       3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
       4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
@@ -325,7 +325,7 @@
       # A tibble: 4 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   All {.emph complete} rows sums are equal to {.field 1~
+      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
       2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
       3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
       4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
@@ -343,7 +343,7 @@
       # A tibble: 5 x 3
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   All {.emph incomplete} rows sums are less than {.fi~
+      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
       2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
       3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum less than ~
       4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
@@ -362,7 +362,7 @@
       # A tibble: 5 x 3
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums are greater than ~
+      1 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
       2 vec_incomplete_sum FALSE  Row 1: {.emph incomplete} row with a sum greater th~
       3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum less than ~
       4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
@@ -380,10 +380,10 @@
       # A tibble: 6 x 3
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
-      1 vec_complete_sum   FALSE  Some {.emph complete} rows sums are not equal to {.~
+      1 vec_complete_sum   FALSE  Some {.emph complete} row sums are not equal to {.f~
       2 vec_complete_sum   FALSE  Row 1: {.emph complete} row with a sum not equal to~
       3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
-      4 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums are greater than ~
+      4 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
       5 vec_incomplete_sum FALSE  Row 3: {.emph incomplete} row with a sum greater th~
       6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
 
@@ -399,11 +399,11 @@
       # A tibble: 6 x 3
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
-      1 vec_complete_sum   TRUE   All {.emph complete} rows sums are equal to {.field~
+      1 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
       2 vec_complete_sum   TRUE   Row 1: {.emph complete} row with a sum equal to {.f~
       3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
       4 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum equal to {.f~
-      5 vec_incomplete_sum TRUE   All {.emph incomplete} rows sums are less than {.fi~
+      5 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
       6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
 
 ---
@@ -420,10 +420,10 @@
       # A tibble: 7 x 3
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   All {.emph incomplete} rows sums are less than {.fi~
+      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
       2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
       3 vec_incomplete_sum TRUE   Row 5: {.emph incomplete} row with a sum less than ~
-      4 vec_complete_sum   TRUE   All {.emph complete} rows sums are equal to {.field~
+      4 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
       5 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
       6 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum equal to {.f~
       7 vec_complete_sum   TRUE   Row 4: {.emph complete} row with a sum equal to {.f~

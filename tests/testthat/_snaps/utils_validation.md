@@ -15,7 +15,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   All {.emph complete} rows sums are equal to {.field 1~
+      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
 
 ---
 
@@ -25,6 +25,6 @@
       # A tibble: 2 x 3
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
-      1 vec_complete_sum   FALSE  Some {.emph complete} rows sums are not equal to {.~
-      2 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums are greater than ~
+      1 vec_complete_sum   FALSE  Some {.emph complete} row sums are not equal to {.f~
+      2 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
 

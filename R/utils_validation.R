@@ -106,11 +106,11 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
             msg = dplyr::if_else(
                 .data$passed,
                 glue::glue(
-                    "All {{.emph {complete_string}}} rows sums are \\
+                    "All {{.emph {complete_string}}} row sums are \\
                     {status_string}."
                 ),
                 glue::glue(
-                    "Some {{.emph {complete_string}}} rows sums are \\
+                    "Some {{.emph {complete_string}}} row sums are \\
                     {status_string}."
                 )
             ),

@@ -165,7 +165,7 @@ validate_matrix_non_negative <- function(
         arg_name = arg_name
     )
 }
-# Matrix rows sums -------------------------------------------------------
+# Matrix row sums -------------------------------------------------------
 
 validate_matrix_row_sum <- function(
     x,
