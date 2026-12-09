@@ -99,7 +99,7 @@ graph_constraint <- function(
     trans_constraint = NULL,
     ...,
     names = "auto",
-    diagnose = FALSE,
+    # diagnose = lifecycle::deprecate_stop(),
     tolerance = sqrt(.Machine$double.eps)
 ) {
     if (is.null(hyp_constraint) && is.null(trans_constraint)) {
@@ -128,7 +128,6 @@ graph_constraint <- function(
     check_numeric_matrix(trans_constraint)
     trans_constraint <- safe_cast_to_double(trans_constraint)
 
-    check_logical(diagnose, allow_na = FALSE)
     rlang::check_number_decimal(tolerance, min = 0)
     tolerance <- as.double(tolerance)
 
@@ -150,8 +149,7 @@ graph_constraint <- function(
             trans_constraint = trans_constraint,
             names = names,
             tolerance = tolerance
-        ),
-        diagnose = diagnose
+        )
     )
 }
 

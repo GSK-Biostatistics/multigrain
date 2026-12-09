@@ -6,8 +6,6 @@
 #' the input does not meet the validation criteria.
 #'
 #' Wraps several granular assertion functions:
-#'   * `assert_trans_constr_diagonal()`: asserts the diagonal is 0.
-#'   * `assert_trans_constr_square()`: asserts the matrix is square.
 #'   * `assert_trans_constr_values()`: asserts values are between 0 and 1.
 #'   * `assert_trans_constr_row_na()`: asserts rows have 0 or more than 2
 #'   `NA`s.
@@ -23,8 +21,6 @@ assert_trans_constr <- function(
     diagnose = FALSE,
     call = rlang::caller_env()
 ) {
-    assert_trans_constr_diagonal(x, diagnose = diagnose, call = call)
-    assert_trans_constr_square(x, diagnose = diagnose, call = call)
     assert_trans_constr_values(x, diagnose = diagnose, call = call)
     assert_trans_constr_row_na(x, diagnose = diagnose, call = call)
     assert_trans_constr_row_sums(x, diagnose = diagnose, call = call)
@@ -34,59 +30,6 @@ assert_trans_constr <- function(
 
 
 ## granular assertion functions -------------------------------------------
-
-assert_trans_constr_diagonal <- function(
-    x,
-    diagnose = FALSE,
-    call = rlang::caller_env()
-) {
-    tc <- x$trans_constraint
-    diagonal <- diag(tc)
-
-    if (anyNA(diagonal)) {
-        cli::cli_abort(
-            c(
-                "There must not be any {.code NA}s on the transition matrix \\
-                diagonal. All values must be {.field 0}.",
-                i = inform_diagnose(diagnose)
-            ),
-            call = call
-        )
-    }
-
-    if (any(diagonal != 0)) {
-        cli::cli_abort(
-            c(
-                "All values on the transition matrix diagonal must be \\
-                {.field 0}.",
-                i = inform_diagnose(diagnose)
-            ),
-            call = call
-        )
-    }
-
-    invisible(x)
-}
-
-assert_trans_constr_square <- function(
-    x,
-    diagnose = FALSE,
-    call = rlang::caller_env()
-) {
-    tc <- x$trans_constraint
-
-    if (dim(tc)[1] != dim(tc)[2]) {
-        cli::cli_abort(
-            c(
-                "The transition matrix is not square.",
-                i = inform_diagnose(diagnose)
-            ),
-            call = call
-        )
-    }
-
-    invisible(x)
-}
 
 assert_trans_constr_values <- function(
     x,
@@ -204,8 +147,6 @@ assert_trans_constr_row_sums <- function(
 #' input relative to the validation criteria.
 #'
 #' Wraps individual diagnosis functions:
-#'   * `diagnose_trans_constr_diagonal()`: informs if the diagonal is 0.
-#'   * `diagnose_trans_constr_square()`: informs on the squareness.
 #'   * `diagnose_trans_constr_gt1()`: informs on values compared to 1.
 #'   * `diagnose_trans_constr_lt0()`: informs on values compared to 0.
 #'   * `diagnose_trans_constr_row_na()`: informs on number of `NA`s.
@@ -218,8 +159,6 @@ assert_trans_constr_row_sums <- function(
 diagnose_trans_constr <- function(x) {
     cli::cli_h3("Transition matrix constraint diagnosis:")
 
-    diagnose_trans_constr_diagonal(x)
-    diagnose_trans_constr_square(x)
     diagnose_trans_constr_gt1(x)
     diagnose_trans_constr_lt0(x)
     diagnose_trans_constr_row_na(x)
@@ -230,44 +169,6 @@ diagnose_trans_constr <- function(x) {
 
 
 ## granular diagnosis functions -------------------------------------------
-
-diagnose_trans_constr_diagonal <- function(x) {
-    tc <- x$trans_constraint
-
-    diagonal <- diag(tc)
-
-    if (anyNA(diagonal)) {
-        cli::cli_alert_danger(
-            "All values on the transition matrix diagonal must be {.field 0}. \\
-            Some values are {.code NA}."
-        )
-    } else if (any(diagonal != 0)) {
-        cli::cli_alert_danger(
-            "Some values on the transition matrix diagonal are not {.field 0}."
-        )
-    } else {
-        cli::cli_alert_success(
-            "All values on the transition matrix diagonal are {.field 0}."
-        )
-    }
-
-    invisible(x)
-}
-
-diagnose_trans_constr_square <- function(x) {
-    tc <- x$trans_constraint
-
-    if (dim(tc)[1] != dim(tc)[2]) {
-        cli::cli_alert_danger(
-            "The transition matrix is not square."
-        )
-    } else {
-        cli::cli_alert_success(
-            "The transition matrix is square."
-        )
-    }
-    invisible(x)
-}
 
 diagnose_trans_constr_row_sums <- function(x) {
     tc <- x$trans_constraint
