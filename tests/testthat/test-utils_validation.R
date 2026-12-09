@@ -84,3 +84,51 @@ test_that("aggregate_row_sum_results", {
         aggregate_row_sum_results(results_df)
     )
 })
+
+test_that("process_row_sum_results", {
+    check_results_df <- tibble::tibble(
+        check = c("vec_complete_sum", "vec_complete_sum", "vec_complete_sum"),
+        passed = c(TRUE, TRUE, TRUE),
+        message = c(
+            "Row 1: {.emph complete} row with a sum equal to {.field 1}.",
+            "Row 2: {.emph complete} row with a sum equal to {.field 1}.",
+            "Row 3: {.emph complete} row with a sum equal to {.field 1}."
+        )
+    )
+
+    # processing is appending the aggregation result to the input tibble (with
+    # some reordering)
+    # no reordering when there is a single check type (complete in this case)
+    expect_equal(
+        process_row_sum_results(check_results_df),
+        dplyr::bind_rows(
+            aggregate_row_sum_results(check_results_df),
+            check_results_df
+        )
+    )
+
+    results_df <- tibble::tibble(
+        check = c(
+            "vec_complete_sum",
+            "vec_complete_sum",
+            "vec_incomplete_sum",
+            "vec_incomplete_sum"
+        ),
+        passed = c(FALSE, TRUE, FALSE, TRUE),
+        message = c(
+            "Row 1: {.emph complete} row with a sum not equal to {.field 1}.",
+            "Row 2: {.emph complete} row with a sum equal to {.field 1}.",
+            "Row 3: {.emph incomplete} row with a sum greater than or equal to {.field 1}.",
+            "Row 4: {.emph incomplete} row with a sum less than {.field 1}."
+        )
+    )
+
+    expect_equal(
+        process_row_sum_results(results_df),
+        dplyr::bind_rows(
+            aggregate_row_sum_results(results_df),
+            results_df
+        ) |>
+            dplyr::arrange(check)
+    )
+})
