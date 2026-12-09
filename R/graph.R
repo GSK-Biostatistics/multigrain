@@ -29,7 +29,6 @@ new_multigrain_graph <- function(
 # we could make this user-facing if the user is expected to supply a
 # `multigrain_graph` object to functions such as `calc_power_pvals()`. we'd need
 # to drop the `call` argument if we did
-
 multigrain_graph <- function(
     hyp_weight = double(),
     trans_matrix = matrix(double()),
@@ -272,13 +271,13 @@ validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
 
     tm_diagonal <- validate_matrix_diagonal(tm, arg_name = arg_name)
 
-    tm_gt1 <- validate_matrix_gt1(
+    tm_gt1 <- validate_matrix_upper_bound(
         tm,
         arg_name = arg_name,
         tolerance = tolerance
     )
 
-    tm_lt0 <- validate_matrix_lt0(tm, arg_name = arg_name)
+    tm_lt0 <- validate_matrix_non_negative(tm, arg_name = arg_name)
 
     output <- dplyr::bind_rows(
         tm_square,
