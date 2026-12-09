@@ -109,7 +109,8 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
                     "All {{.emph {complete_string}}} rows sums {status_string}."
                 ),
                 glue::glue(
-                    "Some {{.emph {complete_string}}} rows sums {status_string}."
+                    "Some {{.emph {complete_string}}} rows sums \\
+                    {status_string}."
                 )
             ),
             message = as.character(.data$msg)

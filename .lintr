@@ -24,8 +24,9 @@ linters: all_linters(
       "try",
       "tryCatch",
       "withCallingHandlers",
-      "expect_error",
       "expect_identical",
+      "expect_error",
+      "expect_equal",
       "expect_snapshot"
     )
   ),

@@ -58,6 +58,7 @@ test_that("aggregate_row_sum_results", {
         aggregate_row_sum_results(check_results_df)
     )
 
+    # nolint start: line_length_linter
     results_df <- tibble::tibble(
         check = c(
             "vec_complete_sum",
@@ -73,8 +74,10 @@ test_that("aggregate_row_sum_results", {
             "Row 4: {.emph incomplete} row with a sum less than {.field 1}."
         )
     )
+    # nolint end
 
-    # the aggregation returns one row per validation type (complete & incomplete)
+    # the aggregation returns one row per validation type (complete and
+    # incomplete)
     expect_identical(
         nrow(aggregate_row_sum_results(results_df)),
         2L
@@ -99,7 +102,7 @@ test_that("process_row_sum_results", {
     # processing is appending the aggregation result to the input tibble (with
     # some reordering)
     # no reordering when there is a single check type (complete in this case)
-    expect_equal(
+    expect_identical(
         process_row_sum_results(check_results_df),
         dplyr::bind_rows(
             aggregate_row_sum_results(check_results_df),
@@ -107,6 +110,7 @@ test_that("process_row_sum_results", {
         )
     )
 
+    # nolint start: line_length_linter
     results_df <- tibble::tibble(
         check = c(
             "vec_complete_sum",
@@ -122,8 +126,9 @@ test_that("process_row_sum_results", {
             "Row 4: {.emph incomplete} row with a sum less than {.field 1}."
         )
     )
+    # nolint end
 
-    expect_equal(
+    expect_identical(
         process_row_sum_results(results_df),
         dplyr::bind_rows(
             aggregate_row_sum_results(results_df),
