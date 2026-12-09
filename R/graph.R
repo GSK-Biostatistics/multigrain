@@ -179,35 +179,6 @@ print.multigrain_graph <- function(x, ...) {
 }
 
 
-## Helpers ---------------------------------------------------------------
-is_multigrain_graph <- function(x) {
-    inherits(x, "multigrain_graph")
-}
-
-check_multigrain_graph <- function(
-    graph,
-    arg = rlang::caller_arg(graph),
-    call = rlang::caller_env(),
-    allow_null = FALSE
-) {
-    if (!missing(graph)) {
-        if (is_multigrain_graph(graph)) {
-            return(invisible(NULL))
-        }
-
-        if (allow_null && is.null(graph)) {
-            return(invisible(NULL))
-        }
-    }
-
-    rlang::stop_input_type(
-        graph,
-        "a multigrain graph object",
-        allow_null = allow_null,
-        arg = arg,
-        call = call
-    )
-}
 validate_multigrain_graph <- function(
     x,
     sum_to_one_constraint = TRUE,
