@@ -121,16 +121,16 @@ test_that("validate_vec_complete_sum with tolerance", {
     )
 })
 
-test_that("check_vec_complete_sum with a matrix row", {
-    expect_check_pass(
-        check_vec_complete_sum(
+test_that("validate_vec_complete_sum with a matrix row", {
+    expect_validation_pass(
+        validate_vec_complete_sum(
             c(0, 0.2, 0.3, 0.4, 0.1),
             arg_name = "trans_matrix"
         )
     )
 
-    expect_check_fail(
-        check_vec_complete_sum(
+    expect_validation_fail(
+        validate_vec_complete_sum(
             c(0, 0.2, 0.3, 0.4, 0),
             arg_name = "trans_matrix"
         )
@@ -153,16 +153,16 @@ test_that("validate_vec_incomplete_sum works", {
     )
 })
 
-test_that("check_vec_incomplete_sum with a matrix row", {
-    expect_check_pass(
-        check_vec_incomplete_sum(
+test_that("validate_vec_incomplete_sum with a matrix row", {
+    expect_validation_pass(
+        validate_vec_incomplete_sum(
             c(0, 0.2, 0.3, 0.4, 0, NA, NA),
             arg_name = "trans_matrix"
         )
     )
 
-    expect_check_fail(
-        check_vec_incomplete_sum(
+    expect_validation_fail(
+        validate_vec_incomplete_sum(
             c(0, 0.2, 0.3, 0.4, NA, 0.1),
             arg_name = "trans_matrix"
         )
@@ -181,14 +181,14 @@ test_that("vec_is_complete", {
 
 test_that("vec_sum dispatches to the correct function", {
     expect_validation_pass(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0.1)
         ),
         check = "vec_complete_sum"
     )
 
     expect_validation_fail(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0)
         ),
         check = "vec_complete_sum"
@@ -196,7 +196,7 @@ test_that("vec_sum dispatches to the correct function", {
 
     # fails with the default tolerance
     expect_validation_fail(
-        check_vec_sum(
+        validate_vec_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1)
         ),
         check = "vec_complete_sum"
@@ -204,7 +204,7 @@ test_that("vec_sum dispatches to the correct function", {
 
     # passes with a more permissive tolerance
     expect_validation_pass(
-        check_vec_sum(
+        validate_vec_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1),
             tolerance = 0.0001
         ),
@@ -212,14 +212,14 @@ test_that("vec_sum dispatches to the correct function", {
     )
 
     expect_validation_pass(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0, NA, NA)
         ),
         check = "vec_incomplete_sum"
     )
 
     expect_validation_fail(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, NA, 0.1)
         ),
         check = "vec_incomplete_sum"
@@ -227,16 +227,16 @@ test_that("vec_sum dispatches to the correct function", {
 })
 
 test_that("vec_sum with matrix row", {
-    expect_check_pass(
-        check_vec_sum(
+    expect_validation_pass(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0.1),
             arg_name = "trans_matrix"
         ),
         check = "vec_complete_sum"
     )
 
-    expect_check_fail(
-        check_vec_sum(
+    expect_validation_fail(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0),
             arg_name = "trans_matrix"
         ),
@@ -244,8 +244,8 @@ test_that("vec_sum with matrix row", {
     )
 
     # fails with the default tolerance
-    expect_check_fail(
-        check_vec_sum(
+    expect_validation_fail(
+        validate_vec_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1),
             arg_name = "trans_matrix"
         ),
@@ -253,8 +253,8 @@ test_that("vec_sum with matrix row", {
     )
 
     # passes with more permissive tolerance
-    expect_check_pass(
-        check_vec_sum(
+    expect_validation_pass(
+        validate_vec_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1),
             tolerance = 0.0001,
             arg_name = "trans_matrix"
@@ -262,16 +262,16 @@ test_that("vec_sum with matrix row", {
         check = "vec_complete_sum"
     )
 
-    expect_check_pass(
-        check_vec_sum(
+    expect_validation_pass(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0, NA, NA),
             arg_name = "trans_matrix"
         ),
         check = "vec_incomplete_sum"
     )
 
-    expect_check_fail(
-        check_vec_sum(
+    expect_validation_fail(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, NA, 0.1),
             arg_name = "trans_matrix"
         ),

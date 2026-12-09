@@ -3,7 +3,7 @@
     Code
       expr_to_print
     Output
-      check_vec_dummy(TRUE)
+      validate_vec_dummy(TRUE)
     Code
       result
     Output
@@ -17,7 +17,7 @@
     Code
       expr_to_print
     Output
-      check_vec_dummy(FALSE)
+      validate_vec_dummy(FALSE)
     Code
       result
     Output
@@ -31,7 +31,7 @@
     Code
       expr_to_print
     Output
-      check_vec_dummy(TRUE)
+      validate_vec_dummy(TRUE)
     Code
       result
     Output
@@ -45,7 +45,7 @@
     Code
       expr_to_print
     Output
-      check_vec_dummy(FALSE)
+      validate_vec_dummy(FALSE)
     Code
       result
     Output
@@ -59,7 +59,7 @@
     Code
       expr_to_print
     Output
-      check_vec_dummy(TRUE)
+      validate_vec_dummy(TRUE)
     Code
       result
     Output
@@ -73,7 +73,7 @@
     Code
       expr_to_print
     Output
-      check_vec_dummy(FALSE)
+      validate_vec_dummy(FALSE)
     Code
       result
     Output

@@ -240,7 +240,7 @@ vec_is_complete <- function(x) {
     !anyNA(x)
 }
 
-check_vec_sum <- function(
+validate_vec_sum <- function(
     x,
     compare_to = 1,
     arg_name = c(

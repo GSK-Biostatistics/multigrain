@@ -3,17 +3,17 @@
 #' A family of validators for a numeric matrix (e.g. `trans_constraint` or
 #' `trans_matrix`), each returning a 1-row `check_result_tibble()` with a
 #' `passed` flag and a `cli`-formatted message:
-#'   * `check_matrix_square()`: checks the matrix is square.
-#'   * `check_matrix_dims()`: checks the matrix has the expected dimensions.
-#'   * `check_matrix_diagonal()`: checks all values on the matrix diagonal
+#'   * `validate_matrix_square()`: checks the matrix is square.
+#'   * `validate_matrix_dims()`: checks the matrix has the expected dimensions.
+#'   * `validate_matrix_diagonal()`: checks all values on the matrix diagonal
 #'   are 0.
-#'   * `check_matrix_complete()`: checks the matrix does not contain any
+#'   * `validate_matrix_complete()`: checks the matrix does not contain any
 #'   missing values.
-#'   * `check_matrix_upper_bound()`: checks no value exceeds an
+#'   * `validate_matrix_upper_bound()`: checks no value exceeds an
 #'   `upper_bound_value`, within `tolerance`.
-#'   * `check_matrix_non_negative()`: checks all values are greater than or
+#'   * `validate_matrix_non_negative()`: checks all values are greater than or
 #'   equal to `0`.
-#'   * `check_matrix_complete_row_sum()`: checks the sum of all compete rows
+#'   * `validate_matrix_complete_row_sum()`: checks the sum of all compete rows
 #'   is 1, within tolerance.
 #'
 #' @param x A numeric matrix.
@@ -21,14 +21,14 @@
 #'   returned message.
 #'
 #' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
-#' @name check_matrix
+#' @name validate_matrix
 #' @noRd
-#' @include check_vec.R
+#' @include validate_vec.R
 NULL
 
 # Matrix is square  ------------------------------------------------------
 
-check_matrix_square <- function(
+validate_matrix_square <- function(
     x,
     arg_name = c("trans_constraint", "trans_matrix")
 ) {
@@ -49,7 +49,7 @@ check_matrix_square <- function(
 
 # Matrix dimensions are consistent with m --------------------------------
 
-check_matrix_dims <- function(
+validate_matrix_dims <- function(
     x,
     m,
     arg_name = c("trans_constraint", "trans_matrix")
@@ -78,7 +78,7 @@ check_matrix_dims <- function(
 
 # Matrix diagonal is all 0s ----------------------------------------------
 
-check_matrix_diagonal <- function(
+validate_matrix_diagonal <- function(
     x,
     arg_name = c("trans_constraint", "trans_matrix")
 ) {
@@ -105,7 +105,7 @@ check_matrix_diagonal <- function(
 
 # Matrix is complete -----------------------------------------------------
 
-check_matrix_complete <- function(
+validate_matrix_complete <- function(
     x,
     arg_name = c("trans_constraint", "trans_matrix")
 ) {
@@ -131,14 +131,14 @@ check_matrix_complete <- function(
 
 
 # Matrix values are not greater than 1 -----------------------------------
-check_matrix_upper_bound <- check_vec_upper_bound
+validate_matrix_upper_bound <- validate_vec_upper_bound
 
 # Matrix values are not less than 0 --------------------------------------
-check_matrix_non_negative <- check_vec_non_negative
+validate_matrix_non_negative <- validate_vec_non_negative
 
 # Matrix rows sums -------------------------------------------------------
 
-check_matrix_row_sum <- function(
+validate_matrix_row_sum <- function(
     x,
     compare_to = 1,
     arg_name = c(
@@ -154,7 +154,7 @@ check_matrix_row_sum <- function(
     check_results_df <- purrr::imap(
         matrix_rows,
         \(x, idx) {
-            check_vec_sum(
+            validate_vec_sum(
                 x,
                 compare_to = compare_to,
                 arg_name = arg_name,

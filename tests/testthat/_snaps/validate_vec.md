@@ -3,7 +3,7 @@
     Code
       expr_to_print
     Output
-      check_vec_complete(c(0, 0, 0))
+      validate_vec_complete(c(0, 0, 0))
     Code
       result
     Output
@@ -17,7 +17,7 @@
     Code
       expr_to_print
     Output
-      check_vec_complete(c(0, 0, 0, NA))
+      validate_vec_complete(c(0, 0, 0, NA))
     Code
       result
     Output
@@ -31,7 +31,7 @@
     Code
       expr_to_print
     Output
-      check_vec_upper_bound(c(0, 0, 0))
+      validate_vec_upper_bound(c(0, 0, 0))
     Code
       result
     Output
@@ -45,7 +45,7 @@
     Code
       expr_to_print
     Output
-      check_vec_upper_bound(c(0, 0, 1.1))
+      validate_vec_upper_bound(c(0, 0, 1.1))
     Code
       result
     Output
@@ -59,7 +59,7 @@
     Code
       expr_to_print
     Output
-      check_vec_upper_bound(c(0, 0, 0, NA))
+      validate_vec_upper_bound(c(0, 0, 0, NA))
     Code
       result
     Output
@@ -73,7 +73,7 @@
     Code
       expr_to_print
     Output
-      check_vec_upper_bound(c(0, 0, 1.0001))
+      validate_vec_upper_bound(c(0, 0, 1.0001))
     Code
       result
     Output
@@ -87,7 +87,7 @@
     Code
       expr_to_print
     Output
-      check_vec_upper_bound(c(0, 0, 1.0001), tolerance = 0.001)
+      validate_vec_upper_bound(c(0, 0, 1.0001), tolerance = 0.001)
     Code
       result
     Output
@@ -101,7 +101,7 @@
     Code
       expr_to_print
     Output
-      check_vec_non_negative(c(0, 0, 0), arg_name = "hyp_weight")
+      validate_vec_non_negative(c(0, 0, 0), arg_name = "hyp_weight")
     Code
       result
     Output
@@ -115,7 +115,7 @@
     Code
       expr_to_print
     Output
-      check_vec_non_negative(c(0, 0, -0.1))
+      validate_vec_non_negative(c(0, 0, -0.1))
     Code
       result
     Output
@@ -129,7 +129,7 @@
     Code
       expr_to_print
     Output
-      check_vec_non_negative(c(0, 0, 0, NA), arg_name = "hyp_weight")
+      validate_vec_non_negative(c(0, 0, 0, NA), arg_name = "hyp_weight")
     Code
       result
     Output
@@ -143,7 +143,7 @@
     Code
       expr_to_print
     Output
-      check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1))
+      validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1))
     Code
       result
     Output
@@ -157,7 +157,7 @@
     Code
       expr_to_print
     Output
-      check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0))
+      validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0))
     Code
       result
     Output
@@ -171,7 +171,7 @@
     Code
       expr_to_print
     Output
-      check_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
+      validate_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
     Code
       result
     Output
@@ -185,7 +185,7 @@
     Code
       expr_to_print
     Output
-      check_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
+      validate_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
     Code
       result
     Output
@@ -194,12 +194,12 @@
         <chr>            <lgl>  <chr>                                                 
       1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
 
-# check_vec_complete_sum with a matrix row
+# validate_vec_complete_sum with a matrix row
 
     Code
       expr_to_print
     Output
-      check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
+      validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -213,7 +213,7 @@
     Code
       expr_to_print
     Output
-      check_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
+      validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -227,7 +227,7 @@
     Code
       expr_to_print
     Output
-      check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
+      validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
     Code
       result
     Output
@@ -241,7 +241,7 @@
     Code
       expr_to_print
     Output
-      check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
+      validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
     Code
       result
     Output
@@ -250,12 +250,12 @@
         <chr>              <lgl>  <chr>                                               
       1 vec_incomplete_sum FALSE  The sum of the {.emph incomplete} {.arg hyp_constra~
 
-# check_vec_incomplete_sum with a matrix row
+# validate_vec_incomplete_sum with a matrix row
 
     Code
       expr_to_print
     Output
-      check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
+      validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -269,7 +269,7 @@
     Code
       expr_to_print
     Output
-      check_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
+      validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -283,7 +283,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1))
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1))
     Code
       result
     Output
@@ -297,7 +297,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, 0))
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0))
     Code
       result
     Output
@@ -311,7 +311,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
+      validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
     Code
       result
     Output
@@ -325,7 +325,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
+      validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
     Code
       result
     Output
@@ -339,7 +339,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
     Code
       result
     Output
@@ -353,7 +353,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
     Code
       result
     Output
@@ -367,7 +367,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -381,7 +381,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -395,7 +395,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
+      validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -409,7 +409,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04, 
+      validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04, 
           arg_name = "trans_matrix")
     Code
       result
@@ -424,7 +424,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
     Output
@@ -438,7 +438,7 @@
     Code
       expr_to_print
     Output
-      check_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
+      validate_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
     Code
       result
     Output
