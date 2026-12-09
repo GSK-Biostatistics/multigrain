@@ -1,42 +1,84 @@
 # expect_validation_status derives `check` when not supplied
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it passed"
+      validate_vec_dummy(TRUE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy TRUE   it passed
 
 # expect_validation_status accepts an explicit `check`
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it failed"
+      validate_vec_dummy(FALSE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy FALSE  it failed
 
 # expect_validation_pass works
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it passed"
+      validate_vec_dummy(TRUE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy TRUE   it passed
 
 # expect_validation_fail works
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it failed"
+      validate_vec_dummy(FALSE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy FALSE  it failed
 
 # expect_validation_pass & _fail forward an explicit `check`
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it passed"
+      validate_vec_dummy(TRUE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy TRUE   it passed
 
 ---
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it failed"
+      validate_vec_dummy(FALSE)
+    Code
+      result
+    Output
+      # A tibble: 1 x 3
+        check     passed message  
+        <chr>     <lgl>  <chr>    
+      1 vec_dummy FALSE  it failed
 

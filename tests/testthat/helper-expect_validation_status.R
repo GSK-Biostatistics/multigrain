@@ -18,13 +18,14 @@ expect_validation_status <- function(expr, status, check = NULL) {
 
     testthat::expect_s3_class(result, "tbl_df")
     testthat::expect_identical(result$check, check)
-    testthat::expect_identical(result$passed, status)
+    testthat::expect_identical(all(result$passed), status)
 
-    testthat::expect_snapshot(
-        cli::format_inline(
-            result$message
-        )
-    )
+    expr_to_print <- rlang::quo_get_expr(quo)
+
+    testthat::expect_snapshot({
+        expr_to_print
+        result
+    })
 }
 
 expect_validation_pass <- function(expr, check = NULL) {
