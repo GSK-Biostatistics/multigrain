@@ -368,7 +368,7 @@
       4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
       5 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
 
-# validate_matrix_row_sum with a mix of complete and incomplete rows
+# validate_matrix_row_sum with a mix of complete & incomplete rows
 
     Code
       expr_to_print
