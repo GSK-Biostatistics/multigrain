@@ -113,7 +113,7 @@ validate_matrix_gt1 <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    # See the comment in `validate_vec_gt1()`: tolerance applies only
+    # See the comment in `validate_vec_upper_bound()`: tolerance applies only
     # to the upper bound, not to the lower bound (`validate_matrix_lt0()`)
     failed <- any(x - 1 > tolerance, na.rm = TRUE)
 
