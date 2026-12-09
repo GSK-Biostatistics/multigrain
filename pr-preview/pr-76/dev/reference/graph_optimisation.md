@@ -194,10 +194,10 @@ result <- graph_optimise(
 #> ✔ Evaluating trial success of locally optimised graph [17ms]
 #> 
 #> ℹ Pruning redundant weights and edges
-#> ✔ Pruning redundant weights and edges [112ms]
+#> ✔ Pruning redundant weights and edges [111ms]
 #> 
 #> ℹ Evaluating trial success of pruned graph
-#> ✔ Evaluating trial success of pruned graph [12ms]
+#> ✔ Evaluating trial success of pruned graph [11ms]
 #> 
 # }
 ```
