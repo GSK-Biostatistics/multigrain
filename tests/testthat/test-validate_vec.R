@@ -151,14 +151,14 @@ test_that("vec_is_complete", {
 
 test_that("vec_sum dispatches to the correct function", {
     expect_validation_pass(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0.1)
         ),
         check = "vec_complete_sum"
     )
 
     expect_validation_fail(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0)
         ),
         check = "vec_complete_sum"
@@ -166,7 +166,7 @@ test_that("vec_sum dispatches to the correct function", {
 
     # fails with the default tolerance
     expect_validation_fail(
-        check_vec_sum(
+        validate_vec_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1)
         ),
         check = "vec_complete_sum"
@@ -174,7 +174,7 @@ test_that("vec_sum dispatches to the correct function", {
 
     # passes with a more permissive tolerance
     expect_validation_pass(
-        check_vec_sum(
+        validate_vec_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1),
             tolerance = 0.0001
         ),
@@ -182,14 +182,14 @@ test_that("vec_sum dispatches to the correct function", {
     )
 
     expect_validation_pass(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, 0, NA, NA)
         ),
         check = "vec_incomplete_sum"
     )
 
     expect_validation_fail(
-        check_vec_sum(
+        validate_vec_sum(
             c(0, 0.2, 0.3, 0.4, NA, 0.1)
         ),
         check = "vec_incomplete_sum"
