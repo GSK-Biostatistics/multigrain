@@ -53,13 +53,16 @@ validate_hyp_weight <- function(x) {
 
     hyp_weight_complete <- validate_vec_complete(hw, arg_name = arg_name)
 
-    hyp_weight_gt1 <- validate_vec_upper_bound(
+    hyp_weight_upper_bound <- validate_vec_upper_bound(
         hw,
         arg_name = arg_name,
         tolerance = tolerance
     )
 
-    hyp_weight_lt0 <- validate_vec_non_negative(hw, arg_name = arg_name)
+    hyp_weight_non_negative <- validate_vec_non_negative(
+        hw,
+        arg_name = arg_name
+    )
 
     hyp_weight_sum <- validate_vec_sum(
         hw,
@@ -69,8 +72,8 @@ validate_hyp_weight <- function(x) {
 
     dplyr::bind_rows(
         hyp_weight_complete,
-        hyp_weight_gt1,
-        hyp_weight_lt0,
+        hyp_weight_upper_bound,
+        hyp_weight_non_negative,
         hyp_weight_sum
     )
 }
