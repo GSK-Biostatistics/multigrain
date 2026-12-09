@@ -1,57 +1,57 @@
-# check_vec_complete --------------------------------------------------
+# validate_vec_complete --------------------------------------------------
 
-test_that("check_vec_complete works", {
+test_that("validate_vec_complete works", {
     expect_check_pass(
-        check_vec_complete(
+        validate_vec_complete(
             c(0, 0, 0)
         )
     )
 
     expect_check_fail(
-        check_vec_complete(
+        validate_vec_complete(
             c(0, 0, 0, NA)
         )
     )
 })
 
 
-# check_vec_upper_bound -----------------------------------------------
+# validate_vec_upper_bound -----------------------------------------------
 
-test_that("check_vec_upper_bound works", {
+test_that("validate_vec_upper_bound works", {
     expect_check_pass(
-        check_vec_upper_bound(
+        validate_vec_upper_bound(
             c(0, 0, 0)
         )
     )
 
     expect_check_fail(
-        check_vec_upper_bound(
+        validate_vec_upper_bound(
             c(0, 0, 1.1)
         )
     )
 })
 
-test_that("check_vec_upper_bound with NAs", {
+test_that("validate_vec_upper_bound with NAs", {
     # NAs are out-of-scope here
-    # they should be delegated to `check_vec_complete()`
+    # they should be delegated to `validate_vec_complete()`
     expect_check_pass(
-        check_vec_upper_bound(
+        validate_vec_upper_bound(
             c(0, 0, 0, NA)
         )
     )
 })
 
-test_that("check_vec_upper_bound with tolerance", {
+test_that("validate_vec_upper_bound with tolerance", {
     # fails when using the default tolerance
     expect_check_fail(
-        check_vec_upper_bound(
+        validate_vec_upper_bound(
             c(0, 0, 1.0001)
         )
     )
 
     # passes when we allow it to be more permissive
     expect_check_pass(
-        check_vec_upper_bound(
+        validate_vec_upper_bound(
             c(0, 0, 1.0001),
             tolerance = 0.001
         )
@@ -59,29 +59,29 @@ test_that("check_vec_upper_bound with tolerance", {
 })
 
 
-# check_vec_non_negative ----------------------------------------------
+# validate_vec_non_negative ----------------------------------------------
 
-test_that("check_vec_non_negative works", {
+test_that("validate_vec_non_negative works", {
     expect_check_pass(
-        check_vec_non_negative(
+        validate_vec_non_negative(
             c(0, 0, 0),
             arg_name = "hyp_weight"
         )
     )
 
     expect_check_fail(
-        check_vec_non_negative(
+        validate_vec_non_negative(
             c(0, 0, -0.1)
         )
     )
 })
 
-test_that("check_vec_non_negative with NAs", {
+test_that("validate_vec_non_negative with NAs", {
     # NAs are out-of-scope here
-    # they should be handled with `check_vec_complete()`
+    # they should be handled with `validate_vec_complete()`
 
     expect_check_pass(
-        check_vec_non_negative(
+        validate_vec_non_negative(
             c(0, 0, 0, NA),
             arg_name = "hyp_weight"
         )
@@ -89,32 +89,32 @@ test_that("check_vec_non_negative with NAs", {
 })
 
 
-# check_vec_complete_sum ----------------------------------------------
-test_that("check_vec_complete_sum works", {
+# validate_vec_complete_sum ----------------------------------------------
+test_that("validate_vec_complete_sum works", {
     expect_check_pass(
-        check_vec_complete_sum(
+        validate_vec_complete_sum(
             c(0, 0.2, 0.3, 0.4, 0.1)
         )
     )
 
     expect_check_fail(
-        check_vec_complete_sum(
+        validate_vec_complete_sum(
             c(0, 0.2, 0.3, 0.4, 0)
         )
     )
 })
 
-test_that("check_vec_complete_sum with tolerance", {
+test_that("validate_vec_complete_sum with tolerance", {
     # fails with the default tolerance
     expect_check_fail(
-        check_vec_complete_sum(
+        validate_vec_complete_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1)
         )
     )
 
     # passes with more permissive tolerance
     expect_check_pass(
-        check_vec_complete_sum(
+        validate_vec_complete_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1),
             tolerance = 0.0001
         )
@@ -122,17 +122,17 @@ test_that("check_vec_complete_sum with tolerance", {
 })
 
 
-# check_vec_incomplete_sum --------------------------------------------
+# validate_vec_incomplete_sum --------------------------------------------
 
-test_that("check_vec_incomplete_sum works", {
+test_that("validate_vec_incomplete_sum works", {
     expect_check_pass(
-        check_vec_incomplete_sum(
+        validate_vec_incomplete_sum(
             c(0, 0.2, 0.3, 0.4, 0, NA, NA)
         )
     )
 
     expect_check_fail(
-        check_vec_incomplete_sum(
+        validate_vec_incomplete_sum(
             c(0, 0.2, 0.3, 0.4, NA, 0.1)
         )
     )
