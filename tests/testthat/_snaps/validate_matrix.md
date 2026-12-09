@@ -274,9 +274,9 @@
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
       1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
+      2 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.    
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
+      4 vec_complete_sum TRUE   Row 3: {.emph complete} and sums up to {.field 1}.    
 
 ---
 
@@ -292,9 +292,9 @@
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
       1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum FALSE  Row 3: {.emph complete} row with a sum not equal to {~
+      2 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.    
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
+      4 vec_complete_sum FALSE  Row 3: {.emph complete} and does not sum up to {.fiel~
 
 # validate_matrix_row_sum with tolerance
 
@@ -309,9 +309,9 @@
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
       1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
-      2 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
+      2 vec_complete_sum FALSE  Row 1: {.emph complete} and does not sum up to {.fiel~
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
+      4 vec_complete_sum TRUE   Row 3: {.emph complete} and sums up to {.field 1}.    
 
 ---
 
@@ -326,9 +326,9 @@
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
       1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
+      2 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.    
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
+      4 vec_complete_sum TRUE   Row 3: {.emph complete} and sums up to {.field 1}.    
 
 # validate_matrix_row_sum works with incomplete rows
 
@@ -381,8 +381,8 @@
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
       1 vec_complete_sum   FALSE  Some {.emph complete} row sums are not equal to {.f~
-      2 vec_complete_sum   FALSE  Row 1: {.emph complete} row with a sum not equal to~
-      3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
+      2 vec_complete_sum   FALSE  Row 1: {.emph complete} and does not sum up to {.fi~
+      3 vec_complete_sum   TRUE   Row 2: {.emph complete} and sums up to {.field 1}.  
       4 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
       5 vec_incomplete_sum FALSE  Row 3: {.emph incomplete} row with a sum greater th~
       6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
@@ -400,9 +400,9 @@
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
       1 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
-      2 vec_complete_sum   TRUE   Row 1: {.emph complete} row with a sum equal to {.f~
-      3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
-      4 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum equal to {.f~
+      2 vec_complete_sum   TRUE   Row 1: {.emph complete} and sums up to {.field 1}.  
+      3 vec_complete_sum   TRUE   Row 2: {.emph complete} and sums up to {.field 1}.  
+      4 vec_complete_sum   TRUE   Row 3: {.emph complete} and sums up to {.field 1}.  
       5 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
       6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
 
@@ -424,7 +424,7 @@
       2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
       3 vec_incomplete_sum TRUE   Row 5: {.emph incomplete} row with a sum less than ~
       4 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
-      5 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
-      6 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum equal to {.f~
-      7 vec_complete_sum   TRUE   Row 4: {.emph complete} row with a sum equal to {.f~
+      5 vec_complete_sum   TRUE   Row 2: {.emph complete} and sums up to {.field 1}.  
+      6 vec_complete_sum   TRUE   Row 3: {.emph complete} and sums up to {.field 1}.  
+      7 vec_complete_sum   TRUE   Row 4: {.emph complete} and sums up to {.field 1}.  
 

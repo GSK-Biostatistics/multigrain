@@ -7,7 +7,7 @@
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
       x Some complete row sums are not equal to 1.
-      x Row 9: complete row with a sum not equal to 1.
+      x Row 9: complete and does not sum up to 1.
 
 # calc_power_pvals complains when users passes anything via dots
 

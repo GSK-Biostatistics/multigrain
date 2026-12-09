@@ -150,7 +150,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum TRUE   {.arg hyp_constraint} is {.emph complete} and sums up~
 
 ---
 
@@ -164,7 +164,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum FALSE  {.arg hyp_constraint} is {.emph complete} and does no~
 
 # validate_vec_complete_sum with tolerance
 
@@ -178,7 +178,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum FALSE  {.arg hyp_constraint} is {.emph complete} and does no~
 
 ---
 
@@ -192,7 +192,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum TRUE   {.arg hyp_constraint} is {.emph complete} and sums up~
 
 # validate_vec_complete_sum with a matrix row
 
@@ -204,9 +204,9 @@
       result
     Output
       # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
+        check            passed message                                           
+        <chr>            <lgl>  <chr>                                             
+      1 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.
 
 ---
 
@@ -220,7 +220,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
+      1 vec_complete_sum FALSE  Row 1: {.emph complete} and does not sum up to {.fiel~
 
 # validate_vec_incomplete_sum works
 
@@ -290,7 +290,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum TRUE   {.arg hyp_constraint} is {.emph complete} and sums up~
 
 ---
 
@@ -304,7 +304,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum FALSE  {.arg hyp_constraint} is {.emph complete} and does no~
 
 ---
 
@@ -318,7 +318,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum FALSE  {.arg hyp_constraint} is {.emph complete} and does no~
 
 ---
 
@@ -332,7 +332,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+      1 vec_complete_sum TRUE   {.arg hyp_constraint} is {.emph complete} and sums up~
 
 ---
 
@@ -372,9 +372,9 @@
       result
     Output
       # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
+        check            passed message                                           
+        <chr>            <lgl>  <chr>                                             
+      1 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.
 
 ---
 
@@ -388,7 +388,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
+      1 vec_complete_sum FALSE  Row 1: {.emph complete} and does not sum up to {.fiel~
 
 ---
 
@@ -402,7 +402,7 @@
       # A tibble: 1 x 3
         check            passed message                                               
         <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
+      1 vec_complete_sum FALSE  Row 1: {.emph complete} and does not sum up to {.fiel~
 
 ---
 
@@ -415,9 +415,9 @@
       result
     Output
       # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
+        check            passed message                                           
+        <chr>            <lgl>  <chr>                                             
+      1 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.
 
 ---
 
