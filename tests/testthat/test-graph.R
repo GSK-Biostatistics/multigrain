@@ -73,20 +73,6 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
     })
 })
 
-test_that("multigrain_graph accepts an integer tolerance", {
-    expect_no_error(
-        mg <- multigrain_graph(
-            hyp_weight = c(0.5, 0.5),
-            trans_matrix = matrix(
-                c(0, 1, 1, 0),
-                nrow = 2
-            ),
-            tolerance = 0L
-        )
-    )
-
-    expect_identical(graph_get_tolerance(mg), 0)
-})
 
 # multigrain_graph -------------------------------------------------------
 test_that("multigrain_graph() works", {
@@ -112,6 +98,20 @@ test_that("multigrain_graph() works", {
     )
 })
 
+test_that("multigrain_graph accepts an integer tolerance", {
+    expect_no_error(
+        mg <- multigrain_graph(
+            hyp_weight = c(0.5, 0.5),
+            trans_matrix = matrix(
+                c(0, 1, 1, 0),
+                nrow = 2
+            ),
+            tolerance = 0L
+        )
+    )
+
+    expect_identical(graph_get_tolerance(mg), 0)
+})
 
 # is_multigrain_graph ----------------------------------------------------
 test_that("is_multigrain_graph", {
