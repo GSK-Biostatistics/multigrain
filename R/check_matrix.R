@@ -151,7 +151,7 @@ check_matrix_row_sum <- function(
 
     matrix_rows <- pull_rows(x)
 
-    check_result <- purrr::imap(
+    check_results_df <- purrr::imap(
         matrix_rows,
         \(x, idx) {
             check_vec_sum(
@@ -162,9 +162,7 @@ check_matrix_row_sum <- function(
                 row_num = idx
             )
         }
-    )
-
-    check_results_df <- check_result |>
+    ) |>
         purrr::list_rbind()
 
     process_row_sum_results(
