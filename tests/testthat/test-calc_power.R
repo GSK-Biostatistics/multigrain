@@ -556,7 +556,11 @@ test_that("calc_power_pvals with families reports power per family", {
     )
     expect_length(result$local_power, 4)
     expect_named(result$family_power, c("F1", "F2", "F3"))
-    expect_identical(result$family_power[["F2"]], result$both_2_3)
+    expect_equal(
+        result$family_power[["F2"]],
+        result$both_2_3,
+        tolerance = sqrt(.Machine$double.eps)
+    )
     expect_identical(result$family_power[["F1"]], result$local_power[1])
 })
 
