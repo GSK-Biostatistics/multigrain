@@ -26,5 +26,5 @@
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
       1 vec_complete_sum   FALSE  Some {.emph complete} rows sums are not equal to {.~
-      2 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums as greater than o~
+      2 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums are greater than ~
 

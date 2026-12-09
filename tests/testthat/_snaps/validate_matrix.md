@@ -362,7 +362,7 @@
       # A tibble: 5 x 3
         check              passed message                                             
         <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums as greater than o~
+      1 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums are greater than ~
       2 vec_incomplete_sum FALSE  Row 1: {.emph incomplete} row with a sum greater th~
       3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum less than ~
       4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
@@ -383,7 +383,7 @@
       1 vec_complete_sum   FALSE  Some {.emph complete} rows sums are not equal to {.~
       2 vec_complete_sum   FALSE  Row 1: {.emph complete} row with a sum not equal to~
       3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
-      4 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums as greater than o~
+      4 vec_incomplete_sum FALSE  Some {.emph incomplete} rows sums are greater than ~
       5 vec_incomplete_sum FALSE  Row 3: {.emph incomplete} row with a sum greater th~
       6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
 
