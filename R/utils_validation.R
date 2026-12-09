@@ -44,8 +44,15 @@ check_result_tibble <- function(check, passed, message) {
 
 #' Extract the row number from a check message
 #'
+#' For matrix validation some checks are run row-wise and the results accumulate
+#' in a tibble. This tibble is then aggregated into 1 or 2 rows (depending on
+#' the matrix having both complete and incomplete rows). The row gets recorded
+#' during the row check, but not available when producing the final output
+#' (where it is needed for reordering).
+#'
 #' @param message Character vector of messages, e.g. `"Row 2: ..."`.
-#' @return Character vector of extracted row numbers (`NA` if no match).
+#'
+#' @return Integer vector of extracted row numbers (`NA` if no match).
 #' @noRd
 extract_row_num <- function(message) {
     m <- regexpr("(?<=Row )\\d+", message, perl = TRUE)
