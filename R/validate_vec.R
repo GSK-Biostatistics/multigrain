@@ -18,7 +18,7 @@
 #'   returned message.
 #'
 #' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
-#' @name check_vec
+#' @name validate_vec
 #' @noRd
 NULL
 
