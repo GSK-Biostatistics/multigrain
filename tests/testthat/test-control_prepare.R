@@ -34,8 +34,8 @@ test_that("default_control", {
     expect_identical(
         default_ctrl$global_opt,
         list(
-            pcrossover = 0.2,
-            pmutation = 0.8,
+            pcrossover = 0,
+            pmutation = 1,
             maxiter = 1e+05,
             popSize = 200,
             run = 200,
@@ -82,8 +82,8 @@ test_that("control_prepare injects the expected defaults", {
     expect_identical(
         prep_ctrl$global_opt,
         list(
-            pcrossover = 0.2,
-            pmutation = 0.8,
+            pcrossover = 0,
+            pmutation = 1,
             maxiter = 1e+05,
             popSize = 200L,
             run = 200,
@@ -278,4 +278,20 @@ test_that("control_prepare with control_global and optimArgs", {
             bar = "baz"
         )
     )
+})
+
+test_that("control_prepare calibrates the population size on graph nodes", {
+    test_pvals <- matrix(stats::runif(1000 * 20), ncol = 20)
+
+    # one node per hypothesis by default
+    prep_ctrl <- control_prepare(multigrain_control(), pvals = test_pvals)
+    expect_identical(prep_ctrl$global_opt$popSize, 500L)
+
+    # one node per family
+    prep_ctrl <- control_prepare(
+        multigrain_control(),
+        pvals = test_pvals,
+        num_nodes = 6L
+    )
+    expect_identical(prep_ctrl$global_opt$popSize, 240L)
 })

@@ -23,8 +23,7 @@ test_that("calc_power_pvals throws errors for incorrect graph structure", {
                 custom_obj = custom_objective
             )
         ),
-        "G must be an m x m matrix matching ncol(pvals)",
-        fixed = TRUE
+        "The graph has 3 nodes but `pvals` has 10 columns."
     )
 
     expect_error(
@@ -519,4 +518,133 @@ test_that(".eval_custom_power complains", {
         .eval_custom_power(list(bad = "not a function"), rej),
         "must be a function"
     )
+})
+
+# Families of hypotheses --------------------------------------------------
+
+test_that("calc_power_pvals with families reports power per family", {
+    fams <- family_spec(list(1, 2:3, 4), test = "hommel")
+    hyp_weight <- c(1, 0, 0)
+    trans_matrix <- matrix(
+        c(
+            0, 1, 0,
+            0, 0, 1,
+            1, 0, 0
+        ),
+        nrow = 3,
+        byrow = TRUE
+    )
+
+    result <- calc_power_pvals(
+        pvals_fixture[1:1e4, 1:4],
+        hyp_weight = hyp_weight,
+        trans_matrix = trans_matrix,
+        custom_power = list(both_2_3 = function(x) x[2] && x[3]),
+        families = fams
+    )
+
+    expect_named(
+        result,
+        c(
+            "local_power",
+            "exp_rejections",
+            "disj_power",
+            "conj_power",
+            "family_power",
+            "both_2_3"
+        )
+    )
+    expect_length(result$local_power, 4)
+    expect_named(result$family_power, c("F1", "F2", "F3"))
+    expect_equal(
+        result$family_power[["F2"]],
+        result$both_2_3,
+        tolerance = sqrt(.Machine$double.eps)
+    )
+    expect_identical(result$family_power[["F1"]], result$local_power[1])
+})
+
+test_that("calc_power_pvals with singleton families equals no families", {
+    pvals <- pvals_fixture[1:1e4, 1:4]
+    gr <- make_test_graph(4, seed = 8)
+
+    no_fam <- calc_power_pvals(pvals, gr$w, gr$G)
+    singletons <- calc_power_pvals(
+        pvals,
+        gr$w,
+        gr$G,
+        families = family_spec(as.list(1:4), test = "hommel")
+    )
+
+    expect_identical(singletons[names(no_fam)], no_fam)
+    expect_identical(
+        unname(singletons$family_power),
+        unname(no_fam$local_power)
+    )
+})
+
+test_that("calc_power_pvals checks families dimensions", {
+    fams <- family_spec(list(1, 2:3), test = "hommel")
+    pvals <- pvals_fixture[1:100, 1:3]
+
+    expect_snapshot(error = TRUE, {
+        calc_power_pvals(
+            pvals,
+            hyp_weight = c(0.5, 0.25, 0.25),
+            trans_matrix = matrix(0.5, 3, 3) - diag(0.5, 3),
+            families = fams
+        )
+    })
+    expect_snapshot(error = TRUE, {
+        calc_power_pvals(
+            pvals[, 1:2],
+            hyp_weight = c(0.5, 0.5),
+            trans_matrix = matrix(c(0, 1, 1, 0), nrow = 2),
+            families = fams
+        )
+    })
+    expect_snapshot(error = TRUE, {
+        calc_power_pvals(
+            pvals,
+            hyp_weight = c(0.5, 0.5),
+            trans_matrix = matrix(c(0, 1, 1, 0), nrow = 2),
+            families = list(1, 2:3)
+        )
+    })
+})
+
+test_that("calc_power_pvals checks node count when families is NULL", {
+    pvals <- pvals_fixture[1:100, 1:4]
+    expect_snapshot(error = TRUE, {
+        calc_power_pvals(
+            pvals,
+            hyp_weight = c(0.5, 0.25, 0.25),
+            trans_matrix = matrix(0.5, 3, 3) - diag(0.5, 3)
+        )
+    })
+})
+
+test_that("calc_power_pvals rejects NA, NaN, Inf, and out-of-range pvals", {
+    fams <- family_spec(list(1:2, 3), test = c("hommel", "hommel"))
+    w3 <- c(0.5, 0.5, 0)
+    G3 <- matrix(c(0, 0.5, 0.5, 0.5, 0, 0.5, 0.5, 0.5, 0), nrow = 3)
+    w2 <- c(1, 0)
+    G2 <- matrix(c(0, 1, 1, 0), nrow = 2)
+
+    for (bad in list(NA_real_, NaN, -0.1, 1.5, Inf)) {
+        p <- matrix(c(bad, 0.001, 0.5), nrow = 1)
+        expect_error(
+            calc_power_pvals(p, hyp_weight = w3, trans_matrix = G3),
+            "must contain values between 0 and 1"
+        )
+        expect_error(
+            calc_power_pvals(
+                p,
+                hyp_weight = w2,
+                trans_matrix = G2,
+                families = fams
+            ),
+            "must contain values between 0 and 1"
+        )
+    }
 })

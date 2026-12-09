@@ -15,11 +15,13 @@ graph_constraint(
 }
 \arguments{
 \item{hyp_constraint}{A numeric vector defining the constraints on the
-hypothesis weight vector. If \code{NULL}, all hypothesis weights are free
-parameters to be optimised.}
+hypothesis weight vector (or on family weights when \code{families} is supplied
+to \code{\link[=graph_optimise]{graph_optimise()}}). If \code{NULL}, all weights are free parameters to be
+optimised.}
 
 \item{trans_constraint}{A numeric matrix defining the constraints on the
-transition matrix between hypotheses. If \code{NULL}, all transition matrix
+transition matrix between hypotheses (or between families when \code{families}
+is supplied to \code{\link[=graph_optimise]{graph_optimise()}}). If \code{NULL}, all transition matrix
 weights are free parameters to be optimised, except for diagonal elements
 which remain set to 0.}
 

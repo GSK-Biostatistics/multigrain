@@ -876,3 +876,75 @@ test_that("graph constraint attributes", {
         sqrt(.Machine$double.eps)
     )
 })
+
+test_that("names = \"auto\" works explicitly and tracks auto_names attribute", {
+    gc_default <- graph_constraint(hyp_constraint = c(NA, 0.4, NA))
+    gc_auto <- graph_constraint(
+        hyp_constraint = c(NA, 0.4, NA),
+        names = "auto"
+    )
+    gc_free_default <- graph_constraint_free(3)
+    gc_free_auto <- graph_constraint_free(3, names = "auto")
+    gc_explicit <- graph_constraint_free(3, names = c("A", "B", "C"))
+
+    expect_identical(graph_constraint_get_names(gc_auto), c("H1", "H2", "H3"))
+    expect_identical(
+        graph_constraint_get_names(gc_free_auto),
+        c("H1", "H2", "H3")
+    )
+    expect_true(attr(gc_default, "auto_names"))
+    expect_true(attr(gc_auto, "auto_names"))
+    expect_true(attr(gc_free_default, "auto_names"))
+    expect_true(attr(gc_free_auto, "auto_names"))
+    expect_false(attr(gc_explicit, "auto_names"))
+})
+
+test_that("auto_names attribute survives validation and modification", {
+    gc <- graph_constraint_free(3)
+
+    # Validation with diagnose = FALSE and diagnose = TRUE (#60 / #63)
+    gc_val <- validate_graph_constraint(gc, diagnose = FALSE)
+    expect_true(attr(gc_val, "auto_names"))
+    gc_diag <- suppressMessages(
+        validate_graph_constraint(gc, diagnose = TRUE)
+    )
+    expect_true(attr(gc_diag, "auto_names"))
+
+    # Unnamed modifications preserve auto_names = TRUE
+    gc_dollar <- gc
+    gc_dollar$hyp_constraint <- c(0.5, NA, NA)
+    expect_true(attr(gc_dollar, "auto_names"))
+
+    gc_dbl <- gc
+    gc_dbl[["hyp_constraint"]] <- c(0.5, NA, NA)
+    expect_true(attr(gc_dbl, "auto_names"))
+
+    gc_sgl <- gc
+    gc_sgl["hyp_constraint"] <- c(0.5, NA, NA)
+    expect_true(attr(gc_sgl, "auto_names"))
+
+    gc_tc <- gc
+    gc_tc$trans_constraint <- matrix(
+        c(0, NA, NA, NA, 0, NA, 0, 1, 0),
+        nrow = 3,
+        byrow = TRUE
+    )
+    expect_true(attr(gc_tc, "auto_names"))
+
+    # Named modifications clear auto_names to FALSE
+    gc_named <- gc
+    gc_named$hyp_constraint <- c(X = 0.5, Y = NA, Z = NA)
+    expect_false(attr(gc_named, "auto_names"))
+    expect_identical(graph_constraint_get_names(gc_named), c("X", "Y", "Z"))
+
+    gc_tc_named <- gc
+    tc_named <- matrix(
+        c(0, NA, NA, NA, 0, NA, 0, 1, 0),
+        nrow = 3,
+        byrow = TRUE,
+        dimnames = list(c("X", "Y", "Z"), c("X", "Y", "Z"))
+    )
+    gc_tc_named$trans_constraint <- tc_named
+    expect_false(attr(gc_tc_named, "auto_names"))
+    expect_identical(graph_constraint_get_names(gc_tc_named), c("X", "Y", "Z"))
+})

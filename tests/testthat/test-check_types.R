@@ -127,3 +127,16 @@ test_that("check_integerish", {
 
     expect_no_error(check_integerish(NULL, allow_null = TRUE))
 })
+
+test_that("check_pvals validates p-value range and finiteness", {
+    expect_no_error(check_pvals(matrix(c(0, 0.5, 1, 0.01), nrow = 2)))
+    expect_no_error(check_pvals(matrix(numeric(0), nrow = 0, ncol = 3)))
+
+    for (bad in list(NA_real_, NaN, -0.1, 1.5, Inf, -Inf)) {
+        p <- matrix(c(0.1, bad, 0.2, 0.3), nrow = 2)
+        expect_error(
+            check_pvals(p),
+            "must contain values between 0 and 1"
+        )
+    }
+})

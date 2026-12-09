@@ -2,12 +2,31 @@
 
 ## New functionality
 
+* New `family_spec()` and `families` argument of `graph_optimise()` and
+  `calc_power_pvals()`: optimise graphs whose nodes are families of hypotheses
+  (Maurer and Bretz, 2014). Hypotheses within a family are tested with
+  Hommel's, Hochberg's, Holm's, or fixed-sequence procedures, and a family
+  passes its weight on only when all of its hypotheses are rejected. With
+  `families`, `calc_power_pvals()` also returns `family_power`. See the new
+  article "Families of hypotheses".
+
 ## Changes
 
+* `calc_power_pvals()` and `graph_optimise()` now error if `pvals` contains
+  `NA`, `NaN`, infinite, or out-of-range (`< 0` or `> 1`) values. Previously,
+  `NA` p-values were silently never rejected when `families = NULL`.
 * Renamed the `multigrain_verbosity`option to `multigrain.verbosity`. The retrieval function (`multigrain_verbosity()`) remains unchanged.
 
 ## Minor improvements and bug fixes
 
+* Fixed a bug where passing `names = "auto"` explicitly to
+  `graph_constraint_free()` or `graph_constraint()` failed with a length error.
+* The global search in `graph_optimise()` now uses a "split-merge" mutation
+  instead of the per-parameter truncated Cauchy mutation. Each mutation works
+  on one decoded weight vector or transition row: it either merges two edges
+  (the smaller gives its weight to the larger) or moves weight between two edges
+  by a reflected Cauchy step. The default global search disables crossover
+  (`pcrossover = 0`) and mutates every individual (`pmutation = 1`).
 * `calc_power_pvals()` now validates `hyp_weight` and `trans_matrix` with an
   optional `tolerance` (similar to `is_graph_valid()`).
 * `is_graph_valid()` now prints a detailed, per-check breakdown of why a

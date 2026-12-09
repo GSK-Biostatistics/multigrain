@@ -6,14 +6,17 @@ new_graph_constraint <- function(
     hyp_constraint = double(),
     trans_constraint = matrix(double()),
     names = character(),
-    tolerance = sqrt(.Machine$double.eps)
+    tolerance = sqrt(.Machine$double.eps),
+    auto_names = FALSE
 ) {
     stopifnot(
         is.double(hyp_constraint),
         is.double(trans_constraint),
         is.matrix(trans_constraint),
         is.character(names),
-        is.double(tolerance)
+        is.double(tolerance),
+        is.logical(auto_names),
+        length(auto_names) == 1L
     )
 
     if (!rlang::is_empty(names)) {
@@ -28,7 +31,8 @@ new_graph_constraint <- function(
         ),
         class = "multigrain_graph_constraint",
         m = length(hyp_constraint),
-        tolerance = tolerance
+        tolerance = tolerance,
+        auto_names = isTRUE(auto_names)
     )
 }
 
@@ -59,10 +63,12 @@ new_graph_constraint <- function(
 #' hypotheses.
 #'
 #' @param hyp_constraint A numeric vector defining the constraints on the
-#'   hypothesis weight vector. If `NULL`, all hypothesis weights are free
-#'   parameters to be optimised.
+#'   hypothesis weight vector (or on family weights when `families` is supplied
+#'   to [graph_optimise()]). If `NULL`, all weights are free parameters to be
+#'   optimised.
 #' @param trans_constraint A numeric matrix defining the constraints on the
-#'   transition matrix between hypotheses. If `NULL`, all transition matrix
+#'   transition matrix between hypotheses (or between families when `families`
+#'   is supplied to [graph_optimise()]). If `NULL`, all transition matrix
 #'   weights are free parameters to be optimised, except for diagonal elements
 #'   which remain set to 0.
 #' @inheritParams rlang::args_dots_empty
@@ -134,7 +140,8 @@ graph_constraint <- function(
 
     num_hyp <- length(hyp_constraint)
 
-    if (missing(names)) {
+    auto_names <- missing(names) || identical(names, "auto")
+    if (auto_names) {
         names <- build_hyp_names(num_hyp)
     }
 
@@ -149,7 +156,8 @@ graph_constraint <- function(
             hyp_constraint = hyp_constraint,
             trans_constraint = trans_constraint,
             names = names,
-            tolerance = tolerance
+            tolerance = tolerance,
+            auto_names = auto_names
         ),
         diagnose = diagnose
     )
@@ -188,11 +196,9 @@ graph_constraint_free <- function(num_hyp, names = "auto") {
     hyp_constraint <- hyp_constraint_free(num_hyp)
     trans_constraint <- trans_constraint_free(num_hyp)
 
-    if (missing(names)) {
-        names <- build_hyp_names(num_hyp)
-    }
+    auto_names <- missing(names) || identical(names, "auto")
 
-    if (length(names) != num_hyp) {
+    if (!auto_names && length(names) != num_hyp) {
         cli::cli_abort(
             "{.arg names} must have {num_hyp} elements. It has {length(names)}."
         )
@@ -201,7 +207,7 @@ graph_constraint_free <- function(num_hyp, names = "auto") {
     graph_constraint(
         hyp_constraint = hyp_constraint,
         trans_constraint = trans_constraint,
-        names = names
+        names = if (auto_names) "auto" else names
     )
 }
 
@@ -380,14 +386,14 @@ summary.multigrain_graph_constraint <- function(object, ...) {
         dots$diagnose <- FALSE
     }
 
-    hyp_constraint_names <- names(x$hyp_constraint)
-
     if (is.vector(value) && rlang::is_named(value)) {
         hyp_constraint_names <- names(value)
-    }
-
-    if (is.matrix(value) && !rlang::is_empty(dimnames(value)[[1]])) {
+    } else if (is.matrix(value) && !rlang::is_empty(dimnames(value)[[1]])) {
         hyp_constraint_names <- dimnames(value)[[1]]
+    } else if (isTRUE(attr(x, "auto_names"))) {
+        hyp_constraint_names <- "auto"
+    } else {
+        hyp_constraint_names <- names(x$hyp_constraint)
     }
 
     if (i == "hyp_constraint") {

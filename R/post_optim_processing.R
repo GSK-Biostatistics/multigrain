@@ -188,9 +188,19 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
 #'
 #' @returns Logical scalar; `TRUE` if any constraint is violated.
 #' @noRd
+# Note: when `families` is non-NULL, `marg_power` (`local_power`) is indexed
+# by elementary hypothesis (1..m) whereas `hyp_weight` is indexed by family
+# (1..M). `power_constraint` is not currently supported alongside `families`
+# (guarded in `prune_graph()`).
 .marginal_violated <- function(marg_power, constrained_idx, power_constraint) {
     if (length(constrained_idx) == 0L) {
         return(FALSE)
+    }
+    if (length(power_constraint) != length(marg_power)) {
+        cli::cli_abort(
+            "{.arg power_constraint} must have length {length(marg_power)}, \\
+            not {length(power_constraint)}."
+        )
     }
     any(marg_power[constrained_idx] < power_constraint[constrained_idx])
 }
@@ -211,6 +221,7 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
 #' @param constrained_idx Integer vector; which hypotheses carry marginal
 #'   constraints.
 #' @param power_constraint Numeric vector of marginal thresholds.
+#' @param families `NULL` or a `multigrain_family_spec` object.
 #'
 #' @returns A list with `hyp_weight`, `trans_matrix`, `power_best`, and
 #'   `accepted` (logical).
@@ -224,6 +235,7 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
     constrained_idx,
     power_constraint,
     alpha = 0.025,
+    families = NULL,
     tolerance = sqrt(.Machine$double.eps)
 ) {
     power_all <- calc_power_pvals(
@@ -232,6 +244,7 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
         trans_matrix = trans_matrix,
         alpha = alpha,
         custom_power = trial_success,
+        families = families,
         tolerance = tolerance
     )
 
@@ -282,6 +295,8 @@ repair_graph <- function(hyp_weight, trans_matrix, graph_constraint) {
 #'   [normalise_sum()] during mass redistribution. Defaults to
 #'   `sqrt(.Machine$double.eps)`.
 #'
+#' @param families `NULL` or a `multigrain_family_spec` object.
+#'
 #' @returns A list with elements `hyp_weight` (pruned weights), `trans_matrix`
 #'   (unchanged), and `power_best` (the best power achieved).
 #'
@@ -295,7 +310,8 @@ prune_hyp_weights <- function(
     alpha = 0.025,
     gamma = 1,
     power_constraint = NULL,
-    tolerance = sqrt(.Machine$double.eps)
+    tolerance = sqrt(.Machine$double.eps),
+    families = NULL
 ) {
     power_all <- calc_power_pvals(
         pvals,
@@ -303,6 +319,7 @@ prune_hyp_weights <- function(
         trans_matrix = trans_matrix,
         alpha = alpha,
         custom_power = trial_success,
+        families = families,
         tolerance = tolerance
     )
     power_best <- power_all$custom_power
@@ -342,6 +359,7 @@ prune_hyp_weights <- function(
             power_best = power_best,
             constrained_idx = constrained_idx,
             power_constraint = power_constraint,
+            families = families,
             tolerance = tolerance
         )
 
@@ -384,6 +402,8 @@ prune_hyp_weights <- function(
 #'   [normalise_sum()] during mass redistribution. Defaults to
 #'   `sqrt(.Machine$double.eps)`.
 #'
+#' @param families `NULL` or a `multigrain_family_spec` object.
+#'
 #' @returns A list with elements `hyp_weight` (unchanged), `trans_matrix`
 #'   (pruned edges), and `power_best` (the best power achieved).
 #'
@@ -398,7 +418,8 @@ prune_edges <- function(
     alpha = 0.025,
     gamma = 1,
     power_constraint = NULL,
-    tolerance = sqrt(.Machine$double.eps)
+    tolerance = sqrt(.Machine$double.eps),
+    families = NULL
 ) {
     G_best <- trans_matrix
 
@@ -443,6 +464,7 @@ prune_edges <- function(
                 power_best = power_best,
                 constrained_idx = constrained_idx,
                 power_constraint = power_constraint,
+                families = families,
                 tolerance = tolerance
             )
 
@@ -479,6 +501,8 @@ prune_edges <- function(
 #'   that are non-`NA` impose a marginal-power requirement. Defaults to `NULL`
 #'   (no marginal constraints).
 #'
+#' @param families `NULL` or a `multigrain_family_spec` object.
+#'
 #' @returns A list with elements `hyp_weight` and `trans_matrix`, the pruned
 #' graph.
 #'
@@ -492,9 +516,18 @@ prune_graph <- function(
     alpha = 0.025,
     gamma = 1,
     power_constraint = NULL,
+    families = NULL,
     verbose = c("info", "detail", "silent")
 ) {
     verbose <- rlang::arg_match(verbose)
+
+    if (!is.null(families) && !is.null(power_constraint)) {
+        cli::cli_abort(
+            "{.arg power_constraint} is not supported when {.arg families} \\
+            is supplied (local power is indexed by hypothesis while graph \\
+            weights are indexed by family)."
+        )
+    }
 
     if (verbose != "silent") {
         cli::cli_progress_step("Pruning redundant weights and edges")
@@ -514,7 +547,8 @@ prune_graph <- function(
         alpha = alpha,
         gamma = gamma,
         power_constraint = power_constraint,
-        tolerance = tolerance
+        tolerance = tolerance,
+        families = families
     )
 
     pruned <- prune_edges(
@@ -527,7 +561,8 @@ prune_graph <- function(
         gamma = gamma,
         power_best = pruned_weights$power_best,
         power_constraint = power_constraint,
-        tolerance = tolerance
+        tolerance = tolerance,
+        families = families
     )
 
     list(
