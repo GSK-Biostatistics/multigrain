@@ -9,7 +9,6 @@ graph_constraint(
   trans_constraint = NULL,
   ...,
   names = "auto",
-  diagnose = FALSE,
   tolerance = sqrt(.Machine$double.eps)
 )
 }
@@ -29,13 +28,13 @@ which remain set to 0.}
 not provided it defaults to \code{"auto"} meaning the hypotheses will be
 automatically named \code{"H1"}, \code{"H2"}, and so on.}
 
-\item{diagnose}{A logical value enabling detailed diagnosis. Default is
-\code{FALSE}.}
-
 \item{tolerance}{numeric >= 0. Differences smaller than \code{tolerance} will not
 be reported. The default value is close to \code{1.5e-8} -
 i.e. \code{sqrt(.Machine$double.eps)} (the standard R definition of
 "practically equal", as used by \code{\link[base:all.equal]{base::all.equal()}}).}
+
+\item{diagnose}{A logical value enabling detailed diagnosis. Default is
+\code{FALSE}.}
 }
 \value{
 A \verb{multigrain_graph constraint} object containing:
