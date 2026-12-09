@@ -96,7 +96,7 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
                     "are not equal to {{.field {compare_to}}}"
                 ),
                 !complete & passed ~ glue::glue(
-                    "are less than {{.field {compare_to}}}}"
+                    "are less than {{.field {compare_to}}}"
                 ),
                 !complete &
                     !passed ~ glue::glue(

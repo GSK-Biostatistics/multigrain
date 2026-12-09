@@ -132,11 +132,39 @@ validate_matrix_complete <- function(
 
 
 # Matrix values are not greater than 1 -----------------------------------
-validate_matrix_upper_bound <- validate_vec_upper_bound
+validate_matrix_upper_bound <- function(
+    x,
+    upper_bound_value = 1,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    tolerance = sqrt(.Machine$double.eps)
+) {
+    arg_name <- rlang::arg_match(arg_name)
 
+    validate_vec_upper_bound(
+        x,
+        upper_bound_value = upper_bound_value,
+        arg_name = arg_name,
+        tolerance = tolerance
+    )
+}
 # Matrix values are not less than 0 --------------------------------------
-validate_matrix_non_negative <- validate_vec_non_negative
+validate_matrix_non_negative <- function(
+    x,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    )
+) {
+    arg_name <- rlang::arg_match(arg_name)
 
+    validate_vec_non_negative(
+        x,
+        arg_name = arg_name
+    )
+}
 # Matrix rows sums -------------------------------------------------------
 
 validate_matrix_row_sum <- function(

@@ -144,8 +144,7 @@ test_that("validate_matrix_upper_bound works", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            ),
-            arg_name = "trans_constraint"
+            )
         )
     )
 
@@ -159,8 +158,7 @@ test_that("validate_matrix_upper_bound works", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            ),
-            arg_name = "trans_constraint"
+            )
         )
     )
 })
@@ -178,8 +176,7 @@ test_that("validate_matrix_upper_bound passes with NAs", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            ),
-            arg_name = "trans_constraint"
+            )
         )
     )
 })
@@ -198,18 +195,14 @@ test_that("validate_matrix_upper_bound with tolerance", {
 
     # fails with the default tolerance
     expect_validation_fail(
-        validate_matrix_upper_bound(
-            mg,
-            arg_name = "trans_constraint"
-        )
+        validate_matrix_upper_bound(mg)
     )
 
     # passes with more permissive tolerance
     expect_validation_pass(
         validate_matrix_upper_bound(
             mg,
-            tolerance = 0.0001,
-            arg_name = "trans_constraint"
+            tolerance = 0.0001
         )
     )
 })
@@ -228,8 +221,7 @@ test_that("validate_matrix_non_negative works", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            ),
-            arg_name = "trans_constraint"
+            )
         )
     )
 
@@ -243,8 +235,7 @@ test_that("validate_matrix_non_negative works", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            ),
-            arg_name = "trans_constraint"
+            )
         )
     )
 })
@@ -261,8 +252,7 @@ test_that("validate_matrix_non_negative passes with NAs", {
                 ),
                 nrow = 3,
                 byrow = TRUE
-            ),
-            arg_name = "trans_constraint"
+            )
         )
     )
 })

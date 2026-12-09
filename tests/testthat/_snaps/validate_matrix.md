@@ -148,7 +148,7 @@
       expr_to_print
     Output
       validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
-          0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
+          0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
     Output
@@ -163,7 +163,7 @@
       expr_to_print
     Output
       validate_matrix_upper_bound(matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 
-          0.9, 0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
+          0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
     Output
@@ -178,7 +178,7 @@
       expr_to_print
     Output
       validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
-          0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
+          0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
     Output
@@ -192,7 +192,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(mg, arg_name = "trans_constraint")
+      validate_matrix_upper_bound(mg)
     Code
       result
     Output
@@ -206,7 +206,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(mg, tolerance = 1e-04, arg_name = "trans_constraint")
+      validate_matrix_upper_bound(mg, tolerance = 1e-04)
     Code
       result
     Output
@@ -221,7 +221,7 @@
       expr_to_print
     Output
       validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
-          0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
+          0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
     Output
@@ -236,7 +236,7 @@
       expr_to_print
     Output
       validate_matrix_non_negative(matrix(c(0, -0.1, 1, 0.5, 0, 0.5, 
-          0.9, 0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
+          0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
     Output
@@ -251,7 +251,7 @@
       expr_to_print
     Output
       validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
-          0.1, 0), nrow = 3, byrow = TRUE), arg_name = "trans_constraint")
+          0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
     Output
