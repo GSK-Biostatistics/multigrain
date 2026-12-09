@@ -89,16 +89,28 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
                 "incomplete"
             ),
             status_string = dplyr::case_when(
-                complete & passed ~ paste("are equal to", compare_to),
-                complete & !passed ~ paste("are not equal to", compare_to),
-                !complete & passed ~ paste("are less than", compare_to),
+                complete & passed ~ glue::glue(
+                    "are equal to {{.field {compare_to}}}"
+                ),
+                complete & !passed ~ glue::glue(
+                    "are not equal to {{.field {compare_to}}}"
+                ),
+                !complete & passed ~ glue::glue(
+                    "are less than {{.field {compare_to}}}}"
+                ),
                 !complete &
-                    !passed ~ paste("as greater than or equal to", compare_to)
+                    !passed ~ glue::glue(
+                    "as greater than or equal to {{.field {compare_to}}}"
+                )
             ),
             msg = dplyr::if_else(
                 .data$passed,
-                glue::glue("All {complete_string} rows sums {status_string}"),
-                glue::glue("Some {complete_string} rows sums {status_string}")
+                glue::glue(
+                    "All {{.emph {complete_string}}} rows sums {status_string}."
+                ),
+                glue::glue(
+                    "Some {{.emph {complete_string}}} rows sums {status_string}."
+                )
             ),
             message = as.character(.data$msg)
         ) |>
