@@ -49,7 +49,7 @@ test_that("validate_vec_upper_bound with tolerance", {
         )
     )
 
-    # passes when we allow it to be more permissive
+    # passes with a more permissive tolerance
     expect_validation_pass(
         validate_vec_upper_bound(
             c(0, 0, 1.0001),
@@ -112,7 +112,7 @@ test_that("validate_vec_complete_sum with tolerance", {
         )
     )
 
-    # passes with more permissive tolerance
+    # passes with a more permissive tolerance
     expect_validation_pass(
         validate_vec_complete_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1),
@@ -172,7 +172,7 @@ test_that("vec_sum dispatches to the correct function", {
         check = "vec_complete_sum"
     )
 
-    # passes with more permissive tolerance
+    # passes with a more permissive tolerance
     expect_validation_pass(
         check_vec_sum(
             c(0.0001, 0.2, 0.3, 0.4, 0.1),
