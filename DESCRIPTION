@@ -84,6 +84,7 @@ Collate:
     'graph_constraint_validation.R'
     'graph_optimal.R'
     'graph_random.R'
+    'graph_validation.R'
     'hyp_constraint_validation.R'
     'import-standalone-obj-type.R'
     'import-standalone-types-check.R'
