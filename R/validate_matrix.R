@@ -13,8 +13,9 @@
 #'   `upper_bound_value`, within `tolerance`.
 #'   * `validate_matrix_non_negative()`: checks all values are greater than or
 #'   equal to `0`.
-#'   * `validate_matrix_complete_row_sum()`: checks the sum of all compete rows
-#'   is 1, within tolerance.
+#'   * `validate_matrix_row_sum()`: checks the row sums match expectations
+#'   (complete rows sum up to 1, within tolerance, while incomplete ones sum up
+#'   to less than 1).
 #'
 #' @param x A numeric matrix.
 #' @param arg_name The name of the argument being validated, used in the
