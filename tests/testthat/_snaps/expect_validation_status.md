@@ -1,4 +1,4 @@
-# expect_check_status derives `check` when not supplied
+# expect_validation_status derives `check` when not supplied
 
     Code
       expr_to_print
@@ -12,7 +12,7 @@
         <chr>     <lgl>  <chr>    
       1 vec_dummy TRUE   it passed
 
-# expect_check_status accepts an explicit `check`
+# expect_validation_status accepts an explicit `check`
 
     Code
       expr_to_print
@@ -26,7 +26,7 @@
         <chr>     <lgl>  <chr>    
       1 vec_dummy FALSE  it failed
 
-# expect_check_pass works
+# expect_validation_pass works
 
     Code
       expr_to_print
@@ -40,7 +40,7 @@
         <chr>     <lgl>  <chr>    
       1 vec_dummy TRUE   it passed
 
-# expect_check_fail works
+# expect_validation_fail works
 
     Code
       expr_to_print
@@ -54,7 +54,7 @@
         <chr>     <lgl>  <chr>    
       1 vec_dummy FALSE  it failed
 
-# expect_check_pass & _fail forward an explicit `check`
+# expect_validation_pass & _fail forward an explicit `check`
 
     Code
       expr_to_print

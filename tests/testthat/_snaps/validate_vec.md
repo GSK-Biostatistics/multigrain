@@ -1,4 +1,4 @@
-# check_vec_complete works
+# validate_vec_complete works
 
     Code
       expr_to_print
@@ -26,7 +26,7 @@
         <chr>        <lgl>  <chr>                                         
       1 vec_complete FALSE  {.arg hyp_constraint} contains missing values.
 
-# check_vec_upper_bound works
+# validate_vec_upper_bound works
 
     Code
       expr_to_print
@@ -54,7 +54,7 @@
         <chr>           <lgl>  <chr>                                                  
       1 vec_upper_bound FALSE  Some {.arg hyp_constraint} values are greater than {.f~
 
-# check_vec_upper_bound with NAs
+# validate_vec_upper_bound with NAs
 
     Code
       expr_to_print
@@ -68,7 +68,7 @@
         <chr>           <lgl>  <chr>                                                  
       1 vec_upper_bound TRUE   All {.arg hyp_constraint} values are less than or equa~
 
-# check_vec_upper_bound with tolerance
+# validate_vec_upper_bound with tolerance
 
     Code
       expr_to_print
@@ -96,7 +96,7 @@
         <chr>           <lgl>  <chr>                                                  
       1 vec_upper_bound TRUE   All {.arg hyp_constraint} values are less than or equa~
 
-# check_vec_non_negative works
+# validate_vec_non_negative works
 
     Code
       expr_to_print
@@ -124,7 +124,7 @@
         <chr>            <lgl>  <chr>                                                 
       1 vec_non_negative FALSE  Some {.arg hyp_constraint} values are less than {.fie~
 
-# check_vec_non_negative with NAs
+# validate_vec_non_negative with NAs
 
     Code
       expr_to_print
@@ -138,7 +138,7 @@
         <chr>            <lgl>  <chr>                                                 
       1 vec_non_negative TRUE   All {.arg hyp_weight} values are greater than or equa~
 
-# check_vec_complete_sum works
+# validate_vec_complete_sum works
 
     Code
       expr_to_print
@@ -166,7 +166,7 @@
         <chr>            <lgl>  <chr>                                                 
       1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
 
-# check_vec_complete_sum with tolerance
+# validate_vec_complete_sum with tolerance
 
     Code
       expr_to_print
@@ -222,7 +222,7 @@
         <chr>            <lgl>  <chr>                                                 
       1 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
 
-# check_vec_incomplete_sum works
+# validate_vec_incomplete_sum works
 
     Code
       expr_to_print
