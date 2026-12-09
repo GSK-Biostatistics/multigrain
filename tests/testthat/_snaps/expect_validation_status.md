@@ -8,8 +8,8 @@
       result
     Output
       # A tibble: 1 x 3
-        check     passed message
-        <chr>     <lgl>  <chr>
+        check     passed message  
+        <chr>     <lgl>  <chr>    
       1 vec_dummy TRUE   it passed
 
 # expect_validation_status accepts an explicit `check`
@@ -22,8 +22,8 @@
       result
     Output
       # A tibble: 1 x 3
-        check     passed message
-        <chr>     <lgl>  <chr>
+        check     passed message  
+        <chr>     <lgl>  <chr>    
       1 vec_dummy FALSE  it failed
 
 # expect_validation_pass works
@@ -36,8 +36,8 @@
       result
     Output
       # A tibble: 1 x 3
-        check     passed message
-        <chr>     <lgl>  <chr>
+        check     passed message  
+        <chr>     <lgl>  <chr>    
       1 vec_dummy TRUE   it passed
 
 # expect_validation_fail works
@@ -50,8 +50,8 @@
       result
     Output
       # A tibble: 1 x 3
-        check     passed message
-        <chr>     <lgl>  <chr>
+        check     passed message  
+        <chr>     <lgl>  <chr>    
       1 vec_dummy FALSE  it failed
 
 # expect_validation_pass & _fail forward an explicit `check`
@@ -64,8 +64,8 @@
       result
     Output
       # A tibble: 1 x 3
-        check     passed message
-        <chr>     <lgl>  <chr>
+        check     passed message  
+        <chr>     <lgl>  <chr>    
       1 vec_dummy TRUE   it passed
 
 ---
@@ -78,6 +78,7 @@
       result
     Output
       # A tibble: 1 x 3
-        check     passed message
-        <chr>     <lgl>  <chr>
+        check     passed message  
+        <chr>     <lgl>  <chr>    
       1 vec_dummy FALSE  it failed
+
