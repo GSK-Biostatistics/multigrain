@@ -53,6 +53,7 @@ check_result_tibble <- function(check, passed, message) {
 #' @param message Character vector of messages, e.g. `"Row 2: ..."`.
 #'
 #' @return Integer vector of extracted row numbers (`NA` if no match).
+#'
 #' @noRd
 extract_row_num <- function(message) {
     m <- regexpr("(?<=Row )\\d+", message, perl = TRUE)
