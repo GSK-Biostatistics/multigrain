@@ -1,10 +1,11 @@
 #' Generic matrix validation functions
 #'
 #' A family of validators for a numeric matrix (e.g. `trans_constraint` or
-#' `trans_matrix`), most returning a 1-row `check_result_tibble()` with a
-#' `passed` flag and a `cli`-formatted message (row sum validation is an
-#' exception as the output contains one row per matrix row + an aggregation row
-#' per check type - complete or incomplete row):
+#' `trans_matrix`), returning `check_result_tibble()` with a `passed` flag and
+#' a `cli`-formatted message. Most validators return a 1-row tibble, with
+#' `validate_matrix_row_sum()` being the exception (as it returns a tibble with
+#' one row per matrix row + an aggregation row per check type - complete or
+#' incomplete row sum check):
 #'   * `validate_matrix_square()`: checks the matrix is square.
 #'   * `validate_matrix_dims()`: checks the matrix has the expected dimensions.
 #'   * `validate_matrix_diagonal()`: checks all values on the matrix diagonal
@@ -22,7 +23,7 @@
 #' @param arg_name The name of the argument being validated, used in the
 #'   returned message.
 #'
-#' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
+#' @returns A tibble with `check`, `passed`, and `message` columns.
 #' @name validate_matrix
 #' @noRd
 #' @include validate_vec.R
