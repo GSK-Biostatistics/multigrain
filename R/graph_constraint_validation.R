@@ -91,9 +91,9 @@ validate_graph_constraint <- function(
 #' Wraps individual vector validation functions:
 #'   * `validate_vec_na_num()`: ensures the vector does not have a single
 #'   optimisable (i.e. `NA`) value;
-#'   * `validate_vec_lt0()`: checks individual values are greater than or equal
+#'   * `validate_vec_non_negative()`: checks individual values are greater than or equal
 #'   to 0.
-#'   * `validate_vec_gt1()`: checks individual values are less than or equal
+#'   * `validate_vec_upper_bound()`: checks individual values are less than or equal
 #'   to than 1 (with tolerance).
 #'   * `validate_vec_complete_sum()`: checks the sum of the vector is 1 for
 #'   _complete_ vectors.
@@ -110,9 +110,9 @@ validate_hyp_constraint <- function(x) {
     tolerance <- graph_constraint_get_tolerance(x)
 
     hc_na_num <- validate_vec_na_num(hc, arg_name = arg_name)
-    hc_lt0 <- validate_vec_lt0(hc, arg_name = arg_name)
+    hc_lt0 <- validate_vec_non_negative(hc, arg_name = arg_name)
 
-    hc_gt1 <- validate_vec_gt1(
+    hc_gt1 <- validate_vec_upper_bound(
         hc,
         arg_name = arg_name,
         tolerance = tolerance
@@ -127,8 +127,7 @@ validate_hyp_constraint <- function(x) {
     } else {
         hc_sum <- validate_vec_incomplete_sum(
             hc,
-            arg_name = arg_name,
-            tolerance = tolerance
+            arg_name = arg_name
         )
     }
 
