@@ -106,7 +106,7 @@ aggregate_row_sum_results <- function(
                 "incomplete"
             ),
             status_string = dplyr::if_else(
-                complete,
+                .data$complete,
                 glue::glue("sum up to {{.field {compare_to}}}"),
                 glue::glue("have a sum less than {{.field {compare_to}}}")
             ),
@@ -156,7 +156,7 @@ process_row_sum_results <- function(
         compare_to = compare_to,
         arg_name = arg_name
     )
-    # browser()
+
     dplyr::bind_rows(results_df, agg_check_results_df) |>
         dplyr::mutate(
             row_num = extract_row_num(message)

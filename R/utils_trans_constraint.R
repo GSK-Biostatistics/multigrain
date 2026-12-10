@@ -23,7 +23,9 @@ print_offending_row <- function(
     type <- rlang::arg_match(type)
     offending_rows_values <- pull_rows(x)[[row]]
 
+    # nolint start: object_usage_linter
     values_string <- vec_values_to_string(offending_rows_values)
+    # nolint end
 
     if (type == "sum") {
         cli::cli_li(
