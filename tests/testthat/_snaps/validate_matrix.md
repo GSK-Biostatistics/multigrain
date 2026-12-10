@@ -31,7 +31,7 @@
     Message
       v `trans_constraint` is a square matrix.
 
-# validate_matrix_diagonal() works
+# validate_matrix_diagonal() works 
 
     Code
       expr_to_print
@@ -47,7 +47,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_diagonal(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_diagonal(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0, 0.1), nrow = 3, byrow = TRUE), arg_name = "trans_matrix")
     Code
       result
@@ -59,7 +59,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_diagonal(matrix(c(0, 0, 0, 0, 0, 0, 0, 0, NA),
+      validate_matrix_diagonal(matrix(c(0, 0, 0, 0, 0, 0, 0, 0, NA), 
           nrow = 3, byrow = TRUE))
     Code
       result
@@ -93,7 +93,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_complete(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_complete(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -105,7 +105,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_complete(matrix(c(0, NA, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_complete(matrix(c(0, NA, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -117,7 +117,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -129,7 +129,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(matrix(c(0, 0, 1.1, 0.5, 0, 0.5,
+      validate_matrix_upper_bound(matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -141,7 +141,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9,
+      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -175,7 +175,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -187,7 +187,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_non_negative(matrix(c(0, -0.1, 1, 0.5, 0, 0.5,
+      validate_matrix_non_negative(matrix(c(0, -0.1, 1, 0.5, 0, 0.5, 
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -199,7 +199,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9,
+      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -211,7 +211,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1,
+      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 
           0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -226,7 +226,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.2,
+      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.2, 
           0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -269,7 +269,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, NA, NA, 0.3, 0.5, 0, 0.4,
+      validate_matrix_row_sum(matrix(c(0, NA, NA, 0.3, 0.5, 0, 0.4, 
           NA, 0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
     Code
       result
@@ -285,7 +285,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, NA, NA, 1, 0.5, 0, 0.4, NA,
+      validate_matrix_row_sum(matrix(c(0, NA, NA, 1, 0.5, 0, 0.4, NA, 
           0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
     Code
       result
@@ -333,8 +333,8 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, 0, 0.8, NA, NA, 0, 0, 0.4,
-          0.1, 0.5, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 1, 0, 0, NA, NA,
+      validate_matrix_row_sum(matrix(c(0, 0, 0.8, NA, NA, 0, 0, 0.4, 
+          0.1, 0.5, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 1, 0, 0, NA, NA, 
           0), nrow = 5, byrow = TRUE))
     Code
       result
@@ -346,3 +346,4 @@
         * Row 2: [0, 0, 0.4, 0.1, 0.5] has a sum of 1.
         * Row 3: [0, 0.4, 0, 0.6, 0] has a sum of 1.
         * Row 4: [0, 0, 0, 0, 1] has a sum of 1.
+

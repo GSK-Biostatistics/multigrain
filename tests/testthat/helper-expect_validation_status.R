@@ -24,7 +24,7 @@ expect_validation_status <- function(expr, status, check = NULL) {
 
     testthat::expect_snapshot({
         expr_to_print
-        print_validation_status(result)
+        result
     })
 }
 

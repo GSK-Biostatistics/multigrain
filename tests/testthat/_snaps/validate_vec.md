@@ -322,7 +322,7 @@
     Code
       expr_to_print
     Output
-      validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04,
+      validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04, 
           arg_name = "trans_matrix")
     Code
       result
@@ -350,3 +350,4 @@
       result
     Message
         * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
+
