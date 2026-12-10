@@ -108,3 +108,4 @@ Collate:
     'utils_verbosity.R'
     'validate_vec.R'
     'validate_matrix.R'
+    'validation_status.R'
