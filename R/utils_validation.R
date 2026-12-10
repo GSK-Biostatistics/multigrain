@@ -78,9 +78,10 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
                     {status_string}."
                 )
             ),
-            message = as.character(.data$msg)
+            message = as.character(.data$msg),
+            is_detail = FALSE
         ) |>
-        dplyr::select("check", "passed", "message")
+        dplyr::select("check", "passed", "message", "is_detail")
 }
 
 
