@@ -13,12 +13,15 @@
 #'
 #' @noRd
 print_validation_status <- function(status) {
-    purrr::walk2(
-        status$passed,
-        status$message,
-        ~ {
-            is_detail <- startsWith(.y, "Row")
+    status_detail_df <- status |>
+        dplyr::mutate(
+            is_detail = startsWith(.data$message, "Row")
+        ) |>
+        dplyr::select("passed", "message", "is_detail")
 
+    purrr::pwalk(
+        status_detail_df,
+        \(passed, message, is_detail) {
             if (is_detail) {
                 cli::cli_div(
                     theme = list(
@@ -29,12 +32,12 @@ print_validation_status <- function(status) {
                     )
                 )
                 ulid <- cli::cli_ul()
-                cli::cli_li(.y)
+                cli::cli_li(message)
                 cli::cli_end(ulid)
-            } else if (isTRUE(.x)) {
-                cli::cli_alert_success(.y)
+            } else if (isTRUE(passed)) {
+                cli::cli_alert_success(message)
             } else {
-                cli::cli_alert_danger(.y)
+                cli::cli_alert_danger(message)
             }
         }
     )
