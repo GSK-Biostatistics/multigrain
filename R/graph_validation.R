@@ -20,23 +20,19 @@ validate_multigrain_graph <- function(
 
     attr(x, "validation_status") <- status
 
-    valid_graph <- all(status$passed)
+    valid_graph <- all_passed(status)
     attr(x, "valid") <- valid_graph
 
     if (verbose == "detail") {
-        print_validation_status(status)
+        print(status)
     }
 
     if (error_on_fail && !valid_graph) {
-        failed_messages <- status |>
-            dplyr::filter(!.data$passed) |>
-            dplyr::pull(message)
-
         cli::cli_abort(
             c(
                 "The supplied {.arg hyp_weight} and {.arg trans_matrix} do \\
                 not build a valid graph.",
-                rlang::set_names(failed_messages, "x")
+                rlang::set_names(failed_messages(status), "x")
             ),
             call = call
         )

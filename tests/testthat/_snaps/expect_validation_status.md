@@ -5,7 +5,7 @@
     Output
       validate_vec_dummy(TRUE)
     Code
-      print_validation_status(result)
+      result
     Message
       v it passed
 
@@ -16,7 +16,7 @@
     Output
       validate_vec_dummy(FALSE)
     Code
-      print_validation_status(result)
+      result
     Message
       x it failed
 
@@ -27,7 +27,7 @@
     Output
       validate_vec_dummy(TRUE)
     Code
-      print_validation_status(result)
+      result
     Message
       v it passed
 
@@ -38,7 +38,7 @@
     Output
       validate_vec_dummy(FALSE)
     Code
-      print_validation_status(result)
+      result
     Message
       x it failed
 
@@ -49,7 +49,7 @@
     Output
       validate_vec_dummy(TRUE)
     Code
-      print_validation_status(result)
+      result
     Message
       v it passed
 
@@ -60,7 +60,6 @@
     Output
       validate_vec_dummy(FALSE)
     Code
-      print_validation_status(result)
+      result
     Message
       x it failed
-

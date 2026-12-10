@@ -25,7 +25,7 @@ test_that("derive_check_from_quo leaves the name untouched", {
 # a minimal stand-in for a `check_vec_*()` function, so these tests don't
 # depend on any specific validator
 validate_vec_dummy <- function(passed) {
-    check_result_tibble(
+    validation_status(
         check = "vec_dummy",
         passed = passed,
         message = if (passed) "it passed" else "it failed"

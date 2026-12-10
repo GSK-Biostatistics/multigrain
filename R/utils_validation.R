@@ -1,88 +1,3 @@
-#' Print validation check results
-#'
-#' Prints one `cli` alert per row of a validation status table, using a
-#' success alert for passed checks and a danger alert for failed ones.
-#' Detail rows (messages starting with `"Row"`) are printed as indented
-#' bullets instead.
-#'
-#' @param status A data frame with `check` (character), `passed` (logical),
-#'   and `message` (character) columns, such as the one returned by
-#'   `graph_get_validation_status()`.
-#'
-#' @return `status`, invisibly.
-#'
-#' @noRd
-print_validation_status <- function(status) {
-    status_detail_df <- status |>
-        dplyr::mutate(
-            is_detail = startsWith(.data$message, "Row")
-        ) |>
-        dplyr::select("passed", "message", "is_detail")
-
-    purrr::pwalk(
-        status_detail_df,
-        \(passed, message, is_detail) {
-            if (is_detail) {
-                cli::cli_div(
-                    theme = list(
-                        ul = list(
-                            `margin-left` = 2,
-                            before = ""
-                        )
-                    )
-                )
-                ulid <- cli::cli_ul()
-                cli::cli_li(message)
-                cli::cli_end(ulid)
-            } else if (isTRUE(passed)) {
-                cli::cli_alert_success(message)
-            } else {
-                cli::cli_alert_danger(message)
-            }
-        }
-    )
-
-    invisible(status)
-}
-
-#' Build a tibble of check results
-#'
-#' @param check The name of the check as a character
-#' @param passed Has the check passed (`TRUE`) or failed (`FALSE`)
-#' @param message The console message
-#'
-#' @return A `tibble` with the 3 inputs (`check`, `passed`, and `message`) as
-#' columns.
-#'
-#' @noRd
-check_result_tibble <- function(check, passed, message) {
-    tibble::tibble(
-        check = check,
-        passed = passed,
-        message = as.character(message)
-    )
-}
-
-#' Extract the row number from a check message
-#'
-#' For matrix validation some checks are run row-wise and the results accumulate
-#' in a tibble. This tibble is then aggregated into 1 or 2 rows (depending on
-#' the matrix having both complete and incomplete rows). The row gets recorded
-#' during the row check, but not available when producing the final output
-#' (where it is needed for reordering).
-#'
-#' @param message Character vector of messages, e.g. `"Row 2: ..."`.
-#'
-#' @return Integer vector of extracted row numbers (`NA` if no match).
-#'
-#' @noRd
-extract_row_num <- function(message) {
-    m <- regexpr("(?<=Row )\\d+", message, perl = TRUE)
-    output <- ifelse(m == -1, NA_character_, regmatches(message, m))
-
-    as.integer(output)
-}
-
 #' Aggregate per-row sum check results into one row per check
 #'
 #' Collapses a table of row-level row-sum validation results (one row per
@@ -113,7 +28,7 @@ aggregate_row_sum_results <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    results_df |>
+    output <- results_df |>
         dplyr::group_by(.data$check) |>
         dplyr::summarise(
             passed = all(.data$passed)
@@ -142,9 +57,12 @@ aggregate_row_sum_results <- function(
                     {{.arg {arg_name}}} rows do not {status_string}."
                 )
             ),
-            message = as.character(.data$msg)
+            message = as.character(.data$msg),
+            is_detail = FALSE
         ) |>
-        dplyr::select("check", "passed", "message")
+        dplyr::select("check", "passed", "message", "is_detail")
+
+    as_validation_status(output)
 }
 
 
@@ -174,28 +92,27 @@ process_row_sum_results <- function(
 
     agg_check_results_df <- aggregate_row_sum_results(
         results_df,
-        compare_to = compare_to,
-        arg_name = arg_name
+        arg_name = arg_name,
+        compare_to = compare_to
     )
 
-    dplyr::bind_rows(results_df, agg_check_results_df) |>
-        dplyr::mutate(
-            row_num = extract_row_num(message)
-        ) |>
+    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
         dplyr::group_by(.data$check) |>
         dplyr::mutate(
-            group = min(.data$row_num, na.rm = TRUE)
+            group = min(.data$id, na.rm = TRUE)
         ) |>
         dplyr::ungroup() |>
         dplyr::mutate(
-            row_num = dplyr::if_else(
-                is.na(.data$row_num),
+            id = dplyr::if_else(
+                is.na(.data$id),
                 0,
-                .data$row_num
+                as.numeric(.data$id)
             )
         ) |>
-        dplyr::arrange(.data$group, .data$row_num) |>
-        dplyr::select(-"row_num", -"group")
+        dplyr::arrange(.data$group, .data$id) |>
+        dplyr::select(-"id", -"group")
+
+    as_validation_status(output)
 }
 
 vec_values_to_string <- function(x) {
