@@ -107,7 +107,7 @@ failed_messages <- function(x) {
     x$message[!x$passed]
 }
 
-## print method -------------------------------------------------------------
+## Print method -------------------------------------------------------------
 
 #' Print a `validation_status`
 #'
@@ -151,4 +151,16 @@ print.validation_status <- function(x, ...) {
     )
 
     invisible(x)
+}
+
+
+# Cast to `validation_status` --------------------------------------------
+
+as_validation_status <- function(x) {
+    validation_status(
+        check = x$check,
+        passed = x$passed,
+        message = x$message,
+        is_detail = x$is_detail %||% FALSE
+    )
 }

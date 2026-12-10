@@ -62,12 +62,7 @@ aggregate_row_sum_results <- function(
         ) |>
         dplyr::select("check", "passed", "message", "is_detail")
 
-    validation_status(
-        check = output$check,
-        passed = output$passed,
-        message = output$message,
-        is_detail = output$is_detail
-    )
+    as_validation_status(output)
 }
 
 
@@ -117,12 +112,7 @@ process_row_sum_results <- function(
         dplyr::arrange(.data$group, .data$id) |>
         dplyr::select(-"id", -"group")
 
-    validation_status(
-        check = output$check,
-        passed = output$passed,
-        message = output$message,
-        is_detail = output$is_detail
-    )
+    as_validation_status(output)
 }
 
 vec_values_to_string <- function(x) {
