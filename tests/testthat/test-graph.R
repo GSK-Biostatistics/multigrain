@@ -191,7 +191,10 @@ test_that("graph_get_validation_status", {
     })
 
     expect_s3_class(validation_status, "tbl_df")
-    expect_named(validation_status, c("check", "passed", "message"))
+    expect_named(
+        validation_status,
+        c("check", "passed", "message", "is_detail")
+    )
 
     expect_snapshot(
         error = TRUE,
