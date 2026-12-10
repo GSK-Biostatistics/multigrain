@@ -208,6 +208,7 @@ validate_vec_incomplete_sum <- function(
     passed <- isTRUE(anyNA(x)) && vec_sum < compare_to
 
     vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x)
 
     if (vec_validation) {
         msg_pass <- glue::glue(
@@ -221,13 +222,13 @@ validate_vec_incomplete_sum <- function(
         )
     } else {
         msg_pass <- glue::glue(
-            "Row {row_num}: {{.emph incomplete}} row with a sum less \\
-            than {{.field {compare_to}}}."
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
+            {{.field {vec_sum}}}."
         )
 
         msg_fail <- glue::glue(
-            "Row {row_num}: {{.emph incomplete}} row with a sum greater \\
-            than or equal to {{.field {compare_to}}}."
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
+            {cli::col_red(vec_sum)}."
         )
     }
 

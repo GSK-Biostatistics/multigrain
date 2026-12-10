@@ -205,7 +205,7 @@
     Code
       result
     Message
-        * Row 1: incomplete row with a sum less than 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
@@ -216,7 +216,7 @@
     Code
       result
     Message
-        * Row 1: incomplete row with a sum greater than or equal to 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
 
 # vec_sum dispatches to the correct function
 
@@ -338,7 +338,7 @@
     Code
       result
     Message
-        * Row 1: incomplete row with a sum less than 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
@@ -349,5 +349,5 @@
     Code
       result
     Message
-        * Row 1: incomplete row with a sum greater than or equal to 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
 
