@@ -1,11 +1,10 @@
 #' Generic matrix validation functions
 #'
 #' A family of validators for a numeric matrix (e.g. `trans_constraint` or
-#' `trans_matrix`), returning `check_result_tibble()` with a `passed` flag and
-#' a `cli`-formatted message. Most validators return a 1-row tibble, with
-#' `validate_matrix_row_sum()` being the exception (as it returns a tibble with
-#' one row per matrix row + an aggregation row per check type - complete or
-#' incomplete row sum check):
+#' `trans_matrix`), returning a `validation_status` tibble. Most validators
+#' return a 1-row tibble, with `validate_matrix_row_sum()` being the exception
+#' (as it returns a tibble with one row per matrix row + an aggregation row per
+#' check type - complete or incomplete row sum check):
 #'   * `validate_matrix_square()`: checks the matrix is square.
 #'   * `validate_matrix_dims()`: checks the matrix has the expected dimensions.
 #'   * `validate_matrix_diagonal()`: checks all values on the matrix diagonal
@@ -43,7 +42,7 @@ validate_matrix_square <- function(
 
     msg_fail <- glue::glue("{{.arg {arg_name}}} is not a square matrix.")
 
-    check_result_tibble(
+    validation_status(
         check = "matrix_square",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
@@ -72,7 +71,7 @@ validate_matrix_dims <- function(
         and {cli::col_red(matrix_dims[2])} columns."
     )
 
-    check_result_tibble(
+    validation_status(
         check = "matrix_dims",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
@@ -98,7 +97,7 @@ validate_matrix_diagonal <- function(
         "Some values on the {{.arg {arg_name}}} diagonal are not {{.field 0}}."
     )
 
-    check_result_tibble(
+    validation_status(
         check = "matrix_diagonal",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
@@ -125,7 +124,7 @@ validate_matrix_complete <- function(
         "One or more {{.arg {arg_name}}} rows contain missing values."
     )
 
-    check_result_tibble(
+    validation_status(
         check = "matrix_complete",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
@@ -194,7 +193,7 @@ validate_matrix_row_sum <- function(
             )
         }
     ) |>
-        purrr::list_rbind()
+        dplyr::bind_rows()
 
     process_row_sum_results(
         check_results_df,

@@ -6,11 +6,8 @@
       validate_matrix_square(matrix(0, nrow = 3, ncol = 3))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check         passed message                                    
-        <chr>         <lgl>  <chr>                                      
-      1 matrix_square TRUE   {.arg trans_constraint} is a square matrix.
+    Message
+      v `trans_constraint` is a square matrix.
 
 ---
 
@@ -20,11 +17,8 @@
       validate_matrix_square(matrix(0, nrow = 3, ncol = 2))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check         passed message                                        
-        <chr>         <lgl>  <chr>                                          
-      1 matrix_square FALSE  {.arg trans_constraint} is not a square matrix.
+    Message
+      x `trans_constraint` is not a square matrix.
 
 # validate_matrix_square() handles a single row or column
 
@@ -34,11 +28,8 @@
       validate_matrix_square(matrix(0, nrow = 1, ncol = 1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check         passed message                                    
-        <chr>         <lgl>  <chr>                                      
-      1 matrix_square TRUE   {.arg trans_constraint} is a square matrix.
+    Message
+      v `trans_constraint` is a square matrix.
 
 # validate_matrix_diagonal() works 
 
@@ -48,11 +39,8 @@
       validate_matrix_diagonal(matrix(0, nrow = 3, ncol = 3))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_diagonal TRUE   All values on the {.arg trans_constraint} diagonal are~
+    Message
+      v All values on the `trans_constraint` diagonal are 0.
 
 ---
 
@@ -63,11 +51,8 @@
           0, 0.1), nrow = 3, byrow = TRUE), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_diagonal FALSE  Some values on the {.arg trans_matrix} diagonal are no~
+    Message
+      x Some values on the `trans_matrix` diagonal are not 0.
 
 # validate_matrix_diagonal() with NAs on the diagonal fails
 
@@ -78,11 +63,8 @@
           nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_diagonal FALSE  Some values on the {.arg trans_constraint} diagonal ar~
+    Message
+      x Some values on the `trans_constraint` diagonal are not 0.
 
 # validate_matrix_dims works
 
@@ -92,11 +74,8 @@
       validate_matrix_dims(mg, m = 3, arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check       passed message                                                    
-        <chr>       <lgl>  <chr>                                                      
-      1 matrix_dims TRUE   The {.arg trans_matrix} has {.field 3} rows and {.field 3}~
+    Message
+      v The `trans_matrix` has 3 rows and 3 columns.
 
 ---
 
@@ -106,11 +85,8 @@
       validate_matrix_dims(mg, m = 4, arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check       passed message                                                    
-        <chr>       <lgl>  <chr>                                                      
-      1 matrix_dims FALSE  The {.arg trans_matrix} must have {.field 4} rows and {.fi~
+    Message
+      x The `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
 
 # validate_matrix_complete works
 
@@ -121,11 +97,8 @@
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_complete TRUE   No {.arg trans_constraint} rows contain missing values.
+    Message
+      v No `trans_constraint` rows contain missing values.
 
 ---
 
@@ -136,11 +109,8 @@
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_complete FALSE  One or more {.arg trans_constraint} rows contain missi~
+    Message
+      x One or more `trans_constraint` rows contain missing values.
 
 # validate_matrix_upper_bound works
 
@@ -151,11 +121,8 @@
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound TRUE   All {.arg trans_constraint} values are less than or~
+    Message
+      v All `trans_constraint` values are less than or equal to 1.
 
 ---
 
@@ -166,11 +133,8 @@
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound FALSE  Some {.arg trans_constraint} values are greater tha~
+    Message
+      x Some `trans_constraint` values are greater than 1.
 
 # validate_matrix_upper_bound passes with NAs
 
@@ -181,11 +145,8 @@
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound TRUE   All {.arg trans_constraint} values are less than or~
+    Message
+      v All `trans_constraint` values are less than or equal to 1.
 
 # validate_matrix_upper_bound with tolerance
 
@@ -195,11 +156,8 @@
       validate_matrix_upper_bound(mg)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound FALSE  Some {.arg trans_constraint} values are greater tha~
+    Message
+      x Some `trans_constraint` values are greater than 1.
 
 ---
 
@@ -209,11 +167,8 @@
       validate_matrix_upper_bound(mg, tolerance = 1e-04)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound TRUE   All {.arg trans_constraint} values are less than or~
+    Message
+      v All `trans_constraint` values are less than or equal to 1.
 
 # validate_matrix_non_negative works
 
@@ -224,11 +179,8 @@
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check               passed message                                            
-        <chr>               <lgl>  <chr>                                              
-      1 matrix_non_negative TRUE   All {.arg trans_constraint} values are greater tha~
+    Message
+      v All `trans_constraint` values are greater than or equal to 0.
 
 ---
 
@@ -239,11 +191,8 @@
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check               passed message                                            
-        <chr>               <lgl>  <chr>                                              
-      1 matrix_non_negative FALSE  Some {.arg trans_constraint} values are less than ~
+    Message
+      x Some `trans_constraint` values are less than 0.
 
 # validate_matrix_non_negative passes with NAs
 
@@ -254,11 +203,8 @@
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check               passed message                                            
-        <chr>               <lgl>  <chr>                                              
-      1 matrix_non_negative TRUE   All {.arg trans_constraint} values are greater tha~
+    Message
+      v All `trans_constraint` values are greater than or equal to 0.
 
 # validate_matrix_row_sum works with complete rows
 
@@ -270,13 +216,13 @@
     Code
       result
     Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
+      # A tibble: 4 x 4
+        check            passed message                                      is_detail
+        <chr>            <lgl>  <chr>                                        <lgl>    
+      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to ~ FALSE    
+      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equa~ TRUE     
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equa~ TRUE     
+      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equa~ TRUE     
 
 ---
 
@@ -288,13 +234,13 @@
     Code
       result
     Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum FALSE  Row 3: {.emph complete} row with a sum not equal to {~
+      # A tibble: 4 x 4
+        check            passed message                                      is_detail
+        <chr>            <lgl>  <chr>                                        <lgl>    
+      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equa~ FALSE    
+      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equa~ TRUE     
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equa~ TRUE     
+      4 vec_complete_sum FALSE  Row 3: {.emph complete} row with a sum not ~ TRUE     
 
 # validate_matrix_row_sum with tolerance
 
@@ -305,13 +251,13 @@
     Code
       result
     Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
-      2 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
+      # A tibble: 4 x 4
+        check            passed message                                      is_detail
+        <chr>            <lgl>  <chr>                                        <lgl>    
+      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equa~ FALSE    
+      2 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not ~ TRUE     
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equa~ TRUE     
+      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equa~ TRUE     
 
 ---
 
@@ -322,13 +268,13 @@
     Code
       result
     Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equal to {.fie~
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equal to {.fie~
+      # A tibble: 4 x 4
+        check            passed message                                      is_detail
+        <chr>            <lgl>  <chr>                                        <lgl>    
+      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to ~ FALSE    
+      2 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equa~ TRUE     
+      3 vec_complete_sum TRUE   Row 2: {.emph complete} row with a sum equa~ TRUE     
+      4 vec_complete_sum TRUE   Row 3: {.emph complete} row with a sum equa~ TRUE     
 
 # validate_matrix_row_sum works with incomplete rows
 
@@ -340,14 +286,14 @@
     Code
       result
     Output
-      # A tibble: 5 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
-      2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
-      3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum less than ~
-      4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
-      5 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      # A tibble: 5 x 4
+        check              passed message                                    is_detail
+        <chr>              <lgl>  <chr>                                      <lgl>    
+      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less ~ FALSE    
+      2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum ~ TRUE     
+      3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum ~ TRUE     
+      4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum ~ TRUE     
+      5 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum ~ TRUE     
 
 ---
 
@@ -359,14 +305,14 @@
     Code
       result
     Output
-      # A tibble: 5 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
-      2 vec_incomplete_sum FALSE  Row 1: {.emph incomplete} row with a sum greater th~
-      3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum less than ~
-      4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
-      5 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      # A tibble: 5 x 4
+        check              passed message                                    is_detail
+        <chr>              <lgl>  <chr>                                      <lgl>    
+      1 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are grea~ FALSE    
+      2 vec_incomplete_sum FALSE  Row 1: {.emph incomplete} row with a sum ~ TRUE     
+      3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum ~ TRUE     
+      4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum ~ TRUE     
+      5 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum ~ TRUE     
 
 # validate_matrix_row_sum with a mix of complete & incomplete rows
 
@@ -377,15 +323,15 @@
     Code
       result
     Output
-      # A tibble: 6 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_complete_sum   FALSE  Some {.emph complete} row sums are not equal to {.f~
-      2 vec_complete_sum   FALSE  Row 1: {.emph complete} row with a sum not equal to~
-      3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
-      4 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
-      5 vec_incomplete_sum FALSE  Row 3: {.emph incomplete} row with a sum greater th~
-      6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      # A tibble: 6 x 4
+        check              passed message                                    is_detail
+        <chr>              <lgl>  <chr>                                      <lgl>    
+      1 vec_complete_sum   FALSE  Some {.emph complete} row sums are not eq~ FALSE    
+      2 vec_complete_sum   FALSE  Row 1: {.emph complete} row with a sum no~ TRUE     
+      3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum eq~ TRUE     
+      4 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are grea~ FALSE    
+      5 vec_incomplete_sum FALSE  Row 3: {.emph incomplete} row with a sum ~ TRUE     
+      6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum ~ TRUE     
 
 ---
 
@@ -396,15 +342,15 @@
     Code
       result
     Output
-      # A tibble: 6 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
-      2 vec_complete_sum   TRUE   Row 1: {.emph complete} row with a sum equal to {.f~
-      3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
-      4 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum equal to {.f~
-      5 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
-      6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      # A tibble: 6 x 4
+        check              passed message                                    is_detail
+        <chr>              <lgl>  <chr>                                      <lgl>    
+      1 vec_complete_sum   TRUE   All {.emph complete} row sums are equal t~ FALSE    
+      2 vec_complete_sum   TRUE   Row 1: {.emph complete} row with a sum eq~ TRUE     
+      3 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum eq~ TRUE     
+      4 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum eq~ TRUE     
+      5 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less ~ FALSE    
+      6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum ~ TRUE     
 
 ---
 
@@ -417,14 +363,14 @@
     Code
       result
     Output
-      # A tibble: 7 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
-      2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
-      3 vec_incomplete_sum TRUE   Row 5: {.emph incomplete} row with a sum less than ~
-      4 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
-      5 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum equal to {.f~
-      6 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum equal to {.f~
-      7 vec_complete_sum   TRUE   Row 4: {.emph complete} row with a sum equal to {.f~
+      # A tibble: 7 x 4
+        check              passed message                                    is_detail
+        <chr>              <lgl>  <chr>                                      <lgl>    
+      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less ~ FALSE    
+      2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum ~ TRUE     
+      3 vec_incomplete_sum TRUE   Row 5: {.emph incomplete} row with a sum ~ TRUE     
+      4 vec_complete_sum   TRUE   All {.emph complete} row sums are equal t~ FALSE    
+      5 vec_complete_sum   TRUE   Row 2: {.emph complete} row with a sum eq~ TRUE     
+      6 vec_complete_sum   TRUE   Row 3: {.emph complete} row with a sum eq~ TRUE     
+      7 vec_complete_sum   TRUE   Row 4: {.emph complete} row with a sum eq~ TRUE     
 
