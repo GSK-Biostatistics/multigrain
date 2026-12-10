@@ -198,6 +198,7 @@ validate_matrix_row_sum <- function(
 
     process_row_sum_results(
         check_results_df,
-        compare_to = compare_to
+        compare_to = compare_to,
+        arg_name = arg_name
     )
 }
