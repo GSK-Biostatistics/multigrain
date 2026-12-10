@@ -27,26 +27,22 @@ validate_multigrain_graph <- function(
         )
     }
 
-    status <- purrr::list_rbind(checks)
+    status <- dplyr::bind_rows(checks)
     attr(x, "validation_status") <- status
 
-    valid_graph <- all(status$passed)
+    valid_graph <- all_passed(status)
     attr(x, "valid") <- valid_graph
 
     if (verbose == "detail") {
-        print_validation_status(status)
+        print(status)
     }
 
     if (error_on_fail && !valid_graph) {
-        failed_messages <- status |>
-            dplyr::filter(!.data$passed) |>
-            dplyr::pull(message)
-
         cli::cli_abort(
             c(
                 "The supplied {.arg hyp_weight} and {.arg trans_matrix} do \\
                 not build a valid graph.",
-                rlang::set_names(failed_messages, "x")
+                rlang::set_names(failed_messages(status), "x")
             ),
             call = call
         )
@@ -73,7 +69,7 @@ validate_hyp_weight_complete <- function(x) {
         msg <- "{.arg hyp_weight} contains missing values."
     }
 
-    check_result_tibble(
+    validation_status(
         check = "hyp_weight_complete",
         passed = passed,
         message = msg
@@ -100,7 +96,7 @@ validate_hyp_weight_gt1 <- function(x) {
         )
     }
 
-    check_result_tibble(
+    validation_status(
         check = "hyp_weight_gt1",
         passed = !failed,
         message = msg
@@ -121,7 +117,7 @@ validate_hyp_weight_lt0 <- function(x) {
         msg <- "Some {.arg hyp_weight} values are less than {.field 0}."
     }
 
-    check_result_tibble(
+    validation_status(
         check = "hyp_weight_lt0",
         passed = passed,
         message = msg
@@ -142,7 +138,7 @@ validate_hyp_weight_sum <- function(x) {
         msg <- "The sum of {.arg hyp_weight} is not {.field 1}."
     }
 
-    check_result_tibble(
+    validation_status(
         check = "hyp_weight_sum",
         passed = passed,
         message = msg
@@ -157,7 +153,7 @@ validate_trans_matrix_square <- function(x) {
     msg_pass <- "The {.arg trans_matrix} is square."
     msg_fail <- "The {.arg trans_matrix} is not square."
 
-    check_result_tibble(
+    validation_status(
         check = "trans_matrix_square",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
@@ -178,7 +174,7 @@ validate_trans_matrix_diagonal <- function(x) {
         )
     }
 
-    check_result_tibble(
+    validation_status(
         check = "trans_matrix_diagonal",
         passed = passed,
         message = msg
@@ -196,7 +192,7 @@ validate_trans_matrix_complete <- function(x) {
         msg <- "One or more {.arg trans_matrix} rows contain missing values."
     }
 
-    check_result_tibble(
+    validation_status(
         check = "trans_matrix_complete",
         passed = passed,
         message = msg
@@ -220,7 +216,7 @@ validate_trans_matrix_gt1 <- function(x) {
         )
     }
 
-    check_result_tibble(
+    validation_status(
         check = "trans_matrix_gt1",
         passed = !failed,
         message = msg
@@ -241,7 +237,7 @@ validate_trans_matrix_lt0 <- function(x) {
         msg <- "Some {.arg trans_matrix} values are less than {.field 0}."
     }
 
-    check_result_tibble(
+    validation_status(
         check = "trans_matrix_lt0",
         passed = passed,
         message = msg
@@ -264,7 +260,7 @@ validate_trans_matrix_row_sums <- function(x) {
         )
     }
 
-    check_result_tibble(
+    validation_status(
         check = "trans_matrix_row_sums",
         passed = passed,
         message = msg
@@ -293,7 +289,7 @@ validate_tm_consistency <- function(x) {
         )
     }
 
-    check_result_tibble(
+    validation_status(
         check = "trans_matrix_consistency",
         passed = passed,
         message = msg

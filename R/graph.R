@@ -115,7 +115,8 @@ graph_get_m <- function(graph) {
 #'
 #' @param graph A `multigrain_graph` object.
 #'
-#' @returns A `tibble` with 3 columns:
+#' @returns A `validation_status` object (a `tibble` subclass) with 3
+#'   columns:
 #'     * `check`: the name of the check (string);
 #'     * `passed`: boolean indicating whether the check passed or failed;
 #'     * `message`: message to print (string).
