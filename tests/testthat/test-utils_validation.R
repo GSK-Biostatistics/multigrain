@@ -38,102 +38,202 @@ test_that("extract_row_num", {
     expect_identical(extract_row_num("Row 3: foo"), 3L)
 })
 
-test_that("aggregate_row_sum_results", {
-    check_results_df <- tibble::tibble(
-        check = c("vec_complete_sum", "vec_complete_sum", "vec_complete_sum"),
-        passed = c(TRUE, TRUE, TRUE),
-        message = c(
-            "Row 1: {.emph complete} row with a sum equal to {.field 1}.",
-            "Row 2: {.emph complete} row with a sum equal to {.field 1}.",
-            "Row 3: {.emph complete} row with a sum equal to {.field 1}."
-        )
-    )
 
-    expect_identical(
-        nrow(aggregate_row_sum_results(check_results_df)),
-        1L
-    )
+# aggregate_row_sum_results ----------------------------------------------
 
-    expect_snapshot(
-        aggregate_row_sum_results(check_results_df)
-    )
-
-    # nolint start: line_length_linter
-    results_df <- tibble::tibble(
-        check = c(
-            "vec_complete_sum",
-            "vec_complete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum"
+test_that("aggregate_row_sum_results - all rows fail validation", {
+    mg <- matrix(
+        c(
+            0, 0.0001,   1,  0, # complete row - fails with default tolerance
+            0.5,    0, 0.5,  0, # complete row - passes
+            0.9,  0.1,   0, NA, # incomplete row - fails as it sums to 1
+            NA,    NA, 0.5,  0  # incomplete row - passes as sum < 1
         ),
-        passed = c(FALSE, TRUE, FALSE, TRUE),
-        message = c(
-            "Row 1: {.emph complete} row with a sum not equal to {.field 1}.",
-            "Row 2: {.emph complete} row with a sum equal to {.field 1}.",
-            "Row 3: {.emph incomplete} row with a sum greater than or equal to {.field 1}.",
-            "Row 4: {.emph incomplete} row with a sum less than {.field 1}."
-        )
+        nrow = 4,
+        byrow = TRUE
     )
-    # nolint end
 
-    # the aggregation returns one row per validation type (complete and
-    # incomplete)
+    # we produce them without validate_matrix_row_sum() since
+    # aggregate_row_sum_results() is used inside it
+    check_results <- mg |>
+        pull_rows() |>
+        purrr::imap(
+            \(x, idx) {
+                validate_vec_sum(
+                    x,
+                    arg_name = "trans_constraint",
+
+                    row_num = idx
+                )
+            }
+        ) |>
+        purrr::list_rbind()
+
+    agg_check_results <- aggregate_row_sum_results(check_results)
+
     expect_identical(
-        nrow(aggregate_row_sum_results(results_df)),
+        nrow(agg_check_results),
         2L
     )
 
     expect_snapshot(
-        aggregate_row_sum_results(results_df)
+        agg_check_results
+    )
+
+    expect_snapshot(
+        print_validation_status(agg_check_results)
     )
 })
 
-test_that("process_row_sum_results", {
-    check_results_df <- tibble::tibble(
-        check = c("vec_complete_sum", "vec_complete_sum", "vec_complete_sum"),
-        passed = c(TRUE, TRUE, TRUE),
-        message = c(
-            "Row 1: {.emph complete} row with a sum equal to {.field 1}.",
-            "Row 2: {.emph complete} row with a sum equal to {.field 1}.",
-            "Row 3: {.emph complete} row with a sum equal to {.field 1}."
-        )
-    )
-
-    # processing is appending the aggregation result to the input tibble (with
-    # some reordering)
-    # no reordering when there is a single check type (complete in this case)
-    expect_identical(
-        process_row_sum_results(check_results_df),
-        dplyr::bind_rows(
-            aggregate_row_sum_results(check_results_df),
-            check_results_df
-        )
-    )
-
-    # nolint start: line_length_linter
-    results_df <- tibble::tibble(
-        check = c(
-            "vec_complete_sum",
-            "vec_complete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum"
+test_that("aggregate_row_sum_results - all rows pass validation", {
+    mg <- matrix(
+        c(
+            0,   0, 0.8,  NA,  NA,
+            0,   0, 0.4, 0.1, 0.5,
+            0, 0.4,   0, 0.6,   0,
+            0,   0,   0,   0,   1,
+            0,   0,  NA,  NA,   0
         ),
-        passed = c(FALSE, TRUE, FALSE, TRUE),
-        message = c(
-            "Row 1: {.emph complete} row with a sum not equal to {.field 1}.",
-            "Row 2: {.emph complete} row with a sum equal to {.field 1}.",
-            "Row 3: {.emph incomplete} row with a sum greater than or equal to {.field 1}.",
-            "Row 4: {.emph incomplete} row with a sum less than {.field 1}."
-        )
+        nrow = 5,
+        byrow = TRUE
     )
-    # nolint end
+
+    # we produce them without validate_matrix_row_sum() since
+    # aggregate_row_sum_results() is used inside it
+    check_results <- mg |>
+        pull_rows() |>
+        purrr::imap(
+            \(x, idx) {
+                validate_vec_sum(
+                    x,
+                    arg_name = "trans_constraint",
+
+                    row_num = idx
+                )
+            }
+        ) |>
+        purrr::list_rbind()
+
+    agg_check_results <- aggregate_row_sum_results(check_results)
 
     expect_identical(
-        process_row_sum_results(results_df),
-        dplyr::bind_rows(
-            aggregate_row_sum_results(results_df),
-            results_df
+        nrow(agg_check_results),
+        2L
+    )
+
+    expect_snapshot(
+        agg_check_results
+    )
+
+    expect_snapshot(
+        print_validation_status(agg_check_results)
+    )
+})
+
+
+# process_row_sum_results ------------------------------------------------
+
+test_that("process_row_sum_results - some rows pass and some fail validation", {
+    mg <- matrix(
+        c(
+            0,   0, 0.8,  NA,  NA,
+            0,   0, 0.4, 0.2, 0.5,
+            0, 0.4,   0, 0.6,   0,
+            0,   0,   0,   0,   1,
+            0, 0.9, NA,  NA,   0
+        ),
+        nrow = 5,
+        byrow = TRUE
+    )
+
+    # we produce them without validate_matrix_row_sum() since
+    # aggregate_row_sum_results() is used inside it
+    check_results <- mg |>
+        pull_rows() |>
+        purrr::imap(
+            \(x, idx) {
+                validate_vec_sum(
+                    x,
+                    arg_name = "trans_constraint",
+
+                    row_num = idx
+                )
+            }
         ) |>
-            dplyr::arrange(check)
+        purrr::list_rbind()
+
+    processed_check_results <- process_row_sum_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
+
+    expect_identical(
+        nrow(processed_check_results),
+        7L
+    )
+
+    expect_snapshot(
+        processed_check_results
+    )
+
+    expect_snapshot(
+        print_validation_status(processed_check_results)
+    )
+})
+
+
+test_that("aggregate_row_sum_results - all rows fail validation", {
+    mg <- matrix(
+        c(
+            0, 0.0001,   1,  0, # complete row - fails with default tolerance
+            0.5,    0, 0.5,  0, # complete row - passes
+            0.9,  0.1,   0, NA, # incomplete row - fails as it sums to 1
+            NA,    NA, 0.5,  0  # incomplete row - passes as sum < 1
+        ),
+        nrow = 4,
+        byrow = TRUE
+    )
+
+    # we produce them without validate_matrix_row_sum() since
+    # aggregate_row_sum_results() is used inside it
+    check_results <- mg |>
+        pull_rows() |>
+        purrr::imap(
+            \(x, idx) {
+                validate_vec_sum(
+                    x,
+                    arg_name = "trans_constraint",
+
+                    row_num = idx
+                )
+            }
+        ) |>
+        purrr::list_rbind()
+
+    processed_check_results <- process_row_sum_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
+
+    expect_identical(
+        nrow(processed_check_results),
+        6L
+    )
+
+    expect_snapshot(
+        processed_check_results
+    )
+
+    expect_snapshot(
+        print_validation_status(processed_check_results)
+    )
+})
+
+# vec_values_to_string ---------------------------------------------------
+
+test_that("vec_values_to_string", {
+    expect_identical(
+        vec_values_to_string(1:10),
+        "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
     )
 })

@@ -82,7 +82,16 @@ extract_row_num <- function(message) {
 #'   and `message` columns.
 #'
 #' @noRd
-aggregate_row_sum_results <- function(results_df, compare_to = 1) {
+aggregate_row_sum_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    compare_to = 1
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
     results_df |>
         dplyr::group_by(.data$check) |>
         dplyr::summarise(
@@ -96,32 +105,20 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
                 "complete",
                 "incomplete"
             ),
-            status_string = dplyr::case_when(
-                complete & passed ~ glue::glue(
-                    "equal to {{.field {compare_to}}}"
-                ),
-                complete & !passed ~ glue::glue(
-                    "not equal to {{.field {compare_to}}}"
-                ),
-                !complete & passed ~ glue::glue(
-                    "less than {{.field {compare_to}}}"
-                ),
-                !complete &
-                    !passed ~ glue::glue(
-                    "greater than or equal to {{.field {compare_to}}}"
-                )
+            status_string = dplyr::if_else(
+                complete,
+                glue::glue("sum up to {{.field {compare_to}}}"),
+                glue::glue("have a sum less than {{.field {compare_to}}}")
             ),
             msg = dplyr::if_else(
                 .data$passed,
                 glue::glue(
-                    "All {{.emph {complete_string}}} row sums are \\
+                    "All {{.emph {complete_string}}} {{.arg {arg_name}}} rows \\
                     {status_string}."
                 ),
                 glue::glue(
-                    # TODO Alternative wording: "At least one `trans_matrix`
-                    # complete row does not sum up to 1" / "One or more"
-                    "Some {{.emph {complete_string}}} row sums are \\
-                    {status_string}."
+                    "One or more {{.emph {complete_string}}} \\
+                    {{.arg {arg_name}}} rows do not {status_string}."
                 )
             ),
             message = as.character(.data$msg)
@@ -144,12 +141,22 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
 #'   summary rows, ordered by check group and row number.
 #'
 #' @noRd
-process_row_sum_results <- function(results_df, compare_to = 1) {
+process_row_sum_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    compare_to = 1
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
     agg_check_results_df <- aggregate_row_sum_results(
         results_df,
-        compare_to = compare_to
+        compare_to = compare_to,
+        arg_name = arg_name
     )
-
+    # browser()
     dplyr::bind_rows(results_df, agg_check_results_df) |>
         dplyr::mutate(
             row_num = extract_row_num(message)
@@ -168,4 +175,13 @@ process_row_sum_results <- function(results_df, compare_to = 1) {
         ) |>
         dplyr::arrange(.data$group, .data$row_num) |>
         dplyr::select(-"row_num", -"group")
+}
+
+vec_values_to_string <- function(x) {
+    values_string <- x |>
+        str_trunc_light() |>
+        # we need to use paste() since NAs are contagious in {glue}
+        paste(collapse = ", ")
+
+    paste0("[", values_string, "]")
 }
