@@ -104,7 +104,9 @@ all_passed <- function(x) {
 #'
 #' @noRd
 failed_messages <- function(x) {
-    x$message[!x$passed]
+    x |>
+        dplyr::filter(!.data$passed) |>
+        dplyr::pull(.data$message)
 }
 
 ## Print method -------------------------------------------------------------
