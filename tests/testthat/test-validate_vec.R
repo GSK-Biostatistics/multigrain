@@ -1,3 +1,7 @@
+# to ensure consistent cli output (prevents local vs GHA whitespace differences)
+cli::start_app()
+on.exit(cli::stop_app(), add = TRUE)
+
 # validate_vec_complete --------------------------------------------------
 
 test_that("validate_vec_complete works", {
