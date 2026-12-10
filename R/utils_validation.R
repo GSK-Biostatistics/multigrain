@@ -2,6 +2,8 @@
 #'
 #' Prints one `cli` alert per row of a validation status table, using a
 #' success alert for passed checks and a danger alert for failed ones.
+#' Detail rows (messages starting with `"Row"`) are printed as indented
+#' bullets instead.
 #'
 #' @param status A data frame with `check` (character), `passed` (logical),
 #'   and `message` (character) columns, such as the one returned by
@@ -14,10 +16,26 @@ print_validation_status <- function(status) {
     purrr::walk2(
         status$passed,
         status$message,
-        ~ if (isTRUE(.x)) {
-            cli::cli_alert_success(.y)
-        } else {
-            cli::cli_alert_danger(.y)
+        ~ {
+            is_detail <- startsWith(.y, "Row")
+
+            if (is_detail) {
+                cli::cli_div(
+                    theme = list(
+                        ul = list(
+                            `margin-left` = 2,
+                            before = ""
+                        )
+                    )
+                )
+                ulid <- cli::cli_ul()
+                cli::cli_li(.y)
+                cli::cli_end(ulid)
+            } else if (isTRUE(.x)) {
+                cli::cli_alert_success(.y)
+            } else {
+                cli::cli_alert_danger(.y)
+            }
         }
     )
 
