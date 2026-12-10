@@ -16,7 +16,7 @@ expect_validation_status <- function(expr, status, check = NULL) {
 
     result <- rlang::eval_tidy(quo)
 
-    testthat::expect_s3_class(result, "tbl_df")
+    testthat::expect_s3_class(result, c("validation_status", "tbl_df"))
     testthat::expect_identical(result$check, check)
     testthat::expect_identical(all_passed(result), status)
 
