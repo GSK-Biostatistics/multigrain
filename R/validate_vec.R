@@ -156,26 +156,27 @@ validate_vec_complete_sum <- function(
     )
 
     vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x)
 
     if (vec_validation) {
         msg_pass <- glue::glue(
-            "The sum of the {{.emph complete}} {{.arg {arg_name}}} is equal \\
-            to {{.field {compare_to}}}."
+            "{{.arg {arg_name}}} is {{.emph complete}} and sums up to \\
+            {{.field {compare_to}}}."
         )
 
         msg_fail <- glue::glue(
-            "The sum of the {{.emph complete}} {{.arg {arg_name}}} is not \\
-            equal to {{.field {compare_to}}}."
+            "{{.arg {arg_name}}} is {{.emph complete}} and does not sum up \\
+            to {{.field {compare_to}}}."
         )
     } else {
         msg_pass <- glue::glue(
-            "Row {row_num}: {{.emph complete}} row with a sum equal to \\
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
             {{.field {compare_to}}}."
         )
 
         msg_fail <- glue::glue(
-            "Row {row_num}: {{.emph complete}} row with a sum not equal to \\
-            {{.field {compare_to}}}."
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
+            {cli::col_red(vec_sum)}."
         )
     }
 

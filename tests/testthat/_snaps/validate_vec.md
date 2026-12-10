@@ -117,7 +117,7 @@
     Code
       result
     Message
-      v The sum of the complete `hyp_constraint` is equal to 1.
+      v `hyp_constraint` is complete and sums up to 1.
 
 ---
 
@@ -128,7 +128,7 @@
     Code
       result
     Message
-      x The sum of the complete `hyp_constraint` is not equal to 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
 
 # validate_vec_complete_sum with tolerance
 
@@ -139,7 +139,7 @@
     Code
       result
     Message
-      x The sum of the complete `hyp_constraint` is not equal to 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
 
 ---
 
@@ -150,7 +150,7 @@
     Code
       result
     Message
-      v The sum of the complete `hyp_constraint` is equal to 1.
+      v `hyp_constraint` is complete and sums up to 1.
 
 # validate_vec_complete_sum with a matrix row
 
@@ -161,7 +161,7 @@
     Code
       result
     Message
-        * Row 1: complete row with a sum equal to 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -172,7 +172,7 @@
     Code
       result
     Message
-        * Row 1: complete row with a sum not equal to 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0] has a sum of 0.9.
 
 # validate_vec_incomplete_sum works
 
@@ -227,7 +227,7 @@
     Code
       result
     Message
-      v The sum of the complete `hyp_constraint` is equal to 1.
+      v `hyp_constraint` is complete and sums up to 1.
 
 ---
 
@@ -238,7 +238,7 @@
     Code
       result
     Message
-      x The sum of the complete `hyp_constraint` is not equal to 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
 
 ---
 
@@ -249,7 +249,7 @@
     Code
       result
     Message
-      x The sum of the complete `hyp_constraint` is not equal to 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
 
 ---
 
@@ -260,7 +260,7 @@
     Code
       result
     Message
-      v The sum of the complete `hyp_constraint` is equal to 1.
+      v `hyp_constraint` is complete and sums up to 1.
 
 ---
 
@@ -293,7 +293,7 @@
     Code
       result
     Message
-        * Row 1: complete row with a sum equal to 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -304,7 +304,7 @@
     Code
       result
     Message
-        * Row 1: complete row with a sum not equal to 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0] has a sum of 0.9.
 
 ---
 
@@ -315,7 +315,7 @@
     Code
       result
     Message
-        * Row 1: complete row with a sum not equal to 1.
+        * Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.0001.
 
 ---
 
@@ -327,7 +327,7 @@
     Code
       result
     Message
-        * Row 1: complete row with a sum equal to 1.
+        * Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
