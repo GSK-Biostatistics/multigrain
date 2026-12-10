@@ -5,12 +5,9 @@
     Output
       validate_matrix_square(matrix(0, nrow = 3, ncol = 3))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check         passed message                                    
-        <chr>         <lgl>  <chr>                                      
-      1 matrix_square TRUE   {.arg trans_constraint} is a square matrix.
+      print_validation_status(result)
+    Message
+      v `trans_constraint` is a square matrix.
 
 ---
 
@@ -19,12 +16,9 @@
     Output
       validate_matrix_square(matrix(0, nrow = 3, ncol = 2))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check         passed message                                        
-        <chr>         <lgl>  <chr>                                          
-      1 matrix_square FALSE  {.arg trans_constraint} is not a square matrix.
+      print_validation_status(result)
+    Message
+      x `trans_constraint` is not a square matrix.
 
 # validate_matrix_square() handles a single row or column
 
@@ -33,12 +27,9 @@
     Output
       validate_matrix_square(matrix(0, nrow = 1, ncol = 1))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check         passed message                                    
-        <chr>         <lgl>  <chr>                                      
-      1 matrix_square TRUE   {.arg trans_constraint} is a square matrix.
+      print_validation_status(result)
+    Message
+      v `trans_constraint` is a square matrix.
 
 # validate_matrix_diagonal() works 
 
@@ -47,12 +38,9 @@
     Output
       validate_matrix_diagonal(matrix(0, nrow = 3, ncol = 3))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_diagonal TRUE   All values on the {.arg trans_constraint} diagonal are~
+      print_validation_status(result)
+    Message
+      v All values on the `trans_constraint` diagonal are 0.
 
 ---
 
@@ -62,12 +50,9 @@
       validate_matrix_diagonal(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0, 0.1), nrow = 3, byrow = TRUE), arg_name = "trans_matrix")
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_diagonal FALSE  Some values on the {.arg trans_matrix} diagonal are no~
+      print_validation_status(result)
+    Message
+      x Some values on the `trans_matrix` diagonal are not 0.
 
 # validate_matrix_diagonal() with NAs on the diagonal fails
 
@@ -77,12 +62,9 @@
       validate_matrix_diagonal(matrix(c(0, 0, 0, 0, 0, 0, 0, 0, NA), 
           nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_diagonal FALSE  Some values on the {.arg trans_constraint} diagonal ar~
+      print_validation_status(result)
+    Message
+      x Some values on the `trans_constraint` diagonal are not 0.
 
 # validate_matrix_dims works
 
@@ -91,12 +73,9 @@
     Output
       validate_matrix_dims(mg, m = 3, arg_name = "trans_matrix")
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check       passed message                                                    
-        <chr>       <lgl>  <chr>                                                      
-      1 matrix_dims TRUE   The {.arg trans_matrix} has {.field 3} rows and {.field 3}~
+      print_validation_status(result)
+    Message
+      v The `trans_matrix` has 3 rows and 3 columns.
 
 ---
 
@@ -105,12 +84,9 @@
     Output
       validate_matrix_dims(mg, m = 4, arg_name = "trans_matrix")
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check       passed message                                                    
-        <chr>       <lgl>  <chr>                                                      
-      1 matrix_dims FALSE  The {.arg trans_matrix} must have {.field 4} rows and {.fi~
+      print_validation_status(result)
+    Message
+      x The `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
 
 # validate_matrix_complete works
 
@@ -120,12 +96,9 @@
       validate_matrix_complete(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_complete TRUE   No {.arg trans_constraint} rows contain missing values.
+      print_validation_status(result)
+    Message
+      v No `trans_constraint` rows contain missing values.
 
 ---
 
@@ -135,12 +108,9 @@
       validate_matrix_complete(matrix(c(0, NA, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 matrix_complete FALSE  One or more {.arg trans_constraint} rows contain missi~
+      print_validation_status(result)
+    Message
+      x One or more `trans_constraint` rows contain missing values.
 
 # validate_matrix_upper_bound works
 
@@ -150,12 +120,9 @@
       validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound TRUE   All {.arg trans_constraint} values are less than or~
+      print_validation_status(result)
+    Message
+      v All `trans_constraint` values are less than or equal to 1.
 
 ---
 
@@ -165,12 +132,9 @@
       validate_matrix_upper_bound(matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound FALSE  Some {.arg trans_constraint} values are greater tha~
+      print_validation_status(result)
+    Message
+      x Some `trans_constraint` values are greater than 1.
 
 # validate_matrix_upper_bound passes with NAs
 
@@ -180,12 +144,9 @@
       validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound TRUE   All {.arg trans_constraint} values are less than or~
+      print_validation_status(result)
+    Message
+      v All `trans_constraint` values are less than or equal to 1.
 
 # validate_matrix_upper_bound with tolerance
 
@@ -194,12 +155,9 @@
     Output
       validate_matrix_upper_bound(mg)
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound FALSE  Some {.arg trans_constraint} values are greater tha~
+      print_validation_status(result)
+    Message
+      x Some `trans_constraint` values are greater than 1.
 
 ---
 
@@ -208,12 +166,9 @@
     Output
       validate_matrix_upper_bound(mg, tolerance = 1e-04)
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 matrix_upper_bound TRUE   All {.arg trans_constraint} values are less than or~
+      print_validation_status(result)
+    Message
+      v All `trans_constraint` values are less than or equal to 1.
 
 # validate_matrix_non_negative works
 
@@ -223,12 +178,9 @@
       validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check               passed message                                            
-        <chr>               <lgl>  <chr>                                              
-      1 matrix_non_negative TRUE   All {.arg trans_constraint} values are greater tha~
+      print_validation_status(result)
+    Message
+      v All `trans_constraint` values are greater than or equal to 0.
 
 ---
 
@@ -238,12 +190,9 @@
       validate_matrix_non_negative(matrix(c(0, -0.1, 1, 0.5, 0, 0.5, 
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check               passed message                                            
-        <chr>               <lgl>  <chr>                                              
-      1 matrix_non_negative FALSE  Some {.arg trans_constraint} values are less than ~
+      print_validation_status(result)
+    Message
+      x Some `trans_constraint` values are less than 0.
 
 # validate_matrix_non_negative passes with NAs
 
@@ -253,12 +202,9 @@
       validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 1 x 3
-        check               passed message                                            
-        <chr>               <lgl>  <chr>                                              
-      1 matrix_non_negative TRUE   All {.arg trans_constraint} values are greater tha~
+      print_validation_status(result)
+    Message
+      v All `trans_constraint` values are greater than or equal to 0.
 
 # validate_matrix_row_sum works with complete rows
 
@@ -268,15 +214,12 @@
       validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 
           0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.    
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} and sums up to {.field 1}.    
+      print_validation_status(result)
+    Message
+      v All complete `trans_constraint` rows sum up to 1.
+      v Row 1: [0, 0, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      v Row 3: [0.9, 0.1, 0] has a sum of 1.
 
 ---
 
@@ -286,15 +229,12 @@
       validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.2, 
           0), nrow = 3, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.    
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
-      4 vec_complete_sum FALSE  Row 3: {.emph complete} and does not sum up to {.fiel~
+      print_validation_status(result)
+    Message
+      x One or more complete `trans_constraint` rows do not sum up to 1.
+      v Row 1: [0, 0, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      x Row 3: [0.9, 0.2, 0] has a sum of 1.1.
 
 # validate_matrix_row_sum with tolerance
 
@@ -303,15 +243,12 @@
     Output
       validate_matrix_row_sum(mg)
     Code
-      result
-    Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Some {.emph complete} row sums are not equal to {.fie~
-      2 vec_complete_sum FALSE  Row 1: {.emph complete} and does not sum up to {.fiel~
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} and sums up to {.field 1}.    
+      print_validation_status(result)
+    Message
+      x One or more complete `trans_constraint` rows do not sum up to 1.
+      x Row 1: [0, 0.0001, 1] has a sum of 1.0001.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      v Row 3: [0.9, 0.1, 0] has a sum of 1.
 
 ---
 
@@ -320,15 +257,12 @@
     Output
       validate_matrix_row_sum(mg, tolerance = 1e-04)
     Code
-      result
-    Output
-      # A tibble: 4 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   All {.emph complete} row sums are equal to {.field 1}.
-      2 vec_complete_sum TRUE   Row 1: {.emph complete} and sums up to {.field 1}.    
-      3 vec_complete_sum TRUE   Row 2: {.emph complete} and sums up to {.field 1}.    
-      4 vec_complete_sum TRUE   Row 3: {.emph complete} and sums up to {.field 1}.    
+      print_validation_status(result)
+    Message
+      v All complete `trans_constraint` rows sum up to 1.
+      v Row 1: [0, 0.0001, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      v Row 3: [0.9, 0.1, 0] has a sum of 1.
 
 # validate_matrix_row_sum works with incomplete rows
 
@@ -338,16 +272,13 @@
       validate_matrix_row_sum(matrix(c(0, NA, NA, 0.3, 0.5, 0, 0.4, 
           NA, 0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 5 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
-      2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
-      3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum less than ~
-      4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
-      5 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      print_validation_status(result)
+    Message
+      v All incomplete `trans_constraint` rows have a sum less than 1.
+      v Row 1: [0, NA, NA, 0.3] has a sum of 0.3.
+      v Row 2: [0.5, 0, 0.4, NA] has a sum of 0.9.
+      v Row 3: [0.9, NA, 0, NA] has a sum of 0.9.
+      v Row 4: [0.6, NA, NA, 0] has a sum of 0.6.
 
 ---
 
@@ -357,16 +288,13 @@
       validate_matrix_row_sum(matrix(c(0, NA, NA, 1, 0.5, 0, 0.4, NA, 
           0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 5 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
-      2 vec_incomplete_sum FALSE  Row 1: {.emph incomplete} row with a sum greater th~
-      3 vec_incomplete_sum TRUE   Row 2: {.emph incomplete} row with a sum less than ~
-      4 vec_incomplete_sum TRUE   Row 3: {.emph incomplete} row with a sum less than ~
-      5 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      print_validation_status(result)
+    Message
+      x One or more incomplete `trans_constraint` rows do not have a sum less than 1.
+      x Row 1: [0, NA, NA, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.4, NA] has a sum of 0.9.
+      v Row 3: [0.9, NA, 0, NA] has a sum of 0.9.
+      v Row 4: [0.6, NA, NA, 0] has a sum of 0.6.
 
 # validate_matrix_row_sum with a mix of complete & incomplete rows
 
@@ -375,17 +303,14 @@
     Output
       validate_matrix_row_sum(mg)
     Code
-      result
-    Output
-      # A tibble: 6 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_complete_sum   FALSE  Some {.emph complete} row sums are not equal to {.f~
-      2 vec_complete_sum   FALSE  Row 1: {.emph complete} and does not sum up to {.fi~
-      3 vec_complete_sum   TRUE   Row 2: {.emph complete} and sums up to {.field 1}.  
-      4 vec_incomplete_sum FALSE  Some {.emph incomplete} row sums are greater than o~
-      5 vec_incomplete_sum FALSE  Row 3: {.emph incomplete} row with a sum greater th~
-      6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      print_validation_status(result)
+    Message
+      x One or more complete `trans_constraint` rows do not sum up to 1.
+      x Row 1: [0, 0.0001, 1, 0] has a sum of 1.0001.
+      v Row 2: [0.5, 0, 0.5, 0] has a sum of 1.
+      x One or more incomplete `trans_constraint` rows do not have a sum less than 1.
+      x Row 3: [0.9, 0.1, 0, NA] has a sum of 1.
+      v Row 4: [NA, NA, 0.5, 0] has a sum of 0.5.
 
 ---
 
@@ -394,17 +319,14 @@
     Output
       validate_matrix_row_sum(mg, tolerance = 1e-04)
     Code
-      result
-    Output
-      # A tibble: 6 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
-      2 vec_complete_sum   TRUE   Row 1: {.emph complete} and sums up to {.field 1}.  
-      3 vec_complete_sum   TRUE   Row 2: {.emph complete} and sums up to {.field 1}.  
-      4 vec_complete_sum   TRUE   Row 3: {.emph complete} and sums up to {.field 1}.  
-      5 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
-      6 vec_incomplete_sum TRUE   Row 4: {.emph incomplete} row with a sum less than ~
+      print_validation_status(result)
+    Message
+      v All complete `trans_constraint` rows sum up to 1.
+      v Row 1: [0, 0.0001, 1, 0] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5, 0] has a sum of 1.
+      v Row 3: [0.9, 0.1, 0, 0] has a sum of 1.
+      v All incomplete `trans_constraint` rows have a sum less than 1.
+      v Row 4: [NA, NA, 0.5, 0] has a sum of 0.5.
 
 ---
 
@@ -415,16 +337,13 @@
           0.1, 0.5, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 1, 0, 0, NA, NA, 
           0), nrow = 5, byrow = TRUE))
     Code
-      result
-    Output
-      # A tibble: 7 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   All {.emph incomplete} row sums are less than {.fie~
-      2 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
-      3 vec_incomplete_sum TRUE   Row 5: {.emph incomplete} row with a sum less than ~
-      4 vec_complete_sum   TRUE   All {.emph complete} row sums are equal to {.field ~
-      5 vec_complete_sum   TRUE   Row 2: {.emph complete} and sums up to {.field 1}.  
-      6 vec_complete_sum   TRUE   Row 3: {.emph complete} and sums up to {.field 1}.  
-      7 vec_complete_sum   TRUE   Row 4: {.emph complete} and sums up to {.field 1}.  
+      print_validation_status(result)
+    Message
+      v All incomplete `trans_constraint` rows have a sum less than 1.
+      v Row 1: [0, 0, 0.8, NA, NA] has a sum of 0.8.
+      v Row 5: [0, 0, NA, NA, 0] has a sum of 0.
+      v All complete `trans_constraint` rows sum up to 1.
+      v Row 2: [0, 0, 0.4, 0.1, 0.5] has a sum of 1.
+      v Row 3: [0, 0.4, 0, 0.6, 0] has a sum of 1.
+      v Row 4: [0, 0, 0, 0, 1] has a sum of 1.
 

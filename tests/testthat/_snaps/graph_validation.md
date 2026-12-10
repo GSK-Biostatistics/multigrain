@@ -15,10 +15,10 @@
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-      v All complete row sums are equal to 1.
-      v Row 1: complete and sums up to 1.
-      v Row 2: complete and sums up to 1.
-      v Row 3: complete and sums up to 1.
+      v All complete `trans_matrix` rows sum up to 1.
+      v Row 1: [0, 0, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      v Row 3: [0.9, 0.1, 0] has a sum of 1.
     Output
       <multigrain_graph>
       Hypothesis weights:
@@ -43,9 +43,9 @@
       x The `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
-      x Some complete row sums are not equal to 1.
-      x Row 1: complete and does not sum up to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      x Row 1: [0, 0, 1.1] has a sum of 1.1.
+      x Row 3: [0.9, -0.1, 0] has a sum of 0.8.
 
 ---
 
@@ -60,9 +60,9 @@
       x The `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
-      x Some complete row sums are not equal to 1.
-      x Row 1: complete and does not sum up to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      x Row 1: [0, 0, 1.1] has a sum of 1.1.
+      x Row 3: [0.9, -0.1, 0] has a sum of 0.8.
 
 ---
 
@@ -81,10 +81,10 @@
       v All values on the `trans_matrix` diagonal are 0.
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
-      x Some complete row sums are not equal to 1.
-      x Row 1: complete and does not sum up to 1.
-      v Row 2: complete and sums up to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      x Row 1: [0, 0, 1.1] has a sum of 1.1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      x Row 3: [0.9, -0.1, 0] has a sum of 0.8.
     Condition
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
@@ -92,9 +92,9 @@
       x The `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
-      x Some complete row sums are not equal to 1.
-      x Row 1: complete and does not sum up to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      x Row 1: [0, 0, 1.1] has a sum of 1.1.
+      x Row 3: [0.9, -0.1, 0] has a sum of 0.8.
 
 # validate_multigrain_graph with sum_to_one_constraint
 
@@ -141,15 +141,15 @@
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-      x Some complete row sums are not equal to 1.
-      v Row 1: complete and sums up to 1.
-      v Row 2: complete and sums up to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      v Row 1: [0, 0, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      x Row 3: [0.9, 0, 0] has a sum of 0.9.
     Condition
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
-      x Some complete row sums are not equal to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      x Row 3: [0.9, 0, 0] has a sum of 0.9.
 
 # validate_multigrain_graph with error_on_fail
 
@@ -166,15 +166,15 @@
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-      x Some complete row sums are not equal to 1.
-      v Row 1: complete and sums up to 1.
-      v Row 2: complete and sums up to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      v Row 1: [0, 0, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      x Row 3: [0.9, 0, 0] has a sum of 0.9.
     Condition
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
-      x Some complete row sums are not equal to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      x Row 3: [0.9, 0, 0] has a sum of 0.9.
 
 ---
 
@@ -191,10 +191,10 @@
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-      x Some complete row sums are not equal to 1.
-      v Row 1: complete and sums up to 1.
-      v Row 2: complete and sums up to 1.
-      x Row 3: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      v Row 1: [0, 0, 1] has a sum of 1.
+      v Row 2: [0.5, 0, 0.5] has a sum of 1.
+      x Row 3: [0.9, 0, 0] has a sum of 0.9.
     Output
       <multigrain_graph>
       Hypothesis weights:

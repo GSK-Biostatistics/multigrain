@@ -6,8 +6,8 @@
     Condition
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
-      x Some complete row sums are not equal to 1.
-      x Row 9: complete and does not sum up to 1.
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+      x Row 9: [0, 0, 0, 0, 0, 0, 0, 0, 0] has a sum of 0.
 
 # calc_power_pvals complains when users passes anything via dots
 
