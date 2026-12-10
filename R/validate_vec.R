@@ -81,7 +81,7 @@ validate_vec_upper_bound <- function(
         {{.field {upper_bound_value}}}."
     )
 
-    prefix <- dplyr::if_else(is.vector(x), "vec_", "matrix_")
+    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
     check_name <- paste0(prefix, "upper_bound")
 
     validation_status(
@@ -116,7 +116,7 @@ validate_vec_non_negative <- function(
         "Some {{.arg {arg_name}}} values are less than {{.field 0}}."
     )
 
-    prefix <- dplyr::if_else(is.vector(x), "vec_", "matrix_")
+    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
     check_name <- paste0(prefix, "non_negative")
 
     validation_status(
