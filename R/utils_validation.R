@@ -1,23 +1,3 @@
-#' Extract the row number from a check message
-#'
-#' For matrix validation some checks are run row-wise and the results accumulate
-#' in a tibble. This tibble is then aggregated into 1 or 2 rows (depending on
-#' the matrix having both complete and incomplete rows). The row gets recorded
-#' during the row check, but not available when producing the final output
-#' (where it is needed for reordering).
-#'
-#' @param message Character vector of messages, e.g. `"Row 2: ..."`.
-#'
-#' @return Integer vector of extracted row numbers (`NA` if no match).
-#'
-#' @noRd
-extract_row_num <- function(message) {
-    m <- regexpr("(?<=Row )\\d+", message, perl = TRUE)
-    output <- ifelse(m == -1, NA_character_, regmatches(message, m))
-
-    as.integer(output)
-}
-
 #' Aggregate per-row sum check results into one row per check
 #'
 #' Collapses a table of row-level row-sum validation results (one row per
@@ -38,8 +18,17 @@ extract_row_num <- function(message) {
 #'   and `message` columns.
 #'
 #' @noRd
-aggregate_row_sum_results <- function(results_df, compare_to = 1) {
-    results_df |>
+aggregate_row_sum_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    compare_to = 1
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    output <- results_df |>
         dplyr::group_by(.data$check) |>
         dplyr::summarise(
             passed = all(.data$passed)
@@ -52,36 +41,33 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
                 "complete",
                 "incomplete"
             ),
-            status_string = dplyr::case_when(
-                complete & passed ~ glue::glue(
-                    "equal to {{.field {compare_to}}}"
-                ),
-                complete & !passed ~ glue::glue(
-                    "not equal to {{.field {compare_to}}}"
-                ),
-                !complete & passed ~ glue::glue(
-                    "less than {{.field {compare_to}}}"
-                ),
-                !complete &
-                    !passed ~ glue::glue(
-                    "greater than or equal to {{.field {compare_to}}}"
-                )
+            status_string = dplyr::if_else(
+                .data$complete,
+                glue::glue("sum up to {{.field {compare_to}}}"),
+                glue::glue("have a sum less than {{.field {compare_to}}}")
             ),
             msg = dplyr::if_else(
                 .data$passed,
                 glue::glue(
-                    "All {{.emph {complete_string}}} row sums are \\
+                    "All {{.emph {complete_string}}} {{.arg {arg_name}}} rows \\
                     {status_string}."
                 ),
                 glue::glue(
-                    "Some {{.emph {complete_string}}} row sums are \\
-                    {status_string}."
+                    "One or more {{.emph {complete_string}}} \\
+                    {{.arg {arg_name}}} rows do not {status_string}."
                 )
             ),
             message = as.character(.data$msg),
             is_detail = FALSE
         ) |>
         dplyr::select("check", "passed", "message", "is_detail")
+
+    validation_status(
+        check = output$check,
+        passed = output$passed,
+        message = output$message,
+        is_detail = output$is_detail
+    )
 }
 
 
@@ -99,28 +85,42 @@ aggregate_row_sum_results <- function(results_df, compare_to = 1) {
 #'   summary rows, ordered by check group and row number.
 #'
 #' @noRd
-process_row_sum_results <- function(results_df, compare_to = 1) {
+process_row_sum_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    compare_to = 1
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
     agg_check_results_df <- aggregate_row_sum_results(
         results_df,
+        arg_name = arg_name,
         compare_to = compare_to
     )
 
-    dplyr::bind_rows(results_df, agg_check_results_df) |>
-        dplyr::mutate(
-            row_num = extract_row_num(message)
-        ) |>
+    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
         dplyr::group_by(.data$check) |>
         dplyr::mutate(
-            group = min(.data$row_num, na.rm = TRUE)
+            group = min(.data$id, na.rm = TRUE)
         ) |>
         dplyr::ungroup() |>
         dplyr::mutate(
-            row_num = dplyr::if_else(
-                is.na(.data$row_num),
+            id = dplyr::if_else(
+                is.na(.data$id),
                 0,
-                .data$row_num
+                as.numeric(.data$id)
             )
         ) |>
-        dplyr::arrange(.data$group, .data$row_num) |>
-        dplyr::select(-"row_num", -"group")
+        dplyr::arrange(.data$group, .data$id) |>
+        dplyr::select(-"id", -"group")
+
+    validation_status(
+        check = output$check,
+        passed = output$passed,
+        message = output$message,
+        is_detail = output$is_detail
+    )
 }
