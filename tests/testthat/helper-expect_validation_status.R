@@ -18,7 +18,7 @@ expect_validation_status <- function(expr, status, check = NULL) {
 
     testthat::expect_s3_class(result, "tbl_df")
     testthat::expect_identical(result$check, check)
-    testthat::expect_identical(all(result$passed), status)
+    testthat::expect_identical(all_passed(result), status)
 
     expr_to_print <- rlang::quo_get_expr(quo)
 
