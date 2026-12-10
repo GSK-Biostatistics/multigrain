@@ -6,11 +6,8 @@
       validate_vec_complete(c(0, 0, 0))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check        passed message                                               
-        <chr>        <lgl>  <chr>                                                 
-      1 vec_complete TRUE   {.arg hyp_constraint} does not contain missing values.
+    Message
+      v `hyp_constraint` does not contain missing values.
 
 ---
 
@@ -20,11 +17,8 @@
       validate_vec_complete(c(0, 0, 0, NA))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check        passed message                                       
-        <chr>        <lgl>  <chr>                                         
-      1 vec_complete FALSE  {.arg hyp_constraint} contains missing values.
+    Message
+      x `hyp_constraint` contains missing values.
 
 # validate_vec_upper_bound works
 
@@ -34,11 +28,8 @@
       validate_vec_upper_bound(c(0, 0, 0))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 vec_upper_bound TRUE   All {.arg hyp_constraint} values are less than or equa~
+    Message
+      v All `hyp_constraint` values are less than or equal to 1.
 
 ---
 
@@ -48,11 +39,8 @@
       validate_vec_upper_bound(c(0, 0, 1.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 vec_upper_bound FALSE  Some {.arg hyp_constraint} values are greater than {.f~
+    Message
+      x Some `hyp_constraint` values are greater than 1.
 
 # validate_vec_upper_bound with NAs
 
@@ -62,11 +50,8 @@
       validate_vec_upper_bound(c(0, 0, 0, NA))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 vec_upper_bound TRUE   All {.arg hyp_constraint} values are less than or equa~
+    Message
+      v All `hyp_constraint` values are less than or equal to 1.
 
 # validate_vec_upper_bound with tolerance
 
@@ -76,11 +61,8 @@
       validate_vec_upper_bound(c(0, 0, 1.0001))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 vec_upper_bound FALSE  Some {.arg hyp_constraint} values are greater than {.f~
+    Message
+      x Some `hyp_constraint` values are greater than 1.
 
 ---
 
@@ -90,11 +72,8 @@
       validate_vec_upper_bound(c(0, 0, 1.0001), tolerance = 0.001)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check           passed message                                                
-        <chr>           <lgl>  <chr>                                                  
-      1 vec_upper_bound TRUE   All {.arg hyp_constraint} values are less than or equa~
+    Message
+      v All `hyp_constraint` values are less than or equal to 1.
 
 # validate_vec_non_negative works
 
@@ -104,11 +83,8 @@
       validate_vec_non_negative(c(0, 0, 0), arg_name = "hyp_weight")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_non_negative TRUE   All {.arg hyp_weight} values are greater than or equa~
+    Message
+      v All `hyp_weight` values are greater than or equal to 0.
 
 ---
 
@@ -118,11 +94,8 @@
       validate_vec_non_negative(c(0, 0, -0.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_non_negative FALSE  Some {.arg hyp_constraint} values are less than {.fie~
+    Message
+      x Some `hyp_constraint` values are less than 0.
 
 # validate_vec_non_negative with NAs
 
@@ -132,11 +105,8 @@
       validate_vec_non_negative(c(0, 0, 0, NA), arg_name = "hyp_weight")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_non_negative TRUE   All {.arg hyp_weight} values are greater than or equa~
+    Message
+      v All `hyp_weight` values are greater than or equal to 0.
 
 # validate_vec_complete_sum works
 
@@ -146,11 +116,8 @@
       validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      v The sum of the complete `hyp_constraint` is equal to 1.
 
 ---
 
@@ -160,11 +127,8 @@
       validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      x The sum of the complete `hyp_constraint` is not equal to 1.
 
 # validate_vec_complete_sum with tolerance
 
@@ -174,11 +138,8 @@
       validate_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      x The sum of the complete `hyp_constraint` is not equal to 1.
 
 ---
 
@@ -188,11 +149,8 @@
       validate_vec_complete_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      v The sum of the complete `hyp_constraint` is equal to 1.
 
 # validate_vec_complete_sum with a matrix row
 
@@ -202,11 +160,8 @@
       validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
+    Message
+        * Row 1: complete row with a sum equal to 1.
 
 ---
 
@@ -216,11 +171,8 @@
       validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
+    Message
+        * Row 1: complete row with a sum not equal to 1.
 
 # validate_vec_incomplete_sum works
 
@@ -230,11 +182,8 @@
       validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   The sum of the {.emph incomplete} {.arg hyp_constra~
+    Message
+      v The sum of the incomplete `hyp_constraint` is less than 1.
 
 ---
 
@@ -244,11 +193,8 @@
       validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  The sum of the {.emph incomplete} {.arg hyp_constra~
+    Message
+      x The sum of the incomplete `hyp_constraint` is greater than or equal to 1.
 
 # validate_vec_incomplete_sum with a matrix row
 
@@ -258,11 +204,8 @@
       validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
+    Message
+        * Row 1: incomplete row with a sum less than 1.
 
 ---
 
@@ -272,11 +215,8 @@
       validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  Row 1: {.emph incomplete} row with a sum greater th~
+    Message
+        * Row 1: incomplete row with a sum greater than or equal to 1.
 
 # vec_sum dispatches to the correct function
 
@@ -286,11 +226,8 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      v The sum of the complete `hyp_constraint` is equal to 1.
 
 ---
 
@@ -300,11 +237,8 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      x The sum of the complete `hyp_constraint` is not equal to 1.
 
 ---
 
@@ -314,11 +248,8 @@
       validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      x The sum of the complete `hyp_constraint` is not equal to 1.
 
 ---
 
@@ -328,11 +259,8 @@
       validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), tolerance = 1e-04)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   The sum of the {.emph complete} {.arg hyp_constraint}~
+    Message
+      v The sum of the complete `hyp_constraint` is equal to 1.
 
 ---
 
@@ -342,11 +270,8 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   The sum of the {.emph incomplete} {.arg hyp_constra~
+    Message
+      v The sum of the incomplete `hyp_constraint` is less than 1.
 
 ---
 
@@ -356,11 +281,8 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1))
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  The sum of the {.emph incomplete} {.arg hyp_constra~
+    Message
+      x The sum of the incomplete `hyp_constraint` is greater than or equal to 1.
 
 # vec_sum with matrix row
 
@@ -370,11 +292,8 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
+    Message
+        * Row 1: complete row with a sum equal to 1.
 
 ---
 
@@ -384,11 +303,8 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
+    Message
+        * Row 1: complete row with a sum not equal to 1.
 
 ---
 
@@ -398,11 +314,8 @@
       validate_vec_sum(c(1e-04, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum FALSE  Row 1: {.emph complete} row with a sum not equal to {~
+    Message
+        * Row 1: complete row with a sum not equal to 1.
 
 ---
 
@@ -413,11 +326,8 @@
           arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check            passed message                                               
-        <chr>            <lgl>  <chr>                                                 
-      1 vec_complete_sum TRUE   Row 1: {.emph complete} row with a sum equal to {.fie~
+    Message
+        * Row 1: complete row with a sum equal to 1.
 
 ---
 
@@ -427,11 +337,8 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum TRUE   Row 1: {.emph incomplete} row with a sum less than ~
+    Message
+        * Row 1: incomplete row with a sum less than 1.
 
 ---
 
@@ -441,9 +348,6 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, NA, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check              passed message                                             
-        <chr>              <lgl>  <chr>                                               
-      1 vec_incomplete_sum FALSE  Row 1: {.emph incomplete} row with a sum greater th~
+    Message
+        * Row 1: incomplete row with a sum greater than or equal to 1.
 
