@@ -1,3 +1,7 @@
+# to ensure consistent cli output (prevents local vs GHA whitespace differences)
+cli::start_app()
+on.exit(cli::stop_app(), add = TRUE)
+
 test_that("print_validation_status works", {
     status <- tibble::tibble(
         check = c("a", "b", "c"),
