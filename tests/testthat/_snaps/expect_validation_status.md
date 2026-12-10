@@ -6,11 +6,8 @@
       validate_vec_dummy(TRUE)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check     passed message  
-        <chr>     <lgl>  <chr>    
-      1 vec_dummy TRUE   it passed
+    Message
+      v it passed
 
 # expect_validation_status accepts an explicit `check`
 
@@ -20,11 +17,8 @@
       validate_vec_dummy(FALSE)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check     passed message  
-        <chr>     <lgl>  <chr>    
-      1 vec_dummy FALSE  it failed
+    Message
+      x it failed
 
 # expect_validation_pass works
 
@@ -34,11 +28,8 @@
       validate_vec_dummy(TRUE)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check     passed message  
-        <chr>     <lgl>  <chr>    
-      1 vec_dummy TRUE   it passed
+    Message
+      v it passed
 
 # expect_validation_fail works
 
@@ -48,11 +39,8 @@
       validate_vec_dummy(FALSE)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check     passed message  
-        <chr>     <lgl>  <chr>    
-      1 vec_dummy FALSE  it failed
+    Message
+      x it failed
 
 # expect_validation_pass & _fail forward an explicit `check`
 
@@ -62,11 +50,8 @@
       validate_vec_dummy(TRUE)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check     passed message  
-        <chr>     <lgl>  <chr>    
-      1 vec_dummy TRUE   it passed
+    Message
+      v it passed
 
 ---
 
@@ -76,9 +61,6 @@
       validate_vec_dummy(FALSE)
     Code
       result
-    Output
-      # A tibble: 1 x 3
-        check     passed message  
-        <chr>     <lgl>  <chr>    
-      1 vec_dummy FALSE  it failed
+    Message
+      x it failed
 
