@@ -193,7 +193,7 @@ validate_matrix_row_sum <- function(
             )
         }
     ) |>
-        dplyr::bind_rows()
+        dplyr::bind_rows(.id = "id")
 
     process_row_sum_results(
         check_results_df,
