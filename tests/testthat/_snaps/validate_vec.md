@@ -161,7 +161,7 @@
     Code
       print_validation_status(result)
     Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -172,7 +172,7 @@
     Code
       print_validation_status(result)
     Message
-      x Row 1: [0, 0.2, 0.3, 0.4, 0] has a sum of 0.9.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0] has a sum of 0.9.
 
 # validate_vec_incomplete_sum works
 
@@ -205,7 +205,7 @@
     Code
       print_validation_status(result)
     Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
@@ -216,7 +216,7 @@
     Code
       print_validation_status(result)
     Message
-      x Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
 
 # vec_sum dispatches to the correct function
 
@@ -293,7 +293,7 @@
     Code
       print_validation_status(result)
     Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -304,7 +304,7 @@
     Code
       print_validation_status(result)
     Message
-      x Row 1: [0, 0.2, 0.3, 0.4, 0] has a sum of 0.9.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0] has a sum of 0.9.
 
 ---
 
@@ -315,7 +315,7 @@
     Code
       print_validation_status(result)
     Message
-      x Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.0001.
+        * Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.0001.
 
 ---
 
@@ -327,7 +327,7 @@
     Code
       print_validation_status(result)
     Message
-      v Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
+        * Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -338,7 +338,7 @@
     Code
       print_validation_status(result)
     Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
@@ -349,5 +349,5 @@
     Code
       print_validation_status(result)
     Message
-      x Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
+        * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
 

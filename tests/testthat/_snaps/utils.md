@@ -14,9 +14,9 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
-      v Row 1: [0, 0.5, 0.5] has a sum of 1.
-      v Row 2: [0.3, 0, 0.7] has a sum of 1.
-      v Row 3: [0.6, 0.4, 0] has a sum of 1.
+        * Row 1: [0, 0.5, 0.5] has a sum of 1.
+        * Row 2: [0.3, 0, 0.7] has a sum of 1.
+        * Row 3: [0.6, 0.4, 0] has a sum of 1.
 
 # trans_matrix must be square
 
@@ -34,8 +34,8 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      x Row 1: [0, 0, 0] has a sum of 0.
-      x Row 2: [0, 0, 0] has a sum of 0.
+        * Row 1: [0, 0, 0] has a sum of 0.
+        * Row 2: [0, 0, 0] has a sum of 0.
 
 # hyp_weight length must match matrix dimension
 
@@ -53,8 +53,8 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
-      v Row 1: [0, 1] has a sum of 1.
-      v Row 2: [1, 0] has a sum of 1.
+        * Row 1: [0, 1] has a sum of 1.
+        * Row 2: [1, 0] has a sum of 1.
 
 # diagonal entries of trans_matrix must be zero
 
@@ -72,8 +72,8 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      v Row 1: [0.1, 0.9] has a sum of 1.
-      x Row 2: [0.9, 0] has a sum of 0.9.
+        * Row 1: [0.1, 0.9] has a sum of 1.
+        * Row 2: [0.9, 0] has a sum of 0.9.
 
 # hyp_weight elements must lie in [0, 1]
 
@@ -91,8 +91,8 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
-      v Row 1: [0, 1] has a sum of 1.
-      v Row 2: [1, 0] has a sum of 1.
+        * Row 1: [0, 1] has a sum of 1.
+        * Row 2: [1, 0] has a sum of 1.
 
 # trans_matrix elements must lie in [0, 1]
 
@@ -110,8 +110,8 @@
       x Some `trans_matrix` values are greater than 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      x Row 1: [0, 1.1] has a sum of 1.1.
-      x Row 2: [0.9, 0] has a sum of 0.9.
+        * Row 1: [0, 1.1] has a sum of 1.1.
+        * Row 2: [0.9, 0] has a sum of 0.9.
 
 # hyp_weight must sum to 1 within tolerance
 
@@ -129,8 +129,8 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
-      v Row 1: [0, 1] has a sum of 1.
-      v Row 2: [1, 0] has a sum of 1.
+        * Row 1: [0, 1] has a sum of 1.
+        * Row 2: [1, 0] has a sum of 1.
 
 # row sums must be 1 when sum_to_one_constraint = TRUE
 
@@ -149,8 +149,8 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      v Row 1: [0, 1] has a sum of 1.
-      x Row 2: [0.8, 0] has a sum of 0.8.
+        * Row 1: [0, 1] has a sum of 1.
+        * Row 2: [0.8, 0] has a sum of 0.8.
 
 # row sums can differ from 1 when sum_to_one_constraint = FALSE
 
@@ -203,9 +203,9 @@
       v All `trans_matrix` values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      v Row 1: [0, 1, 0] has a sum of 1.
-      v Row 2: [0, 0, 1] has a sum of 1.
-      x Row 3: [0, 0, 0] has a sum of 0.
+        * Row 1: [0, 1, 0] has a sum of 1.
+        * Row 2: [0, 0, 1] has a sum of 1.
+        * Row 3: [0, 0, 0] has a sum of 0.
 
 # bullets_with_header
 

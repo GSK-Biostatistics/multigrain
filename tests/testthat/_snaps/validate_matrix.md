@@ -217,9 +217,9 @@
       print_validation_status(result)
     Message
       v All complete `trans_constraint` rows sum up to 1.
-      v Row 1: [0, 0, 1] has a sum of 1.
-      v Row 2: [0.5, 0, 0.5] has a sum of 1.
-      v Row 3: [0.9, 0.1, 0] has a sum of 1.
+        * Row 1: [0, 0, 1] has a sum of 1.
+        * Row 2: [0.5, 0, 0.5] has a sum of 1.
+        * Row 3: [0.9, 0.1, 0] has a sum of 1.
 
 ---
 
@@ -232,9 +232,9 @@
       print_validation_status(result)
     Message
       x One or more complete `trans_constraint` rows do not sum up to 1.
-      v Row 1: [0, 0, 1] has a sum of 1.
-      v Row 2: [0.5, 0, 0.5] has a sum of 1.
-      x Row 3: [0.9, 0.2, 0] has a sum of 1.1.
+        * Row 1: [0, 0, 1] has a sum of 1.
+        * Row 2: [0.5, 0, 0.5] has a sum of 1.
+        * Row 3: [0.9, 0.2, 0] has a sum of 1.1.
 
 # validate_matrix_row_sum with tolerance
 
@@ -246,9 +246,9 @@
       print_validation_status(result)
     Message
       x One or more complete `trans_constraint` rows do not sum up to 1.
-      x Row 1: [0, 0.0001, 1] has a sum of 1.0001.
-      v Row 2: [0.5, 0, 0.5] has a sum of 1.
-      v Row 3: [0.9, 0.1, 0] has a sum of 1.
+        * Row 1: [0, 0.0001, 1] has a sum of 1.0001.
+        * Row 2: [0.5, 0, 0.5] has a sum of 1.
+        * Row 3: [0.9, 0.1, 0] has a sum of 1.
 
 ---
 
@@ -260,9 +260,9 @@
       print_validation_status(result)
     Message
       v All complete `trans_constraint` rows sum up to 1.
-      v Row 1: [0, 0.0001, 1] has a sum of 1.
-      v Row 2: [0.5, 0, 0.5] has a sum of 1.
-      v Row 3: [0.9, 0.1, 0] has a sum of 1.
+        * Row 1: [0, 0.0001, 1] has a sum of 1.
+        * Row 2: [0.5, 0, 0.5] has a sum of 1.
+        * Row 3: [0.9, 0.1, 0] has a sum of 1.
 
 # validate_matrix_row_sum works with incomplete rows
 
@@ -275,10 +275,10 @@
       print_validation_status(result)
     Message
       v All incomplete `trans_constraint` rows have a sum less than 1.
-      v Row 1: [0, NA, NA, 0.3] has a sum of 0.3.
-      v Row 2: [0.5, 0, 0.4, NA] has a sum of 0.9.
-      v Row 3: [0.9, NA, 0, NA] has a sum of 0.9.
-      v Row 4: [0.6, NA, NA, 0] has a sum of 0.6.
+        * Row 1: [0, NA, NA, 0.3] has a sum of 0.3.
+        * Row 2: [0.5, 0, 0.4, NA] has a sum of 0.9.
+        * Row 3: [0.9, NA, 0, NA] has a sum of 0.9.
+        * Row 4: [0.6, NA, NA, 0] has a sum of 0.6.
 
 ---
 
@@ -291,10 +291,10 @@
       print_validation_status(result)
     Message
       x One or more incomplete `trans_constraint` rows do not have a sum less than 1.
-      x Row 1: [0, NA, NA, 1] has a sum of 1.
-      v Row 2: [0.5, 0, 0.4, NA] has a sum of 0.9.
-      v Row 3: [0.9, NA, 0, NA] has a sum of 0.9.
-      v Row 4: [0.6, NA, NA, 0] has a sum of 0.6.
+        * Row 1: [0, NA, NA, 1] has a sum of 1.
+        * Row 2: [0.5, 0, 0.4, NA] has a sum of 0.9.
+        * Row 3: [0.9, NA, 0, NA] has a sum of 0.9.
+        * Row 4: [0.6, NA, NA, 0] has a sum of 0.6.
 
 # validate_matrix_row_sum with a mix of complete & incomplete rows
 
@@ -306,11 +306,11 @@
       print_validation_status(result)
     Message
       x One or more complete `trans_constraint` rows do not sum up to 1.
-      x Row 1: [0, 0.0001, 1, 0] has a sum of 1.0001.
-      v Row 2: [0.5, 0, 0.5, 0] has a sum of 1.
+        * Row 1: [0, 0.0001, 1, 0] has a sum of 1.0001.
+        * Row 2: [0.5, 0, 0.5, 0] has a sum of 1.
       x One or more incomplete `trans_constraint` rows do not have a sum less than 1.
-      x Row 3: [0.9, 0.1, 0, NA] has a sum of 1.
-      v Row 4: [NA, NA, 0.5, 0] has a sum of 0.5.
+        * Row 3: [0.9, 0.1, 0, NA] has a sum of 1.
+        * Row 4: [NA, NA, 0.5, 0] has a sum of 0.5.
 
 ---
 
@@ -322,11 +322,11 @@
       print_validation_status(result)
     Message
       v All complete `trans_constraint` rows sum up to 1.
-      v Row 1: [0, 0.0001, 1, 0] has a sum of 1.
-      v Row 2: [0.5, 0, 0.5, 0] has a sum of 1.
-      v Row 3: [0.9, 0.1, 0, 0] has a sum of 1.
+        * Row 1: [0, 0.0001, 1, 0] has a sum of 1.
+        * Row 2: [0.5, 0, 0.5, 0] has a sum of 1.
+        * Row 3: [0.9, 0.1, 0, 0] has a sum of 1.
       v All incomplete `trans_constraint` rows have a sum less than 1.
-      v Row 4: [NA, NA, 0.5, 0] has a sum of 0.5.
+        * Row 4: [NA, NA, 0.5, 0] has a sum of 0.5.
 
 ---
 
@@ -340,10 +340,10 @@
       print_validation_status(result)
     Message
       v All incomplete `trans_constraint` rows have a sum less than 1.
-      v Row 1: [0, 0, 0.8, NA, NA] has a sum of 0.8.
-      v Row 5: [0, 0, NA, NA, 0] has a sum of 0.
+        * Row 1: [0, 0, 0.8, NA, NA] has a sum of 0.8.
+        * Row 5: [0, 0, NA, NA, 0] has a sum of 0.
       v All complete `trans_constraint` rows sum up to 1.
-      v Row 2: [0, 0, 0.4, 0.1, 0.5] has a sum of 1.
-      v Row 3: [0, 0.4, 0, 0.6, 0] has a sum of 1.
-      v Row 4: [0, 0, 0, 0, 1] has a sum of 1.
+        * Row 2: [0, 0, 0.4, 0.1, 0.5] has a sum of 1.
+        * Row 3: [0, 0.4, 0, 0.6, 0] has a sum of 1.
+        * Row 4: [0, 0, 0, 0, 1] has a sum of 1.
 
