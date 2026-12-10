@@ -7,6 +7,15 @@
       x not ok
       x another one bites the dust
 
+# print_validation_status indents detail rows
+
+    Code
+      print_validation_status(status)
+    Message
+      v Overall check passed
+        * Row 1: failed something
+        * Row 2: ok
+
 # aggregate_row_sum_results - all rows fail validation
 
     Code

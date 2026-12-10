@@ -14,6 +14,21 @@ test_that("print_validation_status works", {
     )
 })
 
+test_that("print_validation_status indents detail rows", {
+    status <- tibble::tibble(
+        passed = c(TRUE, FALSE, TRUE),
+        message = c(
+            "Overall check passed",
+            "Row 1: failed something",
+            "Row 2: ok"
+        )
+    )
+
+    expect_snapshot(
+        print_validation_status(status)
+    )
+})
+
 test_that("check_result_tibble", {
     expect_identical(
         check_result_tibble(
