@@ -65,7 +65,7 @@ test_that("failed_messages", {
 
     expect_identical(
         failed_messages(status),
-        c(x = "not ok", x = "also not ok")
+        c(x = "not ok", x = "also not ok") # nolint: duplicate_argument_linter
     )
 })
 
