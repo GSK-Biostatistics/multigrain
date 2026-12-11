@@ -32,7 +32,7 @@ validate_multigrain_graph <- function(
             c(
                 "The supplied {.arg hyp_weight} and {.arg trans_matrix} do \\
                 not build a valid graph.",
-                rlang::set_names(failed_messages(status), "x")
+                failed_messages(status)
             ),
             call = call
         )
