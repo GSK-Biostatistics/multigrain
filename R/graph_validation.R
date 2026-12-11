@@ -94,7 +94,7 @@ validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
 
     tm_diagonal <- validate_matrix_diagonal(tm, arg_name = arg_name)
 
-    tm_gt1 <- validate_matrix_upper_bound(
+    tm_upper_bound <- validate_matrix_upper_bound(
         tm,
         arg_name = arg_name,
         tolerance = tolerance
@@ -107,7 +107,7 @@ validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
         tm_dims,
         tm_complete,
         tm_diagonal,
-        tm_gt1,
+        tm_upper_bound,
         tm_non_negative
     )
 
