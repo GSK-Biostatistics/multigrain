@@ -1,7 +1,7 @@
 #' Generic vector validation functions
 #'
 #' A family of validators for a numeric vector (e.g. `hyp_constraint` or
-#' `hyp_weight`), each returning a 1-row `check_result_tibble()` with a
+#' `hyp_weight`), each returning a 1-row `validation_status` with a
 #' `passed` flag and a `cli`-formatted message:
 #'   * `validate_vec_complete()`: checks the vector has no missing values.
 #'   * `validate_vec_upper_bound()`: checks no value exceeds
@@ -18,7 +18,7 @@
 #'   returned message.
 #'
 #' @returns A 1-row tibble with `check`, `passed`, and `message` columns.
-#' @name check_vec
+#' @name validate_vec
 #' @noRd
 NULL
 
@@ -40,7 +40,7 @@ validate_vec_complete <- function(
         "{{.arg {arg_name}}} contains missing values."
     )
 
-    check_result_tibble(
+    validation_status(
         check = "vec_complete",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
@@ -53,7 +53,12 @@ validate_vec_complete <- function(
 validate_vec_upper_bound <- function(
     x,
     upper_bound_value = 1,
-    arg_name = c("hyp_constraint", "hyp_weight"),
+    arg_name = c(
+        "hyp_constraint",
+        "hyp_weight",
+        "trans_constraint",
+        "trans_matrix"
+    ),
     tolerance = sqrt(.Machine$double.eps)
 ) {
     arg_name <- rlang::arg_match(arg_name)
@@ -76,8 +81,11 @@ validate_vec_upper_bound <- function(
         {{.field {upper_bound_value}}}."
     )
 
-    check_result_tibble(
-        check = "vec_upper_bound",
+    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
+    check_name <- paste0(prefix, "upper_bound")
+
+    validation_status(
+        check = check_name,
         passed = !failed,
         message = if (failed) msg_fail else msg_pass
     )
@@ -88,7 +96,12 @@ validate_vec_upper_bound <- function(
 
 validate_vec_non_negative <- function(
     x,
-    arg_name = c("hyp_constraint", "hyp_weight")
+    arg_name = c(
+        "hyp_constraint",
+        "hyp_weight",
+        "trans_constraint",
+        "trans_matrix"
+    )
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -103,8 +116,11 @@ validate_vec_non_negative <- function(
         "Some {{.arg {arg_name}}} values are less than {{.field 0}}."
     )
 
-    check_result_tibble(
-        check = "vec_non_negative",
+    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
+    check_name <- paste0(prefix, "non_negative")
+
+    validation_status(
+        check = check_name,
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -116,8 +132,14 @@ validate_vec_non_negative <- function(
 validate_vec_complete_sum <- function(
     x,
     compare_to = 1,
-    arg_name = c("hyp_constraint", "hyp_weight"),
-    tolerance = sqrt(.Machine$double.eps)
+    arg_name = c(
+        "hyp_constraint",
+        "hyp_weight",
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    tolerance = sqrt(.Machine$double.eps),
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -133,20 +155,36 @@ validate_vec_complete_sum <- function(
         )
     )
 
-    msg_pass <- glue::glue(
-        "The sum of the {{.emph complete}} {{.arg {arg_name}}} is equal to \\
-        {{.field {compare_to}}}."
-    )
+    vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x)
 
-    msg_fail <- glue::glue(
-        "The sum of the {{.emph complete}} {{.arg {arg_name}}} is not equal \\
-        to {{.field {compare_to}}}."
-    )
+    if (vec_validation) {
+        msg_pass <- glue::glue(
+            "{{.arg {arg_name}}} is {{.emph complete}} and sums up to \\
+            {{.field {compare_to}}}."
+        )
 
-    check_result_tibble(
+        msg_fail <- glue::glue(
+            "{{.arg {arg_name}}} is {{.emph complete}} and does not sum up \\
+            to {{.field {compare_to}}}."
+        )
+    } else {
+        msg_pass <- glue::glue(
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
+            {{.field {compare_to}}}."
+        )
+
+        msg_fail <- glue::glue(
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
+            {cli::col_red(vec_sum)}."
+        )
+    }
+
+    validation_status(
         check = "vec_complete_sum",
         passed = passed,
-        message = if (passed) msg_pass else msg_fail
+        message = if (passed) msg_pass else msg_fail,
+        is_detail = !vec_validation
     )
 }
 
@@ -155,7 +193,13 @@ validate_vec_complete_sum <- function(
 validate_vec_incomplete_sum <- function(
     x,
     compare_to = 1,
-    arg_name = c("hyp_constraint", "hyp_weight")
+    arg_name = c(
+        "hyp_constraint",
+        "hyp_weight",
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -163,20 +207,36 @@ validate_vec_incomplete_sum <- function(
 
     passed <- isTRUE(anyNA(x)) && vec_sum < compare_to
 
-    msg_pass <- glue::glue(
-        "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is less than \\
-        {{.field {compare_to}}}."
-    )
+    vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x)
 
-    msg_fail <- glue::glue(
-        "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is greater \\
-        than or equal to {{.field {compare_to}}}."
-    )
+    if (vec_validation) {
+        msg_pass <- glue::glue(
+            "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is less \\
+            than {{.field {compare_to}}}."
+        )
 
-    check_result_tibble(
+        msg_fail <- glue::glue(
+            "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is \\
+            greater than or equal to {{.field {compare_to}}}."
+        )
+    } else {
+        msg_pass <- glue::glue(
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
+            {{.field {vec_sum}}}."
+        )
+
+        msg_fail <- glue::glue(
+            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
+            {cli::col_red(vec_sum)}."
+        )
+    }
+
+    validation_status(
         check = "vec_incomplete_sum",
         passed = passed,
-        message = if (passed) msg_pass else msg_fail
+        message = if (passed) msg_pass else msg_fail,
+        is_detail = !vec_validation
     )
 }
 
@@ -184,11 +244,17 @@ vec_is_complete <- function(x) {
     !anyNA(x)
 }
 
-check_vec_sum <- function(
+validate_vec_sum <- function(
     x,
     compare_to = 1,
-    arg_name = c("hyp_constraint", "hyp_weight"),
-    tolerance = sqrt(.Machine$double.eps)
+    arg_name = c(
+        "hyp_constraint",
+        "hyp_weight",
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    tolerance = sqrt(.Machine$double.eps),
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -197,13 +263,15 @@ check_vec_sum <- function(
             x = x,
             compare_to = compare_to,
             arg_name = arg_name,
-            tolerance = tolerance
+            tolerance = tolerance,
+            row_num = row_num
         )
     } else {
         validate_vec_incomplete_sum(
             x = x,
             compare_to = compare_to,
-            arg_name = arg_name
+            arg_name = arg_name,
+            row_num = row_num
         )
     }
 }

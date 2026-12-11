@@ -23,12 +23,9 @@ print_offending_row <- function(
     type <- rlang::arg_match(type)
     offending_rows_values <- pull_rows(x)[[row]]
 
-    values_string <- offending_rows_values |>
-        str_trunc_light() |>
-        # we need to use paste() since NAs are contagious in {glue}
-        paste(collapse = ", ")
-
-    values_string <- paste0("[", values_string, "]")
+    # nolint start: object_usage_linter
+    values_string <- vec_values_to_string(offending_rows_values)
+    # nolint end
 
     if (type == "sum") {
         cli::cli_li(

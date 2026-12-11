@@ -1,42 +1,66 @@
 # expect_validation_status derives `check` when not supplied
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it passed"
+      validate_vec_dummy(TRUE)
+    Code
+      result
+    Message
+      v it passed
 
 # expect_validation_status accepts an explicit `check`
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it failed"
+      validate_vec_dummy(FALSE)
+    Code
+      result
+    Message
+      x it failed
 
 # expect_validation_pass works
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it passed"
+      validate_vec_dummy(TRUE)
+    Code
+      result
+    Message
+      v it passed
 
 # expect_validation_fail works
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it failed"
+      validate_vec_dummy(FALSE)
+    Code
+      result
+    Message
+      x it failed
 
 # expect_validation_pass & _fail forward an explicit `check`
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it passed"
+      validate_vec_dummy(TRUE)
+    Code
+      result
+    Message
+      v it passed
 
 ---
 
     Code
-      cli::format_inline(result$message)
+      expr_to_print
     Output
-      [1] "it failed"
+      validate_vec_dummy(FALSE)
+    Code
+      result
+    Message
+      x it failed
 
