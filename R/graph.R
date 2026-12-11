@@ -137,6 +137,19 @@ graph_get_tolerance <- function(graph) {
     attr(graph, "tolerance")
 }
 
+#' Query the `multigrain_graph` "valid" property
+#'
+#' @param graph A `multigrain_graph` object.
+#'
+#' @returns `TRUE` or `FALSE`
+#'
+#' @noRd
+is_valid_multigrain_graph <- function(x) {
+    check_multigrain_graph(x)
+
+    isTRUE(attr(x, "valid"))
+}
+
 # Print method -----------------------------------------------------------
 #' @export
 print.multigrain_graph <- function(x, ...) {

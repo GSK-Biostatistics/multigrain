@@ -65,7 +65,25 @@ test_that("failed_messages", {
 
     expect_identical(
         failed_messages(status),
-        c("not ok", "also not ok")
+        c(x = "not ok", x = "also not ok") # nolint: duplicate_argument_linter
+    )
+})
+
+test_that("failed_messages returns a named vector ready for cli_abort", {
+    status <- validation_status(
+        check = c("a", "b", "c"),
+        passed = c(FALSE, FALSE, TRUE),
+        message = c(
+            "Overall check failed",
+            "Row 1: failed something",
+            "Row 2: ok"
+        ),
+        is_detail = c(FALSE, TRUE, TRUE)
+    )
+
+    expect_identical(
+        failed_messages(status),
+        c(x = "Overall check failed", `*` = "Row 1: failed something")
     )
 })
 

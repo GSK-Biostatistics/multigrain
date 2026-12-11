@@ -31,14 +31,14 @@ test_that("new_multigrain_graph() works", {
 })
 
 test_that("new_multigrain_graph() complains with undesired inputs", {
-    # hyp_weight is not double
+    # hyp_weight is not numeric
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
             hyp_weight = "a"
         )
     })
 
-    # trans_matrix is not double
+    # trans_matrix is not numeric
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
             hyp_weight = c(0, 0, 0),
@@ -54,7 +54,7 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
         )
     })
 
-    # tolerance is not double
+    # tolerance is not numeric
     expect_snapshot(error = TRUE, {
         new_multigrain_graph(
             hyp_weight = c(0.5, 0.5, 0, 0),
@@ -72,6 +72,7 @@ test_that("new_multigrain_graph() complains with undesired inputs", {
         )
     })
 })
+
 
 # multigrain_graph -------------------------------------------------------
 test_that("multigrain_graph() works", {
@@ -240,6 +241,28 @@ test_that("multigrain_graph accepts an integer tolerance", {
     expect_identical(graph_get_tolerance(mg), 0)
 })
 
+test_that("is_valid_multigrain_graph", {
+    mg <- multigrain_graph(
+        hyp_weight = c(0.1, 0.2, 0.7),
+        trans_matrix = matrix(
+            c(
+                0, 0, 1,
+                0.5, 0, 0.5,
+                0.9, 0.1, 0
+            ),
+            nrow = 3,
+            byrow = TRUE
+        )
+    )
+
+    expect_true(is_valid_multigrain_graph(mg))
+
+    attr(mg, "valid") <- FALSE
+    expect_false(is_valid_multigrain_graph(mg))
+
+    attr(mg, "valid") <- logical()
+    expect_false(is_valid_multigrain_graph(mg))
+})
 
 # Print method -----------------------------------------------------------
 test_that("multigrain_graph print method works", {

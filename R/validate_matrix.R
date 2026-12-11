@@ -61,12 +61,12 @@ validate_matrix_dims <- function(
     passed <- matrix_dims[1] == m && matrix_dims[2] == m
 
     msg_pass <- glue::glue(
-        "The {{.arg {arg_name}}} has {{.field {m}}} rows and \\
-        {{.field {m}}} columns."
+        "{{.arg {arg_name}}} has {{.field {m}}} rows and {{.field {m}}} \\
+        columns."
     )
 
     msg_fail <- glue::glue(
-        "The {{.arg {arg_name}}} must have {{.field {m}}} rows and \\
+        "{{.arg {arg_name}}} must have {{.field {m}}} rows and \\
         {{.field {m}}} columns. It has {cli::col_red(matrix_dims[1])} rows \\
         and {cli::col_red(matrix_dims[2])} columns."
     )
