@@ -100,7 +100,7 @@ validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
         tolerance = tolerance
     )
 
-    tm_lt0 <- validate_matrix_non_negative(tm, arg_name = arg_name)
+    tm_non_negative <- validate_matrix_non_negative(tm, arg_name = arg_name)
 
     output <- dplyr::bind_rows(
         tm_square,
@@ -108,7 +108,7 @@ validate_trans_matrix <- function(x, sum_to_one_constraint = TRUE) {
         tm_complete,
         tm_diagonal,
         tm_gt1,
-        tm_lt0
+        tm_non_negative
     )
 
     if (sum_to_one_constraint) {
