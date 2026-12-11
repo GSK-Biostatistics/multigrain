@@ -75,7 +75,7 @@
     Code
       result
     Message
-      v The `trans_matrix` has 3 rows and 3 columns.
+      v `trans_matrix` has 3 rows and 3 columns.
 
 ---
 
@@ -86,7 +86,7 @@
     Code
       result
     Message
-      x The `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
+      x `trans_matrix` must have 4 rows and 4 columns. It has 3 rows and 3 columns.
 
 # validate_matrix_complete works
 

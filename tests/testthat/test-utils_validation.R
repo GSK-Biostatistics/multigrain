@@ -17,7 +17,7 @@ test_that("aggregate_row_sum_results - all rows fail validation", {
         byrow = TRUE
     )
 
-    # we produce them without validate_matrix_row_sum() since
+    # we produce the check without validate_matrix_row_sum() since
     # aggregate_row_sum_results() is used inside it
     check_results <- mg |>
         pull_rows() |>
@@ -62,7 +62,7 @@ test_that("aggregate_row_sum_results - all rows pass validation", {
         byrow = TRUE
     )
 
-    # we produce them without validate_matrix_row_sum() since
+    # we produce the check without validate_matrix_row_sum() since
     # aggregate_row_sum_results() is used inside it
     check_results <- mg |>
         pull_rows() |>
@@ -110,7 +110,7 @@ test_that("process_row_sum_results - some rows pass and some fail validation", {
         byrow = TRUE
     )
 
-    # we produce them without validate_matrix_row_sum() since
+    # we produce the check without validate_matrix_row_sum() since
     # aggregate_row_sum_results() is used inside it
     check_results <- mg |>
         pull_rows() |>
