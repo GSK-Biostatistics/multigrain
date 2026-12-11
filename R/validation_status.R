@@ -98,15 +98,27 @@ all_passed <- function(x) {
 
 #' Messages for the failed checks in a `validation_status`
 #'
+#' The returned vector is named with `cli` bullet names (`"x"` for headline
+#' checks, `"*"` for detail checks), ready to be spliced into a
+#' `cli::cli_abort()` message.
+#'
 #' @param x A `validation_status` object.
 #'
-#' @return A character vector of messages, one per failed check.
+#' @return A named character vector of messages, one per failed check.
 #'
 #' @noRd
 failed_messages <- function(x) {
-    x |>
-        dplyr::filter(!.data$passed) |>
-        dplyr::pull(.data$message)
+    failed_checks <- x |>
+        dplyr::filter(!.data$passed)
+
+    rlang::set_names(
+        failed_checks$message,
+        dplyr::if_else(
+            failed_checks$is_detail,
+            "*",
+            "x"
+        )
+    )
 }
 
 ## Print method -------------------------------------------------------------

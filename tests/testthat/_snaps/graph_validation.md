@@ -44,8 +44,8 @@
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      x Row 1: [0, 0, 1.1] has a sum of 1.1.
-      x Row 3: [0.9, -0.1, 0] has a sum of 0.8.
+      * Row 1: [0, 0, 1.1] has a sum of 1.1.
+      * Row 3: [0.9, -0.1, 0] has a sum of 0.8.
 
 ---
 
@@ -61,8 +61,8 @@
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      x Row 1: [0, 0, 1.1] has a sum of 1.1.
-      x Row 3: [0.9, -0.1, 0] has a sum of 0.8.
+      * Row 1: [0, 0, 1.1] has a sum of 1.1.
+      * Row 3: [0.9, -0.1, 0] has a sum of 0.8.
 
 ---
 
@@ -93,8 +93,8 @@
       x Some `trans_matrix` values are greater than 1.
       x Some `trans_matrix` values are less than 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      x Row 1: [0, 0, 1.1] has a sum of 1.1.
-      x Row 3: [0.9, -0.1, 0] has a sum of 0.8.
+      * Row 1: [0, 0, 1.1] has a sum of 1.1.
+      * Row 3: [0.9, -0.1, 0] has a sum of 0.8.
 
 # validate_multigrain_graph with sum_to_one_constraint
 
@@ -149,7 +149,7 @@
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      x Row 3: [0.9, 0, 0] has a sum of 0.9.
+      * Row 3: [0.9, 0, 0] has a sum of 0.9.
 
 # validate_multigrain_graph with error_on_fail
 
@@ -174,7 +174,7 @@
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-      x Row 3: [0.9, 0, 0] has a sum of 0.9.
+      * Row 3: [0.9, 0, 0] has a sum of 0.9.
 
 ---
 
