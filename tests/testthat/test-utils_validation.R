@@ -97,8 +97,6 @@ test_that("aggregate_row_sum_results - all rows pass validation", {
 
 # process_row_sum_results ------------------------------------------------
 
-# process_row_sum_results ------------------------------------------------
-
 test_that("process_row_sum_results - some rows pass and some fail validation", {
     mg <- matrix(
         c(
