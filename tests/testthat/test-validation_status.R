@@ -115,3 +115,57 @@ test_that("print.validation_status indents Row detail lines", {
 
     expect_snapshot(print(status))
 })
+
+test_that("as_validation_status works with a list or a tibble / data.frame", {
+    x <- list(
+        check = c("a", "b"),
+        passed = c(TRUE, FALSE),
+        message = c("ok", "not ok"),
+        is_detail = c(FALSE, TRUE)
+    )
+
+    list_as_status <- as_validation_status(x)
+
+    expect_s3_class(list_as_status, "validation_status")
+
+    expect_identical(
+        list_as_status,
+        validation_status(
+            check = c("a", "b"),
+            passed = c(TRUE, FALSE),
+            message = c("ok", "not ok"),
+            is_detail = c(FALSE, TRUE)
+        )
+    )
+
+    tibble_as_status <- x |>
+        tibble::as_tibble() |>
+        as_validation_status()
+
+    expect_s3_class(tibble_as_status, "validation_status")
+
+    expect_identical(
+        list_as_status,
+        tibble_as_status
+    )
+})
+
+test_that("as_validation_status defaults is_detail to FALSE when missing", {
+    x <- list(
+        check = c("a", "b"),
+        passed = c(TRUE, FALSE),
+        message = c("ok", "not ok")
+    )
+
+    status <- as_validation_status(x)
+
+    expect_identical(
+        status,
+        validation_status(
+            check = c("a", "b"),
+            passed = c(TRUE, FALSE),
+            message = c("ok", "not ok"),
+            is_detail = c(FALSE, FALSE)
+        )
+    )
+})

@@ -170,11 +170,23 @@ print.validation_status <- function(x, ...) {
 
 # Cast to `validation_status` --------------------------------------------
 
+#' Cast a tibble or a list to `validation_status`
+#'
+#' Builds a `validation_status` object from any list-like `x` with `check`,
+#' `passed`, and `message` elements. `is_detail` is optional and defaults to
+#' `FALSE` for every row when missing.
+#'
+#' @param x A list, data frame, or similar object with `check`, `passed`,
+#'   `message`, and (optionally) `is_detail` elements.
+#'
+#' @return A `validation_status` object.
+#'
+#' @noRd
 as_validation_status <- function(x) {
     validation_status(
         check = x$check,
         passed = x$passed,
         message = x$message,
-        is_detail = x$is_detail %||% FALSE
+        is_detail = x$is_detail %||% rep(FALSE, length(x$check))
     )
 }
