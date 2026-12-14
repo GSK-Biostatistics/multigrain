@@ -70,10 +70,12 @@ validate_vec_upper_bound <- function(
     # accepted regardless of tolerance.
     failed <- any(x - upper_bound_value > tolerance, na.rm = TRUE)
 
+    # nolint start: object_usage_linter
     offending_values <- x[!is.na(x) & x - upper_bound_value > tolerance]
 
     vec_validation <- startsWith(arg_name, "hyp_")
     values_string <- vec_values_to_string(x)
+    # nolint end
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
@@ -173,7 +175,7 @@ validate_vec_complete_sum <- function(
     )
 
     vec_validation <- startsWith(arg_name, "hyp_")
-    values_string <- vec_values_to_string(x)
+    values_string <- vec_values_to_string(x) # nolint: object_usage_linter
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
@@ -225,7 +227,7 @@ validate_vec_incomplete_sum <- function(
     passed <- isTRUE(anyNA(x)) && vec_sum < compare_to
 
     vec_validation <- startsWith(arg_name, "hyp_")
-    values_string <- vec_values_to_string(x)
+    values_string <- vec_values_to_string(x) # nolint: object_usage_linter
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
