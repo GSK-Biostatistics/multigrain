@@ -73,7 +73,7 @@
       # A tibble: 1 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound TRUE   All `trans_constraint` values are less ~ FALSE    
+      1 validate_upper_bound TRUE   All {.arg trans_constraint} values are ~ FALSE    
 
 ---
 
@@ -90,7 +90,7 @@
       # A tibble: 1 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound FALSE  One or more `trans_constraint` values a~ FALSE    
+      1 validate_upper_bound FALSE  One or more {.arg trans_constraint} val~ FALSE    
 
 ---
 
@@ -107,7 +107,7 @@
       # A tibble: 6 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound FALSE  "One or more `trans_constraint` values ~ FALSE    
+      1 validate_upper_bound FALSE  "One or more {.arg trans_constraint} va~ FALSE    
       2 validate_upper_bound TRUE   "Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
       3 validate_upper_bound FALSE  "Row 2: [0, 0, 0.4, 1.2, 0.5] has \\\n ~ TRUE     
       4 validate_upper_bound TRUE   "Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
