@@ -151,10 +151,10 @@ test_that("validate_matrix_upper_bound works", {
             )
         ),
         check = c(
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound"
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound"
         )
     )
 
@@ -171,10 +171,10 @@ test_that("validate_matrix_upper_bound works", {
             )
         ),
         check = c(
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound"
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound"
         )
     )
 })
@@ -195,10 +195,10 @@ test_that("validate_matrix_upper_bound passes with NAs", {
             )
         ),
         check = c(
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound"
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound"
         )
     )
 })
@@ -219,10 +219,10 @@ test_that("validate_matrix_upper_bound with tolerance", {
     expect_validation_fail(
         validate_matrix_upper_bound(mg),
         check = c(
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound"
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound"
         )
     )
 
@@ -233,10 +233,10 @@ test_that("validate_matrix_upper_bound with tolerance", {
             tolerance = 0.0001
         ),
         check = c(
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound",
-            "matrix_upper_bound"
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound",
+            "vec_upper_bound"
         )
     )
 })
@@ -256,6 +256,12 @@ test_that("validate_matrix_non_negative works", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "vec_non_negative",
+            "vec_non_negative",
+            "vec_non_negative",
+            "vec_non_negative"
         )
     )
 
@@ -270,6 +276,12 @@ test_that("validate_matrix_non_negative works", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "vec_non_negative",
+            "vec_non_negative",
+            "vec_non_negative",
+            "vec_non_negative"
         )
     )
 })
@@ -287,6 +299,12 @@ test_that("validate_matrix_non_negative passes with NAs", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "vec_non_negative",
+            "vec_non_negative",
+            "vec_non_negative",
+            "vec_non_negative"
         )
     )
 })
