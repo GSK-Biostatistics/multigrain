@@ -43,7 +43,7 @@ validate_matrix_square <- function(
     msg_fail <- glue::glue("{{.arg {arg_name}}} is not a square matrix.")
 
     validation_status(
-        check = "matrix_square",
+        check = "validate_square",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -72,7 +72,7 @@ validate_matrix_dims <- function(
     )
 
     validation_status(
-        check = "matrix_dims",
+        check = "validate_dims",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -99,7 +99,7 @@ validate_matrix_diagonal <- function(
     )
 
     validation_status(
-        check = "matrix_diagonal",
+        check = "validate_diagonal",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -126,7 +126,7 @@ validate_matrix_complete <- function(
     )
 
     validation_status(
-        check = "matrix_complete",
+        check = "validate_complete",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
