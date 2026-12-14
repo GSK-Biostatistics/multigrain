@@ -123,6 +123,9 @@
       result
     Message
       v All `trans_constraint` values are less than or equal to 1.
+        * Row 1: [0, 0, 1] all values are less than or equal to 1.
+        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
+        * Row 3: [0.9, 0.1, 0] all values are less than or equal to 1.
 
 ---
 
@@ -134,7 +137,10 @@
     Code
       result
     Message
-      x Some `trans_constraint` values are greater than 1.
+      x One or more `trans_constraint` values are greater than 1.
+        * Row 1: [0, 0, 1.1] has one or more values greater than 1: 1.1.
+        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
+        * Row 3: [0.9, 0.1, 0] all values are less than or equal to 1.
 
 # validate_matrix_upper_bound passes with NAs
 
@@ -147,6 +153,9 @@
       result
     Message
       v All `trans_constraint` values are less than or equal to 1.
+        * Row 1: [0, 0, 1] all values are less than or equal to 1.
+        * Row 2: [0.5, 0, NA] all values are less than or equal to 1.
+        * Row 3: [0.9, 0.1, 0] all values are less than or equal to 1.
 
 # validate_matrix_upper_bound with tolerance
 
@@ -157,7 +166,10 @@
     Code
       result
     Message
-      x Some `trans_constraint` values are greater than 1.
+      x One or more `trans_constraint` values are greater than 1.
+        * Row 1: [0, 0, 1.0001] has one or more values greater than 1: 1.0001.
+        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
+        * Row 3: [0.9, 0.1, 0] all values are less than or equal to 1.
 
 ---
 
@@ -169,6 +181,9 @@
       result
     Message
       v All `trans_constraint` values are less than or equal to 1.
+        * Row 1: [0, 0, 1.0001] all values are less than or equal to 1.
+        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
+        * Row 3: [0.9, 0.1, 0] all values are less than or equal to 1.
 
 # validate_matrix_non_negative works
 
