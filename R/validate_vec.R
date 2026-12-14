@@ -39,7 +39,7 @@ validate_vec_complete <- function(
     msg_fail <- cli::format_inline("{.arg {arg_name}} contains missing values.")
 
     validation_status(
-        check = "vec_complete",
+        check = "validate_complete",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -102,7 +102,7 @@ validate_vec_upper_bound <- function(
     }
 
     validation_status(
-        check = "vec_upper_bound",
+        check = "validate_upper_bound",
         passed = !failed,
         message = if (failed) msg_fail else msg_pass,
         is_detail = !vec_validation
@@ -157,7 +157,7 @@ validate_vec_non_negative <- function(
     }
 
     validation_status(
-        check = "vec_non_negative",
+        check = "validate_non_negative",
         passed = passed,
         message = if (passed) msg_pass else msg_fail,
         is_detail = !vec_validation
@@ -219,7 +219,7 @@ validate_vec_complete_sum <- function(
     }
 
     validation_status(
-        check = "vec_complete_sum",
+        check = "validate_complete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail,
         is_detail = !vec_validation
@@ -271,7 +271,7 @@ validate_vec_incomplete_sum <- function(
     }
 
     validation_status(
-        check = "vec_incomplete_sum",
+        check = "validate_incomplete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail,
         is_detail = !vec_validation
