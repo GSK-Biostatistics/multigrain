@@ -143,12 +143,26 @@ validate_matrix_upper_bound <- function(
     tolerance = sqrt(.Machine$double.eps)
 ) {
     arg_name <- rlang::arg_match(arg_name)
+    matrix_rows <- pull_rows(x)
 
-    validate_vec_upper_bound(
-        x,
+    check_results_df <- purrr::imap(
+        matrix_rows,
+        \(x, idx) {
+            validate_vec_upper_bound(
+                x,
+                upper_bound_value = upper_bound_value,
+                arg_name = arg_name,
+                tolerance = tolerance,
+                row_num = idx
+            )
+        }
+    ) |>
+        dplyr::bind_rows(.id = "id")
+
+    process_upper_bound_results(
+        check_results_df,
         upper_bound_value = upper_bound_value,
-        arg_name = arg_name,
-        tolerance = tolerance
+        arg_name = arg_name
     )
 }
 # Matrix values are not less than 0 --------------------------------------
