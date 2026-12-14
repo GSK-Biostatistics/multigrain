@@ -160,7 +160,7 @@
     Message
       x One or more `trans_constraint` values are less than 0.
 
-# process_non_negative_results - some rows pass and some fail validation
+# process_non_negative_results - some rows pass and some fail
 
     Code
       tibble::as_tibble(processed_check_results)
