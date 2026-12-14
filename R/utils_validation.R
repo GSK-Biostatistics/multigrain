@@ -191,3 +191,66 @@ process_upper_bound_results <- function(
 
     as_validation_status(output)
 }
+
+
+aggregate_non_negative_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    )
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    msg_pass <- cli::format_inline(
+        "All {.arg {arg_name}} values are greater than or equal to {.field 0}."
+    )
+
+    msg_fail <- cli::format_inline(
+        "One or more {.arg {arg_name}} values are less than {.field 0}."
+    )
+
+    output <- results_df |>
+        dplyr::group_by(.data$check) |>
+        dplyr::summarise(
+            passed = all(.data$passed)
+        ) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+            message = dplyr::if_else(
+                .data$passed,
+                msg_pass,
+                msg_fail
+            ),
+            is_detail = FALSE
+        )
+
+    as_validation_status(output)
+}
+
+process_non_negative_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    )
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    agg_check_results_df <- aggregate_non_negative_results(
+        results_df,
+        arg_name = arg_name
+    )
+
+    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
+        tidyr::replace_na(
+            list(id = "0")
+        ) |>
+        dplyr::mutate(
+            id = as.numeric(.data$id)
+        ) |>
+        dplyr::arrange(.data$id) |>
+        dplyr::select(-"id")
+
+    as_validation_status(output)
+}
