@@ -75,6 +75,28 @@
     Message
       v All `hyp_constraint` values are less than or equal to 1.
 
+# validate_vec_upper_bound with a matrix row
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_upper_bound(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
+    Code
+      result
+    Message
+        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] all values are less than or equal to 1.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_upper_bound(c(0, 0.2, 0.3, 0.4, 1.0001), arg_name = "trans_matrix")
+    Code
+      result
+    Message
+        * Row 1: [0, 0.2, 0.3, 0.4, 1.0001] has 1 value greater than 1: 1.0001.
+
 # validate_vec_non_negative works
 
     Code
@@ -95,7 +117,7 @@
     Code
       result
     Message
-      x Some `hyp_constraint` values are less than 0.
+      x One or more `hyp_constraint` values are less than 0.
 
 # validate_vec_non_negative with NAs
 
@@ -107,6 +129,28 @@
       result
     Message
       v All `hyp_weight` values are greater than or equal to 0.
+
+# validate_vec_non_negative with a matrix row
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_non_negative(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
+    Code
+      result
+    Message
+        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] all values are greater than or equal to 0.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_non_negative(c(0, 0, -0.1, -0.5), arg_name = "trans_matrix")
+    Code
+      result
+    Message
+        * Row 1: [0, 0, -0.1, -0.5] has 2 values less than 0: -0.1 and -0.5.
 
 # validate_vec_complete_sum works
 

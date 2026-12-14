@@ -62,6 +62,22 @@ test_that("validate_vec_upper_bound with tolerance", {
     )
 })
 
+test_that("validate_vec_upper_bound with a matrix row", {
+    expect_validation_pass(
+        validate_vec_upper_bound(
+            c(0, 0.2, 0.3, 0.4, 0.1),
+            arg_name = "trans_matrix"
+        )
+    )
+
+    expect_validation_fail(
+        validate_vec_upper_bound(
+            c(0, 0.2, 0.3, 0.4, 1.0001),
+            arg_name = "trans_matrix"
+        )
+    )
+})
+
 
 # validate_vec_non_negative ----------------------------------------------
 
@@ -92,6 +108,21 @@ test_that("validate_vec_non_negative with NAs", {
     )
 })
 
+test_that("validate_vec_non_negative with a matrix row", {
+    expect_validation_pass(
+        validate_vec_non_negative(
+            c(0, 0.2, 0.3, 0.4, 0.1),
+            arg_name = "trans_matrix"
+        )
+    )
+
+    expect_validation_fail(
+        validate_vec_non_negative(
+            c(0, 0, -0.1, -0.5),
+            arg_name = "trans_matrix"
+        )
+    )
+})
 
 # validate_vec_complete_sum ----------------------------------------------
 test_that("validate_vec_complete_sum works", {
