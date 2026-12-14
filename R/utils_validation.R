@@ -162,7 +162,6 @@ aggregate_upper_bound_results <- function(
         "One or more {{.arg {arg_name}}} values are greater than \\
         {{.field {upper_bound_value}}}."
     )
-    # nolint end
 
     output <- results_df |>
         dplyr::group_by(.data$check) |>
