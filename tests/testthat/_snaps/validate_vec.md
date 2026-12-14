@@ -40,7 +40,7 @@
     Code
       result
     Message
-      x Some `hyp_constraint` values are greater than 1.
+      x One or more `hyp_constraint` values are greater than 1.
 
 # validate_vec_upper_bound with NAs
 
@@ -62,7 +62,7 @@
     Code
       result
     Message
-      x Some `hyp_constraint` values are greater than 1.
+      x One or more `hyp_constraint` values are greater than 1.
 
 ---
 
