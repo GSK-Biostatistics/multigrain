@@ -82,7 +82,7 @@
       v `trans_matrix` is a square matrix.
       v `trans_matrix` has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
-      x Some values on the `trans_matrix` diagonal are not 0.
+      x One or more values on the `trans_matrix` diagonal are not 0.
       v All `trans_matrix` values are less than or equal to 1.
         * Row 1: [0.1, 0.9] all values are less than or equal to 1.
         * Row 2: [0.9, 0] all values are less than or equal to 1.

@@ -52,7 +52,7 @@
     Code
       result
     Message
-      x Some values on the `trans_matrix` diagonal are not 0.
+      x One or more values on the `trans_matrix` diagonal are not 0.
 
 # validate_matrix_diagonal() with NAs on the diagonal fails
 
@@ -64,7 +64,7 @@
     Code
       result
     Message
-      x Some values on the `trans_constraint` diagonal are not 0.
+      x One or more values on the `trans_constraint` diagonal are not 0.
 
 # validate_matrix_dims works
 

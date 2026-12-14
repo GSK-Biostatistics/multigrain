@@ -94,7 +94,8 @@ validate_matrix_diagonal <- function(
     )
 
     msg_fail <- glue::glue(
-        "Some values on the {{.arg {arg_name}}} diagonal are not {{.field 0}}."
+        "One or more values on the {{.arg {arg_name}}} diagonal are not \\
+        {{.field 0}}."
     )
 
     validation_status(
