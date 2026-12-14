@@ -72,6 +72,7 @@ validate_vec_upper_bound <- function(
 
     # nolint start: object_usage_linter
     offending_values <- x[!is.na(x) & x - upper_bound_value > tolerance]
+    num_offending_values <- length(offending_values)
 
     vec_validation <- startsWith(arg_name, "hyp_")
     values_string <- vec_values_to_string(x)
@@ -94,17 +95,14 @@ validate_vec_upper_bound <- function(
         )
 
         msg_fail <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has one or more \\
-            values greater than {.field {upper_bound_value}}: \\
-            {cli::col_red(offending_values)}."
+            "Row {row_num}: {cli::col_blue(values_string)} has \\
+            {cli::no(num_offending_values)} value{?s} greater than \\
+            {.field {upper_bound_value}}: {cli::col_red(offending_values)}."
         )
     }
 
-    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
-    check_name <- paste0(prefix, "upper_bound")
-
     validation_status(
-        check = check_name,
+        check = "vec_upper_bound",
         passed = !failed,
         message = if (failed) msg_fail else msg_pass,
         is_detail = !vec_validation
@@ -121,27 +119,48 @@ validate_vec_non_negative <- function(
         "hyp_weight",
         "trans_constraint",
         "trans_matrix"
-    )
+    ),
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
     passed <- all(x >= 0, na.rm = TRUE)
 
-    msg_pass <- cli::format_inline(
-        "All {.arg {arg_name}} values are greater than or equal to {.field 0}."
-    )
+    # nolint start: object_usage_linter
+    offending_values <- x[!is.na(x) & x < 0]
+    num_offending_values <- length(offending_values)
 
-    msg_fail <- cli::format_inline(
-        "Some {.arg {arg_name}} values are less than {.field 0}."
-    )
+    vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x)
+    # nolint end
 
-    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
-    check_name <- paste0(prefix, "non_negative")
+    if (vec_validation) {
+        msg_pass <- cli::format_inline(
+            "All {.arg {arg_name}} values are greater than or equal to \\
+            {.field 0}."
+        )
+
+        msg_fail <- cli::format_inline(
+            "One or more {.arg {arg_name}} values are less than {.field 0}."
+        )
+    } else {
+        msg_pass <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} all values are \\
+            greater than or equal to {.field 0}."
+        )
+
+        msg_fail <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} has \\
+            {cli::no(num_offending_values)} value{?s} less than {.field {0}}: \\
+            {cli::col_red(offending_values)}."
+        )
+    }
 
     validation_status(
-        check = check_name,
+        check = "vec_non_negative",
         passed = passed,
-        message = if (passed) msg_pass else msg_fail
+        message = if (passed) msg_pass else msg_fail,
+        is_detail = !vec_validation
     )
 }
 

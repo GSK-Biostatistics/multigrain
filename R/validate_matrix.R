@@ -174,9 +174,22 @@ validate_matrix_non_negative <- function(
     )
 ) {
     arg_name <- rlang::arg_match(arg_name)
+    matrix_rows <- pull_rows(x)
 
-    validate_vec_non_negative(
-        x,
+    check_results_df <- purrr::imap(
+        matrix_rows,
+        \(x, idx) {
+            validate_vec_non_negative(
+                x,
+                arg_name = arg_name,
+                row_num = idx
+            )
+        }
+    ) |>
+        dplyr::bind_rows(.id = "id")
+
+    process_non_negative_results(
+        check_results_df,
         arg_name = arg_name
     )
 }
