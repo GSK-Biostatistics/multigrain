@@ -149,6 +149,12 @@ test_that("validate_matrix_upper_bound works", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound"
         )
     )
 
@@ -163,6 +169,12 @@ test_that("validate_matrix_upper_bound works", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound"
         )
     )
 })
@@ -181,6 +193,12 @@ test_that("validate_matrix_upper_bound passes with NAs", {
                 nrow = 3,
                 byrow = TRUE
             )
+        ),
+        check = c(
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound"
         )
     )
 })
@@ -199,7 +217,13 @@ test_that("validate_matrix_upper_bound with tolerance", {
 
     # fails with the default tolerance
     expect_validation_fail(
-        validate_matrix_upper_bound(mg)
+        validate_matrix_upper_bound(mg),
+        check = c(
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound"
+        )
     )
 
     # passes with more permissive tolerance
@@ -207,6 +231,12 @@ test_that("validate_matrix_upper_bound with tolerance", {
         validate_matrix_upper_bound(
             mg,
             tolerance = 0.0001
+        ),
+        check = c(
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound",
+            "matrix_upper_bound"
         )
     )
 })
