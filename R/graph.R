@@ -144,10 +144,10 @@ graph_get_tolerance <- function(graph) {
 #' @returns `TRUE` or `FALSE`
 #'
 #' @noRd
-is_valid_multigrain_graph <- function(x) {
-    check_multigrain_graph(x)
+is_valid_multigrain_graph <- function(graph) {
+    check_multigrain_graph(graph)
 
-    isTRUE(attr(x, "valid"))
+    isTRUE(attr(graph, "valid"))
 }
 
 # Print method -----------------------------------------------------------
