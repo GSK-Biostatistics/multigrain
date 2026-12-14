@@ -83,10 +83,12 @@ test_that("failed_messages returns a named vector ready for cli_abort", {
 
     expect_identical(
         failed_messages(status),
-        c(x = "Overall check failed", `*` = "Row 1: failed something")
+        c(
+            x = "Overall check failed",
+            `*` = "Row 1: failed something"
+        )
     )
 })
-
 
 test_that("print.validation_status works", {
     status <- validation_status(
