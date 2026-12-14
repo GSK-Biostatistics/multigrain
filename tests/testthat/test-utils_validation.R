@@ -17,9 +17,9 @@ test_that("aggregate_row_sum_results - all rows fail validation", {
         byrow = TRUE
     )
 
-    # we produce the check directly with `validate_vec_sum()` - i.e. without
-    # calling `validate_matrix_row_sum()`, since the latter calls
-    # `aggregate_row_sum_results()`
+    # we produce the check directly with `validate_vec_sum()` without
+    # calling `validate_matrix_row_sum()`, since the latter
+    # calls `aggregate_row_sum_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -63,9 +63,9 @@ test_that("aggregate_row_sum_results - all rows pass validation", {
         byrow = TRUE
     )
 
-    # we produce the check directly with `validate_vec_sum()` - i.e. without
-    # calling `validate_matrix_row_sum()`, since the latter calls
-    # `aggregate_row_sum_results()`
+    # we produce the check directly with `validate_vec_sum()` without
+    # calling `validate_matrix_row_sum()`, since the latter
+    # calls `aggregate_row_sum_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -112,9 +112,9 @@ test_that("process_row_sum_results - some rows pass and some fail validation", {
         byrow = TRUE
     )
 
-    # we produce the check directly with `validate_vec_sum()` - i.e. without
-    # calling `validate_matrix_row_sum()`, since the latter calls
-    # `aggregate_row_sum_results()`
+    # we produce the check directly with `validate_vec_sum()` without
+    # calling `validate_matrix_row_sum()`, since the latter
+    # calls `aggregate_row_sum_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -164,9 +164,9 @@ test_that("aggregate_upper_bound_results - all rows pass validation", {
         byrow = TRUE
     )
 
-    # we produce the check directly with `validate_vec_upper_bound()` - i.e.
-    # without calling `validate_matrix_upper_bound()` since the latter calls
-    # `aggregate_upper_bound_results()`
+    # we produce the check directly with `validate_vec_upper_bound()`
+    # without calling `validate_matrix_upper_bound()` since the latter
+    # calls `aggregate_upper_bound_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -211,9 +211,9 @@ test_that("aggregate_upper_bound_results - some rows fail validation", {
         byrow = TRUE
     )
 
-    # we produce the check directly with `validate_vec_upper_bound()` - i.e.
-    # without calling `validate_matrix_upper_bound()` since the latter calls
-    # `aggregate_upper_bound_results()`
+    # we produce the check directly with `validate_vec_upper_bound()`
+    # without calling `validate_matrix_upper_bound()` since the latter
+    # calls `aggregate_upper_bound_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -247,7 +247,7 @@ test_that("aggregate_upper_bound_results - some rows fail validation", {
 
 
 test_that("aggregate_upper_bound_results - respects arg_name in message", {
-    check_results <- data.frame(
+    check_results <- tibble::tibble(
         check = "vec_non_negative",
         passed = FALSE
     )
@@ -279,9 +279,9 @@ test_that("process_upper_bound_results - some rows pass and some fail", {
         byrow = TRUE
     )
 
-    # we produce the check directly with `validate_vec_upper_bound()` - i.e.
-    # without calling `validate_matrix_upper_bound()` since the latter calls
-    # `aggregate_upper_bound_results()`
+    # we produce the check directly with `validate_vec_upper_bound()`
+    # without calling `validate_matrix_upper_bound()` since the latter
+    # calls `aggregate_upper_bound_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -332,9 +332,9 @@ test_that("aggregate_non_negative_results - all rows pass validation", {
         byrow = TRUE
     )
 
-    # we produce the check directly with `validate_vec_non_negative()` - i.e.
-    # without calling `validate_matrix_non_negative()`, since the latter calls
-    # `aggregate_non_negative_results()`
+    # we produce the check directly with `validate_vec_non_negative()`
+    # without calling `validate_matrix_non_negative()`, since the latter
+    # calls `aggregate_non_negative_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -411,7 +411,7 @@ test_that("aggregate_non_negative_results - some rows fail validation", {
 })
 
 test_that("aggregate_non_negative_results - respects arg_name in message", {
-    check_results <- data.frame(
+    check_results <- tibble::tibble(
         check = "vec_non_negative",
         passed = FALSE
     )
@@ -430,7 +430,7 @@ test_that("aggregate_non_negative_results - respects arg_name in message", {
 
 # process_non_negative_results ---------------------------------------------
 
-test_that("process_non_negative_results - some rows pass and some fail validation", {
+test_that("process_non_negative_results - some rows pass and some fail", {
     mg <- matrix(
         c(
             0,   0, 0.8,   NA,  NA,
