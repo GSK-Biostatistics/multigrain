@@ -149,12 +149,6 @@ test_that("validate_matrix_upper_bound works", {
                 nrow = 3,
                 byrow = TRUE
             )
-        ),
-        check = c(
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound"
         )
     )
 
@@ -170,12 +164,7 @@ test_that("validate_matrix_upper_bound works", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound"
-        )
+        check = "validate_upper_bound"
     )
 })
 
@@ -194,12 +183,7 @@ test_that("validate_matrix_upper_bound passes with NAs", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound"
-        )
+        check = "validate_upper_bound"
     )
 })
 
@@ -218,12 +202,7 @@ test_that("validate_matrix_upper_bound with tolerance", {
     # fails with the default tolerance
     expect_validation_fail(
         validate_matrix_upper_bound(mg),
-        check = c(
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound"
-        )
+        check = "validate_upper_bound"
     )
 
     # passes with more permissive tolerance
@@ -232,12 +211,7 @@ test_that("validate_matrix_upper_bound with tolerance", {
             mg,
             tolerance = 0.0001
         ),
-        check = c(
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound",
-            "vec_upper_bound"
-        )
+        check = "validate_upper_bound"
     )
 })
 
@@ -257,12 +231,7 @@ test_that("validate_matrix_non_negative works", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_non_negative",
-            "vec_non_negative",
-            "vec_non_negative",
-            "vec_non_negative"
-        )
+        check = "validate_non_negative"
     )
 
     expect_validation_fail(
@@ -277,12 +246,7 @@ test_that("validate_matrix_non_negative works", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_non_negative",
-            "vec_non_negative",
-            "vec_non_negative",
-            "vec_non_negative"
-        )
+        check = "validate_non_negative"
     )
 })
 
@@ -300,12 +264,7 @@ test_that("validate_matrix_non_negative passes with NAs", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_non_negative",
-            "vec_non_negative",
-            "vec_non_negative",
-            "vec_non_negative"
-        )
+        check = "validate_non_negative"
     )
 })
 
@@ -326,12 +285,7 @@ test_that("validate_matrix_row_sum works with complete rows", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_complete_sum", # aggregate row for complete rows sum check
-            "vec_complete_sum", # for row 1
-            "vec_complete_sum", # for row 2
-            "vec_complete_sum" # for row 3
-        )
+        check = "validate_complete_sum"
     )
 
     expect_validation_fail(
@@ -346,12 +300,7 @@ test_that("validate_matrix_row_sum works with complete rows", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_complete_sum", # overall
-            "vec_complete_sum", # row 1
-            "vec_complete_sum", # row 2
-            "vec_complete_sum" # row 3
-        )
+        check = "validate_complete_sum"
     )
 })
 
@@ -369,12 +318,7 @@ test_that("validate_matrix_row_sum with tolerance", {
     # fails with the default tolerance
     expect_validation_fail(
         validate_matrix_row_sum(mg),
-        check = c(
-            "vec_complete_sum", # overall
-            "vec_complete_sum", # row 1
-            "vec_complete_sum", # row 2
-            "vec_complete_sum" # row 3
-        )
+        check = "validate_complete_sum"
     )
 
     # passes with more permissive tolerance
@@ -383,12 +327,7 @@ test_that("validate_matrix_row_sum with tolerance", {
             mg,
             tolerance = 0.0001
         ),
-        check = c(
-            "vec_complete_sum", # overall
-            "vec_complete_sum", # row 1
-            "vec_complete_sum", # row 2
-            "vec_complete_sum" # row 3
-        )
+        check = "validate_complete_sum"
     )
 })
 
@@ -407,13 +346,7 @@ test_that("validate_matrix_row_sum works with incomplete rows", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_incomplete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum"
-        )
+        check = "validate_incomplete_sum"
     )
 
     expect_validation_fail(
@@ -429,13 +362,7 @@ test_that("validate_matrix_row_sum works with incomplete rows", {
                 byrow = TRUE
             )
         ),
-        check = c(
-            "vec_incomplete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum",
-            "vec_incomplete_sum"
-        )
+        check = "validate_incomplete_sum"
     )
 })
 
@@ -455,12 +382,8 @@ test_that("validate_matrix_row_sum with a mix of complete & incomplete rows", {
     expect_validation_fail(
         validate_matrix_row_sum(mg),
         check = c(
-            "vec_complete_sum", # summary for complete rows
-            "vec_complete_sum", # row 1
-            "vec_complete_sum", # row 2
-            "vec_incomplete_sum", # summary for incomplete rows
-            "vec_incomplete_sum", # row 3
-            "vec_incomplete_sum" # row 4
+            "validate_complete_sum",
+            "validate_incomplete_sum"
         )
     )
 
@@ -481,12 +404,8 @@ test_that("validate_matrix_row_sum with a mix of complete & incomplete rows", {
             tolerance = 0.0001
         ),
         check = c(
-            "vec_complete_sum", # summary for complete rows
-            "vec_complete_sum", # row 1
-            "vec_complete_sum", # row 2
-            "vec_complete_sum", # row 3
-            "vec_incomplete_sum", # summary for incomplete rows
-            "vec_incomplete_sum" # row 4
+            "validate_complete_sum",
+            "validate_incomplete_sum"
         )
     )
 
@@ -506,13 +425,8 @@ test_that("validate_matrix_row_sum with a mix of complete & incomplete rows", {
             )
         ),
         check = c(
-            "vec_incomplete_sum", # summary for incomplete rows
-            "vec_incomplete_sum", # row 1
-            "vec_incomplete_sum", # row 5
-            "vec_complete_sum", # summary for complete rows
-            "vec_complete_sum", # row 2
-            "vec_complete_sum", # row 3
-            "vec_complete_sum" # row 4
+            "validate_incomplete_sum",
+            "validate_complete_sum"
         )
     )
 
