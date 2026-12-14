@@ -124,6 +124,25 @@ vec_values_to_string <- function(x) {
     paste0("[", values_string, "]")
 }
 
+#' Aggregate per-vector upper-bound check results into one row per check
+#'
+#' Summarise a table of vector-level (matrix row-wise) upper-bound validation
+#' check results (one row per checked vector) into a single row, with a
+#' human-readable message describing whether all values passed.
+#'
+#' Used inside `process_upper_bound_results()`.
+#'
+#' @param results_df A data frame with `check` (character) and `passed`
+#'   (logical) columns, as returned by `validate_vec_upper_bound()`.
+#' @param arg_name The name of the argument being validated, used in the
+#'   summary message. One of `"trans_constraint"` or `"trans_matrix"`.
+#' @param upper_bound_value The value values are being compared against,
+#'   used in the summary message. Defaults to `1`.
+#'
+#' @return A `tibble` with one row per unique `check`, and `check`, `passed`,
+#'   `message`, and `is_detail` columns.
+#'
+#' @noRd
 aggregate_upper_bound_results <- function(
     results_df,
     arg_name = c(
@@ -134,15 +153,15 @@ aggregate_upper_bound_results <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are less than or equal to \\
-            {{.field {upper_bound_value}}}."
+    # nolint start: line_length_linter
+    msg_pass <- cli::format_inline(
+        "All {.arg {arg_name}} values are less than or equal to {.field {upper_bound_value}}."
     )
 
-    msg_fail <- glue::glue(
-        "One or more {{.arg {arg_name}}} values are greater than \\
-            {{.field {upper_bound_value}}}."
+    msg_fail <- cli::format_inline(
+        "One or more {.arg {arg_name}} values are greater than {.field {upper_bound_value}}."
     )
+    # nolint end
 
     output <- results_df |>
         dplyr::group_by(.data$check) |>
@@ -163,6 +182,19 @@ aggregate_upper_bound_results <- function(
 }
 
 
+#' Combine row-level and aggregated upper-bound check results
+#'
+#' Appends an aggregated summary row (via `aggregate_upper_bound_results()`)
+#' to the row-level results, then orders rows so that the summary row appears
+#' first, followed by its individual row-level results in row-number order.
+#'
+#' @inheritParams aggregate_upper_bound_results
+#'
+#' @return A `tibble` with `check`, `passed`, and `message` columns,
+#'   containing both the original row-level results and the aggregated
+#'   summary row, ordered with the summary row first.
+#'
+#' @noRd
 process_upper_bound_results <- function(
     results_df,
     arg_name = c(
@@ -193,6 +225,23 @@ process_upper_bound_results <- function(
 }
 
 
+#' Aggregate per-vector non-negative check results into one row per check
+#'
+#' Summarise a table of vector-level (matrix row-wise) non-negative validation
+#' check results (one row per checked vector) into a single row, with a
+#' human-readable message describing whether all values passed.
+#'
+#' Used inside `process_non_negative_results()`.
+#'
+#' @param results_df A data frame with `check` (character) and `passed`
+#'   (logical) columns, as returned by `validate_vec_non_negative()`.
+#' @param arg_name The name of the argument being validated, used in the
+#'   summary message. One of `"trans_constraint"` or `"trans_matrix"`.
+#'
+#' @return A `tibble` with one row per unique `check`, and `check`, `passed`,
+#'   `message`, and `is_detail` columns.
+#'
+#' @noRd
 aggregate_non_negative_results <- function(
     results_df,
     arg_name = c(
@@ -228,6 +277,19 @@ aggregate_non_negative_results <- function(
     as_validation_status(output)
 }
 
+#' Combine row-level and aggregated non-negative check results
+#'
+#' Appends an aggregated summary row (via `aggregate_non_negative_results()`)
+#' to the row-level results, then orders rows so that the summary row appears
+#' first, followed by its individual row-level results in row-number order.
+#'
+#' @inheritParams aggregate_non_negative_results
+#'
+#' @return A `tibble` with `check`, `passed`, and `message` columns,
+#'   containing both the original row-level results and the aggregated
+#'   summary row, ordered with the summary row first.
+#'
+#' @noRd
 process_non_negative_results <- function(
     results_df,
     arg_name = c(
