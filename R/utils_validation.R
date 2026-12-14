@@ -123,3 +123,71 @@ vec_values_to_string <- function(x) {
 
     paste0("[", values_string, "]")
 }
+
+aggregate_upper_bound_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    upper_bound_value = 1
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    msg_pass <- glue::glue(
+        "All {{.arg {arg_name}}} values are less than or equal to \\
+            {{.field {upper_bound_value}}}."
+    )
+
+    msg_fail <- glue::glue(
+        "One or more {{.arg {arg_name}}} values are greater than \\
+            {{.field {upper_bound_value}}}."
+    )
+
+    output <- results_df |>
+        dplyr::group_by(.data$check) |>
+        dplyr::summarise(
+            passed = all(.data$passed)
+        ) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+            message = dplyr::if_else(
+                .data$passed,
+                msg_pass,
+                msg_fail
+            ),
+            is_detail = FALSE
+        )
+
+    as_validation_status(output)
+}
+
+
+process_upper_bound_results <- function(
+    results_df,
+    arg_name = c(
+        "trans_constraint",
+        "trans_matrix"
+    ),
+    upper_bound_value = 1
+) {
+    arg_name <- rlang::arg_match(arg_name)
+
+    agg_check_results_df <- aggregate_upper_bound_results(
+        results_df,
+        arg_name = arg_name,
+        upper_bound_value = upper_bound_value
+    )
+
+    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
+        tidyr::replace_na(
+            list(id = "0")
+        ) |>
+        dplyr::mutate(
+            id = as.numeric(.data$id)
+        ) |>
+        dplyr::arrange(.data$id) |>
+        dplyr::select(-"id")
+
+    as_validation_status(output)
+}
