@@ -116,7 +116,7 @@ test_that("print.validation_status indents Row detail lines", {
     expect_snapshot(print(status))
 })
 
-test_that("as_validation_status works with a list or a tibble / data.frame", {
+test_that("as_validation_status works with a list or a tibble", {
     x <- list(
         check = c("a", "b"),
         passed = c(TRUE, FALSE),
