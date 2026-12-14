@@ -262,7 +262,7 @@
     Message
         * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
 
-# vec_sum dispatches to the correct function
+# validate_vec_sum dispatches to the correct function
 
     Code
       expr_to_print
@@ -328,7 +328,7 @@
     Message
       x The sum of the incomplete `hyp_constraint` is greater than or equal to 1.
 
-# vec_sum with matrix row
+# validate_vec_sum with matrix row
 
     Code
       expr_to_print
