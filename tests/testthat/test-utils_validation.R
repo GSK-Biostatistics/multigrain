@@ -259,7 +259,7 @@ test_that("aggregate_upper_bound_results - respects arg_name in message", {
 
     expect_identical(
         agg_check_results$message,
-        "One or more `trans_matrix` values are greater than 1."
+        "One or more {.arg trans_matrix} values are greater than {.field 1}."
     )
 })
 

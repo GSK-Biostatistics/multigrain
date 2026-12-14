@@ -35,7 +35,7 @@ aggregate_row_sum_results <- function(
         ) |>
         dplyr::ungroup() |>
         dplyr::mutate(
-            complete = .data$check == "vec_complete_sum",
+            complete = .data$check == "validate_complete_sum",
             complete_string = dplyr::if_else(
                 .data$complete,
                 "complete",
@@ -153,13 +153,14 @@ aggregate_upper_bound_results <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    # nolint start: line_length_linter
-    msg_pass <- cli::format_inline(
-        "All {.arg {arg_name}} values are less than or equal to {.field {upper_bound_value}}."
+    msg_pass <- glue::glue(
+        "All {{.arg {arg_name}}} values are less than or equal to \\
+        {{.field {upper_bound_value}}}."
     )
 
-    msg_fail <- cli::format_inline(
-        "One or more {.arg {arg_name}} values are greater than {.field {upper_bound_value}}."
+    msg_fail <- glue::glue(
+        "One or more {{.arg {arg_name}}} values are greater than \\
+        {{.field {upper_bound_value}}}."
     )
     # nolint end
 
