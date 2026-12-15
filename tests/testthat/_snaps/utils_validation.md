@@ -44,13 +44,13 @@
       # A tibble: 7 x 4
         check                   passed message                               is_detail
         <chr>                   <lgl>  <chr>                                 <lgl>    
-      1 validate_incomplete_sum TRUE   "All {.emph incomplete} {.arg trans_~ FALSE    
-      2 validate_incomplete_sum TRUE   "Row 1: [0, 0, 0.8, NA, NA] has a su~ TRUE     
-      3 validate_incomplete_sum TRUE   "Row 5: [0, 0.9, NA, NA, 0] has a su~ TRUE     
-      4 validate_complete_sum   FALSE  "One or more {.emph complete} {.arg ~ FALSE    
-      5 validate_complete_sum   FALSE  "Row 2: [0, 0, 0.4, 0.2, 0.5] has a ~ TRUE     
-      6 validate_complete_sum   TRUE   "Row 3: [0, 0.4, 0, 0.6, 0] has a su~ TRUE     
-      7 validate_complete_sum   TRUE   "Row 4: [0, 0, 0, 0, 1] has a sum of~ TRUE     
+      1 validate_incomplete_sum TRUE   All {.emph incomplete} {.arg trans_c~ FALSE    
+      2 validate_incomplete_sum TRUE   Row 1: [0, 0, 0.8, NA, NA] has a sum~ TRUE     
+      3 validate_incomplete_sum TRUE   Row 5: [0, 0.9, NA, NA, 0] has a sum~ TRUE     
+      4 validate_complete_sum   FALSE  One or more {.emph complete} {.arg t~ FALSE    
+      5 validate_complete_sum   FALSE  Row 2: [0, 0, 0.4, 0.2, 0.5] has a s~ TRUE     
+      6 validate_complete_sum   TRUE   Row 3: [0, 0.4, 0, 0.6, 0] has a sum~ TRUE     
+      7 validate_complete_sum   TRUE   Row 4: [0, 0, 0, 0, 1] has a sum of ~ TRUE     
 
 ---
 
@@ -73,7 +73,7 @@
       # A tibble: 1 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound TRUE   All {.arg trans_constraint} values are ~ FALSE    
+      1 validate_upper_bound TRUE   All `trans_constraint` values are less ~ FALSE    
 
 ---
 
@@ -90,7 +90,7 @@
       # A tibble: 1 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound FALSE  One or more {.arg trans_constraint} val~ FALSE    
+      1 validate_upper_bound FALSE  One or more `trans_constraint` values a~ FALSE    
 
 ---
 
@@ -107,12 +107,12 @@
       # A tibble: 6 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound FALSE  "One or more {.arg trans_constraint} va~ FALSE    
-      2 validate_upper_bound TRUE   "Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
-      3 validate_upper_bound FALSE  "Row 2: [0, 0, 0.4, 1.2, 0.5] has \\\n ~ TRUE     
-      4 validate_upper_bound TRUE   "Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
-      5 validate_upper_bound TRUE   "Row 4: [0, 0, 0, 0, 1] all values are ~ TRUE     
-      6 validate_upper_bound TRUE   "Row 5: [0, 0, NA, NA, 0] all values ar~ TRUE     
+      1 validate_upper_bound FALSE  One or more `trans_constraint` values a~ FALSE    
+      2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE     
+      3 validate_upper_bound FALSE  Row 2: [0, 0, 0.4, 1.2, 0.5] has 1 valu~ TRUE     
+      4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE     
+      5 validate_upper_bound TRUE   Row 4: [0, 0, 0, 0, 1] all values are l~ TRUE     
+      6 validate_upper_bound TRUE   Row 5: [0, 0, NA, NA, 0] all values are~ TRUE     
 
 ---
 
@@ -168,12 +168,12 @@
       # A tibble: 6 x 4
         check                 passed message                                 is_detail
         <chr>                 <lgl>  <chr>                                   <lgl>    
-      1 validate_non_negative FALSE  "One or more `trans_constraint` values~ FALSE    
-      2 validate_non_negative TRUE   "Row 1: [0, 0, 0.8, NA, NA] all values~ TRUE     
-      3 validate_non_negative FALSE  "Row 2: [0, 0, 0.4, -0.2, 0.5] has \\\~ TRUE     
-      4 validate_non_negative TRUE   "Row 3: [0, 0.4, 0, 0.6, 0] all values~ TRUE     
-      5 validate_non_negative TRUE   "Row 4: [0, 0, 0, 0, 1] all values are~ TRUE     
-      6 validate_non_negative TRUE   "Row 5: [0, 0, NA, NA, 0] all values a~ TRUE     
+      1 validate_non_negative FALSE  One or more `trans_constraint` values ~ FALSE    
+      2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
+      3 validate_non_negative FALSE  Row 2: [0, 0, 0.4, -0.2, 0.5] has 1 va~ TRUE     
+      4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
+      5 validate_non_negative TRUE   Row 4: [0, 0, 0, 0, 1] all values are ~ TRUE     
+      6 validate_non_negative TRUE   Row 5: [0, 0, NA, NA, 0] all values ar~ TRUE     
 
 ---
 

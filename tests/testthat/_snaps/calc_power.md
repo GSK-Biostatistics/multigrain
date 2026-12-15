@@ -3,11 +3,12 @@
     Code
       calc_power_pvals(pvals = pvals, hyp_weight = fs@weights, trans_matrix = fs@m,
       custom_power = list(custom_obj = custom_objective), sum_to_one_constraint = TRUE)
+    Message
+      x One or more complete `trans_matrix` rows do not sum up to 1.
+        * Row 9: [0, 0, 0, 0, 0, 0, 0, 0, 0] has a sum of 0.
     Condition
       Error:
       ! The supplied `hyp_weight` and `trans_matrix` do not build a valid graph.
-      x One or more complete `trans_matrix` rows do not sum up to 1.
-      * Row 9: [0, 0, 0, 0, 0, 0, 0, 0, 0] has a sum of 0.
 
 # calc_power_pvals complains when users passes anything via dots
 
