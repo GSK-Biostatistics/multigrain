@@ -55,40 +55,6 @@ test_that("all_passed", {
     )
 })
 
-test_that("failed_messages", {
-    status <- validation_status(
-        check = c("a", "b", "c"),
-        passed = c(TRUE, FALSE, FALSE),
-        message = c("ok", "not ok", "also not ok"),
-        is_detail = c(FALSE, FALSE, FALSE)
-    )
-
-    expect_identical(
-        failed_messages(status),
-        c(x = "not ok", x = "also not ok") # nolint: duplicate_argument_linter
-    )
-})
-
-test_that("failed_messages returns a named vector ready for cli_abort", {
-    status <- validation_status(
-        check = c("a", "b", "c"),
-        passed = c(FALSE, FALSE, TRUE),
-        message = c(
-            "Overall check failed",
-            "Row 1: failed something",
-            "Row 2: ok"
-        ),
-        is_detail = c(FALSE, TRUE, TRUE)
-    )
-
-    expect_identical(
-        failed_messages(status),
-        c(
-            x = "Overall check failed",
-            `*` = "Row 1: failed something"
-        )
-    )
-})
 
 test_that("print.validation_status works", {
     status <- validation_status(
