@@ -28,12 +28,17 @@ validate_multigrain_graph <- function(
     }
 
     if (error_on_fail && !valid_graph) {
+        # we always print the failing checks (unless they are already printed
+        # due to verbose == "detail")
+        if (verbose != "detail") {
+            status |>
+                dplyr::filter(!passed) |>
+                print()
+        }
+
         cli::cli_abort(
-            c(
-                "The supplied {.arg hyp_weight} and {.arg trans_matrix} do \\
-                not build a valid graph.",
-                failed_messages(status)
-            ),
+            "The supplied {.arg hyp_weight} and {.arg trans_matrix} do not \\
+            build a valid graph.",
             call = call
         )
     }
