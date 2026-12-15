@@ -32,7 +32,7 @@ validate_multigrain_graph <- function(
         # due to verbose == "detail")
         if (verbose != "detail") {
             status |>
-                dplyr::filter(!passed) |>
+                dplyr::filter(!.data$passed) |>
                 print()
         }
 
