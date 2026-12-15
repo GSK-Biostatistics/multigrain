@@ -81,23 +81,27 @@ validate_vec_upper_bound <- function(
     if (vec_validation) {
         msg_pass <- cli::format_inline(
             "All {.arg {arg_name}} values are less than or equal to \\
-            {.field {upper_bound_value}}."
+            {.field {upper_bound_value}}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
             "One or more {.arg {arg_name}} values are greater than \\
-            {.field {upper_bound_value}}."
+            {.field {upper_bound_value}}.",
+            keep_whitespace = FALSE
         )
     } else {
         msg_pass <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} all values are \\
-            less than or equal to {.field {upper_bound_value}}."
+            less than or equal to {.field {upper_bound_value}}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has \\
             {cli::no(num_offending_values)} value{?s} greater than \\
-            {.field {upper_bound_value}}: {cli::col_red(offending_values)}."
+            {.field {upper_bound_value}}: {cli::col_red(offending_values)}.",
+            keep_whitespace = FALSE
         )
     }
 
@@ -137,7 +141,8 @@ validate_vec_non_negative <- function(
     if (vec_validation) {
         msg_pass <- cli::format_inline(
             "All {.arg {arg_name}} values are greater than or equal to \\
-            {.field 0}."
+            {.field 0}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
@@ -146,13 +151,15 @@ validate_vec_non_negative <- function(
     } else {
         msg_pass <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} all values are \\
-            greater than or equal to {.field 0}."
+            greater than or equal to {.field 0}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has \\
             {cli::no(num_offending_values)} value{?s} less than {.field {0}}: \\
-            {cli::col_red(offending_values)}."
+            {cli::col_red(offending_values)}.",
+            keep_whitespace = FALSE
         )
     }
 
@@ -199,22 +206,26 @@ validate_vec_complete_sum <- function(
     if (vec_validation) {
         msg_pass <- cli::format_inline(
             "{.arg {arg_name}} is {.emph complete} and sums up to \\
-            {.field {compare_to}}."
+            {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
             "{.arg {arg_name}} is {.emph complete} and does not sum up \\
-            to {.field {compare_to}}."
+            to {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
     } else {
         msg_pass <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {.field {compare_to}}."
+            {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {cli::col_red(vec_sum)}."
+            {cli::col_red(vec_sum)}.",
+            keep_whitespace = FALSE
         )
     }
 
@@ -251,22 +262,26 @@ validate_vec_incomplete_sum <- function(
     if (vec_validation) {
         msg_pass <- cli::format_inline(
             "The sum of the {.emph incomplete} {.arg {arg_name}} is less \\
-            than {.field {compare_to}}."
+            than {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
             "The sum of the {.emph incomplete} {.arg {arg_name}} is greater \\
-            than or equal to {.field {compare_to}}."
+            than or equal to {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
     } else {
         msg_pass <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {.field {vec_sum}}."
+            {.field {vec_sum}}.",
+            keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {cli::col_red(vec_sum)}."
+            {cli::col_red(vec_sum)}.",
+            keep_whitespace = FALSE
         )
     }
 

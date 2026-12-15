@@ -60,15 +60,15 @@ validate_matrix_dims <- function(
     matrix_dims <- dim(x)
     passed <- matrix_dims[1] == m && matrix_dims[2] == m
 
-    msg_pass <- glue::glue(
-        "{{.arg {arg_name}}} has {{.field {m}}} rows and {{.field {m}}} \\
-        columns."
+    msg_pass <- cli::format_inline(
+        "{.arg {arg_name}} has {.field {m}} rows and {.field {m}} columns."
     )
 
-    msg_fail <- glue::glue(
-        "{{.arg {arg_name}}} must have {{.field {m}}} rows and \\
-        {{.field {m}}} columns. It has {cli::col_red(matrix_dims[1])} rows \\
-        and {cli::col_red(matrix_dims[2])} columns."
+    msg_fail <- cli::format_inline(
+        "{.arg {arg_name}} must have {.field {m}} rows and {.field {m}} \\
+        columns. It has {cli::col_red(matrix_dims[1])} rows and \\
+        {cli::col_red(matrix_dims[2])} columns.",
+        keep_whitespace = FALSE
     )
 
     validation_status(
@@ -89,13 +89,14 @@ validate_matrix_diagonal <- function(
     diagonal <- diag(x)
     passed <- all(diagonal == 0, na.rm = TRUE) && !anyNA(diagonal)
 
-    msg_pass <- glue::glue(
-        "All values on the {{.arg {arg_name}}} diagonal are {{.field 0}}."
+    msg_pass <- cli::format_inline(
+        "All values on the {.arg {arg_name}} diagonal are {.field 0}."
     )
 
-    msg_fail <- glue::glue(
-        "One or more values on the {{.arg {arg_name}}} diagonal are not \\
-        {{.field 0}}."
+    msg_fail <- cli::format_inline(
+        "One or more values on the {.arg {arg_name}} diagonal are not \\
+        {.field 0}.",
+        keep_whitespace = FALSE
     )
 
     validation_status(

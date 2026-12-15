@@ -153,14 +153,16 @@ aggregate_upper_bound_results <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are less than or equal to \\
-        {{.field {upper_bound_value}}}."
+    msg_pass <- cli::format_inline(
+        "All {.arg {arg_name}} values are less than or equal to \\
+        {.field {upper_bound_value}}.",
+        keep_whitespace = FALSE
     )
 
-    msg_fail <- glue::glue(
-        "One or more {{.arg {arg_name}}} values are greater than \\
-        {{.field {upper_bound_value}}}."
+    msg_fail <- cli::format_inline(
+        "One or more {.arg {arg_name}} values are greater than \\
+        {.field {upper_bound_value}}.",
+        keep_whitespace = FALSE
     )
 
     output <- results_df |>
