@@ -172,39 +172,27 @@
     Message
       v All `trans_constraint` values are less than or equal to 1.
 
-# aggregate_upper_bound_results - all rows pass validation
+# process_upper_bound_results - all rows pass validation
 
     Code
-      tibble::as_tibble(agg_check_results)
+      tibble::as_tibble(processed_check_results)
     Output
-      # A tibble: 1 x 4
+      # A tibble: 6 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
       1 validate_upper_bound TRUE   All `trans_constraint` values are less ~ FALSE    
+      2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE     
+      3 validate_upper_bound TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all values~ TRUE     
+      4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE     
+      5 validate_upper_bound TRUE   Row 4: [0, 0, 0, 0, 1] all values are l~ TRUE     
+      6 validate_upper_bound TRUE   Row 5: [0, 0, NA, NA, 0] all values are~ TRUE     
 
 ---
 
     Code
-      print(agg_check_results)
+      print(processed_check_results)
     Message
       v All `trans_constraint` values are less than or equal to 1.
-
-# aggregate_upper_bound_results - some rows fail validation
-
-    Code
-      tibble::as_tibble(agg_check_results)
-    Output
-      # A tibble: 1 x 4
-        check                passed message                                  is_detail
-        <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound FALSE  One or more `trans_constraint` values a~ FALSE    
-
----
-
-    Code
-      print(agg_check_results)
-    Message
-      x One or more `trans_constraint` values are greater than 1.
 
 # process_upper_bound_results - some rows pass and some fail
 
@@ -266,41 +254,29 @@
     Message
       v All `trans_constraint` values are greater than or equal to 0.
 
-# aggregate_non_negative_results - all rows pass validation
+# process_non_negative_results - all rows pass validation
 
     Code
-      tibble::as_tibble(agg_check_results)
+      tibble::as_tibble(processed_check_results)
     Output
-      # A tibble: 1 x 4
+      # A tibble: 6 x 4
         check                 passed message                                 is_detail
         <chr>                 <lgl>  <chr>                                   <lgl>    
       1 validate_non_negative TRUE   All `trans_constraint` values are grea~ FALSE    
+      2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
+      3 validate_non_negative TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all value~ TRUE     
+      4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
+      5 validate_non_negative TRUE   Row 4: [0, 0, 0, 0, 1] all values are ~ TRUE     
+      6 validate_non_negative TRUE   Row 5: [0, 0, NA, NA, 0] all values ar~ TRUE     
 
 ---
 
     Code
-      print(agg_check_results)
+      print(processed_check_results)
     Message
       v All `trans_constraint` values are greater than or equal to 0.
 
-# aggregate_non_negative_results - some rows fail validation
-
-    Code
-      tibble::as_tibble(agg_check_results)
-    Output
-      # A tibble: 1 x 4
-        check                 passed message                                 is_detail
-        <chr>                 <lgl>  <chr>                                   <lgl>    
-      1 validate_non_negative FALSE  One or more `trans_constraint` values ~ FALSE    
-
----
-
-    Code
-      print(agg_check_results)
-    Message
-      x One or more `trans_constraint` values are less than 0.
-
-# process_non_negative_results - some rows pass and some fail
+# process_non_negative_results - some rows fail validation
 
     Code
       tibble::as_tibble(processed_check_results)
