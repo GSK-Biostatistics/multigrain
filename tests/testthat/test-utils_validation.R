@@ -109,7 +109,8 @@ test_that("combine_check_results() puts the summary row before detail rows", {
 })
 
 test_that("combine_check_results() orders each check's summary before its own rows", {
-    # mimics `aggregate_row_sum_results()`'s output: multiple checks, each
+    # mimics `process_row_sum_results()`'s aggregation step: multiple checks,
+    # each
     # with its own row-level results and its own summary row
     results_df <- tibble::tibble(
         id = c("1", "2", "3"),

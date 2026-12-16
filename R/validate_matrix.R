@@ -292,80 +292,23 @@ validate_matrix_non_negative <- function(
 }
 # Matrix row sums -------------------------------------------------------
 
-#' Aggregate per-row sum check results into one row per check
-#'
-#' Collapses a table of row-level row-sum validation results (one row per
-#' checked vector/row) into a single summary row per `check` (complete vs
-#' incomplete row as applicable), with a human-readable message describing
-#' whether all rows passed.
-#'
-#' Used inside `process_row_sum_results()`.
-#'
-#' @param results_df A data frame with `check` (character), `passed`
-#'   (logical), and `message` (character) columns, such as the one returned
-#'   by row-sum validation checks (e.g. containing a `"vec_complete_sum"`
-#'   check).
-#' @param arg_name The name of the argument being validated, used in the
-#'   summary message. Either `"trans_constraint"` or `"trans_matrix"` (checked
-#'   by the corresponding `process_*()` wrapper).
-#' @param compare_to The value row sums are being compared to, used in the
-#'   summary message. Defaults to `1`.
-#'
-#' @return A `tibble` with one row per unique `check`, and `check`, `passed`,
-#'   and `message` columns.
-#'
-#' @noRd
-aggregate_row_sum_results <- function(
-    results_df,
-    arg_name,
-    compare_to = 1
-) {
-    output <- results_df |>
-        dplyr::group_by(.data$check) |>
-        dplyr::summarise(
-            passed = all(.data$passed)
-        ) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-            complete = .data$check == "validate_complete_sum",
-            complete_string = dplyr::if_else(
-                .data$complete,
-                "complete",
-                "incomplete"
-            ),
-            status_string = dplyr::if_else(
-                .data$complete,
-                glue::glue("sum up to {{.field {compare_to}}}"),
-                glue::glue("have a sum less than {{.field {compare_to}}}")
-            ),
-            msg = dplyr::if_else(
-                .data$passed,
-                glue::glue(
-                    "All {{.emph {complete_string}}} {{.arg {arg_name}}} rows \\
-                    {status_string}."
-                ),
-                glue::glue(
-                    "One or more {{.emph {complete_string}}} \\
-                    {{.arg {arg_name}}} rows do not {status_string}."
-                )
-            ),
-            message = as.character(.data$msg),
-            is_detail = FALSE
-        ) |>
-        dplyr::select("check", "passed", "message", "is_detail")
-
-    as_validation_status(output)
-}
-
-
 #' Combine row-level and aggregated row-sum check results
 #'
-#' Appends an aggregated summary row (via `aggregate_row_sum_results()`) for
-#' each `check` to the row-level results, then orders rows so that each
-#' check's summary row appears immediately before its individual row-level
-#' results, sorted by row number.
+#' Composes the pass/fail summary message for each `check` present in
+#' `results_df` (complete vs incomplete row sum, as applicable), aggregates
+#' the row-level results into one summary row per check (via
+#' `summarise_check_results()`, called once per check group), then appends
+#' them to the row-level results, ordering rows so that each check's summary
+#' row appears immediately before its individual row-level results, sorted
+#' by row number.
 #'
-#' @inheritParams aggregate_row_sum_results
+#' @param results_df A data frame with `check` (character) and `passed`
+#'   (logical) columns, such as the one returned by row-sum validation
+#'   checks (e.g. containing a `"validate_complete_sum"` check).
+#' @param arg_name The name of the argument being validated, used in the
+#'   summary message.
+#' @param compare_to The value row sums are being compared to, used in the
+#'   summary message. Defaults to `1`.
 #'
 #' @return A `tibble` with `check`, `passed`, and `message` columns,
 #'   containing both the original row-level results and the aggregated
@@ -382,11 +325,41 @@ process_row_sum_results <- function(
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
-    agg_check_results_df <- aggregate_row_sum_results(
-        results_df,
-        arg_name = arg_name,
-        compare_to = compare_to
-    )
+    agg_check_results_df <- results_df |>
+        dplyr::group_by(.data$check) |>
+        dplyr::group_map(
+            \(group_results_df, group_key) {
+                complete <- group_key$check == "validate_complete_sum"
+                complete_string <- if (complete) "complete" else "incomplete"
+                status_string <- if (complete) {
+                    cli::format_inline("sum up to {.field {compare_to}}")
+                } else {
+                    cli::format_inline(
+                        "have a sum less than {.field {compare_to}}"
+                    )
+                }
+
+                msg_pass <- cli::format_inline(
+                    "All {.emph {complete_string}} {.arg {arg_name}} rows \\
+                    {status_string}.",
+                    keep_whitespace = FALSE
+                )
+
+                msg_fail <- cli::format_inline(
+                    "One or more {.emph {complete_string}} {.arg {arg_name}} \\
+                    rows do not {status_string}.",
+                    keep_whitespace = FALSE
+                )
+
+                summarise_check_results(
+                    group_results_df,
+                    msg_pass = msg_pass,
+                    msg_fail = msg_fail
+                )
+            },
+            .keep = TRUE
+        ) |>
+        dplyr::bind_rows()
 
     combine_check_results(results_df, agg_check_results_df)
 }

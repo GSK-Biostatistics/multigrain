@@ -54,8 +54,8 @@ summarise_check_results <- function(results_df, msg_pass, msg_fail) {
 #' @param results_df A data frame of row-level results with an `id` column
 #'   (the row number, as produced by `dplyr::bind_rows(.id = "id")`).
 #' @param agg_check_results_df The aggregated summary row(s), as returned by
-#'   `summarise_check_results()` or a check-specific aggregator such as
-#'   `aggregate_row_sum_results()`.
+#'   `summarise_check_results()` (called once, or once per check group when
+#'   there is more than one `check`).
 #'
 #' @return A `validation_status` tibble containing both the row-level results
 #'   and the aggregated summary row(s), with each check's headline row

@@ -669,9 +669,9 @@ test_that("validate_matrix_row_sum with a mix of complete & incomplete rows", {
 })
 
 
-# aggregate_row_sum_results ----------------------------------------------
+# process_row_sum_results ------------------------------------------------
 
-test_that("aggregate_row_sum_results - all rows fail validation", {
+test_that("process_row_sum_results - all rows fail validation", {
     mg <- matrix(
         c(
             0, 0.0001,   1,  0, # complete row - fails with default tolerance
@@ -685,7 +685,7 @@ test_that("aggregate_row_sum_results - all rows fail validation", {
 
     # we produce the check directly with `validate_vec_sum()` without
     # calling `validate_matrix_row_sum()`, since the latter
-    # calls `aggregate_row_sum_results()`
+    # calls `process_row_sum_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -698,28 +698,28 @@ test_that("aggregate_row_sum_results - all rows fail validation", {
                 )
             }
         ) |>
-        purrr::list_rbind()
+        dplyr::bind_rows(.id = "id")
 
-    agg_check_results <- aggregate_row_sum_results(
+    processed_check_results <- process_row_sum_results(
         check_results,
         arg_name = "trans_constraint"
     )
 
     expect_identical(
-        nrow(agg_check_results),
-        2L
+        nrow(processed_check_results),
+        6L
     )
 
     expect_snapshot(
-        tibble::as_tibble(agg_check_results)
+        tibble::as_tibble(processed_check_results)
     )
 
     expect_snapshot(
-        print(agg_check_results)
+        print(processed_check_results)
     )
 })
 
-test_that("aggregate_row_sum_results - all rows pass validation", {
+test_that("process_row_sum_results - all rows pass validation", {
     mg <- matrix(
         c(
             0,   0, 0.8,  NA,  NA,
@@ -734,7 +734,7 @@ test_that("aggregate_row_sum_results - all rows pass validation", {
 
     # we produce the check directly with `validate_vec_sum()` without
     # calling `validate_matrix_row_sum()`, since the latter
-    # calls `aggregate_row_sum_results()`
+    # calls `process_row_sum_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
@@ -747,29 +747,26 @@ test_that("aggregate_row_sum_results - all rows pass validation", {
                 )
             }
         ) |>
-        purrr::list_rbind()
+        dplyr::bind_rows(.id = "id")
 
-    agg_check_results <- aggregate_row_sum_results(
+    processed_check_results <- process_row_sum_results(
         check_results,
         arg_name = "trans_constraint"
     )
 
     expect_identical(
-        nrow(agg_check_results),
-        2L
+        nrow(processed_check_results),
+        7L
     )
 
     expect_snapshot(
-        tibble::as_tibble(agg_check_results)
+        tibble::as_tibble(processed_check_results)
     )
 
     expect_snapshot(
-        print(agg_check_results)
+        print(processed_check_results)
     )
 })
-
-
-# process_row_sum_results ------------------------------------------------
 
 test_that("process_row_sum_results - some rows pass and some fail validation", {
     mg <- matrix(
@@ -786,7 +783,7 @@ test_that("process_row_sum_results - some rows pass and some fail validation", {
 
     # we produce the check directly with `validate_vec_sum()` without
     # calling `validate_matrix_row_sum()`, since the latter
-    # calls `aggregate_row_sum_results()`
+    # calls `process_row_sum_results()`
     check_results <- mg |>
         pull_rows() |>
         purrr::imap(
