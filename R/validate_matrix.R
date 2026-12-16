@@ -44,6 +44,7 @@ validate_matrix_square <- function(
 
     validation_status(
         check = "validate_square",
+        check = "validate_square",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )

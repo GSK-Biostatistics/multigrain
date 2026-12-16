@@ -159,5 +159,3 @@ test_that("combine_check_results() returns a validation_status object", {
 
     expect_s3_class(combined, "validation_status")
 })
-
-
