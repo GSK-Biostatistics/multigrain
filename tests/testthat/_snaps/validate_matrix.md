@@ -31,7 +31,7 @@
     Message
       v `trans_constraint` is a square matrix.
 
-# validate_matrix_diagonal() works
+# validate_matrix_diagonal() works 
 
     Code
       expr_to_print
@@ -47,7 +47,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_diagonal(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_diagonal(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0, 0.1), nrow = 3, byrow = TRUE), arg_name = "trans_matrix")
     Code
       result
@@ -59,7 +59,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_diagonal(matrix(c(0, 0, 0, 0, 0, 0, 0, 0, NA),
+      validate_matrix_diagonal(matrix(c(0, 0, 0, 0, 0, 0, 0, 0, NA), 
           nrow = 3, byrow = TRUE))
     Code
       result
@@ -93,7 +93,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_complete(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_complete(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -105,7 +105,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_complete(matrix(c(0, NA, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_complete(matrix(c(0, NA, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -117,7 +117,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -129,7 +129,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(matrix(c(0, 0, 1.1, 0.5, 0, 0.5,
+      validate_matrix_upper_bound(matrix(c(0, 0, 1.1, 0.5, 0, 0.5, 
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -142,7 +142,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9,
+      validate_matrix_upper_bound(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -179,13 +179,13 @@
     Output
       # A tibble: 6 x 4
         check                passed message                                  is_detail
-        <chr>                <lgl>  <chr>                                    <lgl>
-      1 validate_upper_bound TRUE   All `trans_constraint` values are less ~ FALSE
-      2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE
-      3 validate_upper_bound TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all values~ TRUE
-      4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE
-      5 validate_upper_bound TRUE   Row 4: [0, 0, 0, 0, 1] all values are l~ TRUE
-      6 validate_upper_bound TRUE   Row 5: [0, 0, NA, NA, 0] all values are~ TRUE
+        <chr>                <lgl>  <chr>                                    <lgl>    
+      1 validate_upper_bound TRUE   All `trans_constraint` values are less ~ FALSE    
+      2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE     
+      3 validate_upper_bound TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all values~ TRUE     
+      4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE     
+      5 validate_upper_bound TRUE   Row 4: [0, 0, 0, 0, 1] all values are l~ TRUE     
+      6 validate_upper_bound TRUE   Row 5: [0, 0, NA, NA, 0] all values are~ TRUE     
 
 ---
 
@@ -201,13 +201,13 @@
     Output
       # A tibble: 6 x 4
         check                passed message                                  is_detail
-        <chr>                <lgl>  <chr>                                    <lgl>
-      1 validate_upper_bound FALSE  One or more `trans_constraint` values a~ FALSE
-      2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE
-      3 validate_upper_bound FALSE  Row 2: [0, 0, 0.4, 1.2, 0.5] has 1 valu~ TRUE
-      4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE
-      5 validate_upper_bound TRUE   Row 4: [0, 0, 0, 0, 1] all values are l~ TRUE
-      6 validate_upper_bound TRUE   Row 5: [0, 0, NA, NA, 0] all values are~ TRUE
+        <chr>                <lgl>  <chr>                                    <lgl>    
+      1 validate_upper_bound FALSE  One or more `trans_constraint` values a~ FALSE    
+      2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE     
+      3 validate_upper_bound FALSE  Row 2: [0, 0, 0.4, 1.2, 0.5] has 1 valu~ TRUE     
+      4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE     
+      5 validate_upper_bound TRUE   Row 4: [0, 0, 0, 0, 1] all values are l~ TRUE     
+      6 validate_upper_bound TRUE   Row 5: [0, 0, NA, NA, 0] all values are~ TRUE     
 
 ---
 
@@ -222,7 +222,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9,
+      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -234,7 +234,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_non_negative(matrix(c(0, -0.1, 1, 0.5, 0, 0.5,
+      validate_matrix_non_negative(matrix(c(0, -0.1, 1, 0.5, 0, 0.5, 
           0.9, 0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -247,7 +247,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9,
+      validate_matrix_non_negative(matrix(c(0, 0, 1, 0.5, 0, NA, 0.9, 
           0.1, 0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -261,13 +261,13 @@
     Output
       # A tibble: 6 x 4
         check                 passed message                                 is_detail
-        <chr>                 <lgl>  <chr>                                   <lgl>
-      1 validate_non_negative TRUE   All `trans_constraint` values are grea~ FALSE
-      2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE
-      3 validate_non_negative TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all value~ TRUE
-      4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE
-      5 validate_non_negative TRUE   Row 4: [0, 0, 0, 0, 1] all values are ~ TRUE
-      6 validate_non_negative TRUE   Row 5: [0, 0, NA, NA, 0] all values ar~ TRUE
+        <chr>                 <lgl>  <chr>                                   <lgl>    
+      1 validate_non_negative TRUE   All `trans_constraint` values are grea~ FALSE    
+      2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
+      3 validate_non_negative TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all value~ TRUE     
+      4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
+      5 validate_non_negative TRUE   Row 4: [0, 0, 0, 0, 1] all values are ~ TRUE     
+      6 validate_non_negative TRUE   Row 5: [0, 0, NA, NA, 0] all values ar~ TRUE     
 
 ---
 
@@ -283,13 +283,13 @@
     Output
       # A tibble: 6 x 4
         check                 passed message                                 is_detail
-        <chr>                 <lgl>  <chr>                                   <lgl>
-      1 validate_non_negative FALSE  One or more `trans_constraint` values ~ FALSE
-      2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE
-      3 validate_non_negative FALSE  Row 2: [0, 0, 0.4, -0.2, 0.5] has 1 va~ TRUE
-      4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE
-      5 validate_non_negative TRUE   Row 4: [0, 0, 0, 0, 1] all values are ~ TRUE
-      6 validate_non_negative TRUE   Row 5: [0, 0, NA, NA, 0] all values ar~ TRUE
+        <chr>                 <lgl>  <chr>                                   <lgl>    
+      1 validate_non_negative FALSE  One or more `trans_constraint` values ~ FALSE    
+      2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
+      3 validate_non_negative FALSE  Row 2: [0, 0, 0.4, -0.2, 0.5] has 1 va~ TRUE     
+      4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
+      5 validate_non_negative TRUE   Row 4: [0, 0, 0, 0, 1] all values are ~ TRUE     
+      6 validate_non_negative TRUE   Row 5: [0, 0, NA, NA, 0] all values ar~ TRUE     
 
 ---
 
@@ -304,7 +304,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1,
+      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.1, 
           0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -316,7 +316,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.2,
+      validate_matrix_row_sum(matrix(c(0, 0, 1, 0.5, 0, 0.5, 0.9, 0.2, 
           0), nrow = 3, byrow = TRUE))
     Code
       result
@@ -352,7 +352,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, NA, NA, 0.3, 0.5, 0, 0.4,
+      validate_matrix_row_sum(matrix(c(0, NA, NA, 0.3, 0.5, 0, 0.4, 
           NA, 0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
     Code
       result
@@ -364,7 +364,7 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, NA, NA, 1, 0.5, 0, 0.4, NA,
+      validate_matrix_row_sum(matrix(c(0, NA, NA, 1, 0.5, 0, 0.4, NA, 
           0.9, NA, 0, NA, 0.6, NA, NA, 0), nrow = 4, byrow = TRUE))
     Code
       result
@@ -403,8 +403,8 @@
     Code
       expr_to_print
     Output
-      validate_matrix_row_sum(matrix(c(0, 0, 0.8, NA, NA, 0, 0, 0.4,
-          0.1, 0.5, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 1, 0, 0, NA, NA,
+      validate_matrix_row_sum(matrix(c(0, 0, 0.8, NA, NA, 0, 0, 0.4, 
+          0.1, 0.5, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 1, 0, 0, NA, NA, 
           0), nrow = 5, byrow = TRUE))
     Code
       result
@@ -419,9 +419,9 @@
     Output
       # A tibble: 2 x 4
         check                   passed message                               is_detail
-        <chr>                   <lgl>  <chr>                                 <lgl>
-      1 validate_complete_sum   FALSE  One or more {.emph complete} {.arg t~ FALSE
-      2 validate_incomplete_sum FALSE  One or more {.emph incomplete} {.arg~ FALSE
+        <chr>                   <lgl>  <chr>                                 <lgl>    
+      1 validate_complete_sum   FALSE  One or more {.emph complete} {.arg t~ FALSE    
+      2 validate_incomplete_sum FALSE  One or more {.emph incomplete} {.arg~ FALSE    
 
 ---
 
@@ -438,9 +438,9 @@
     Output
       # A tibble: 2 x 4
         check                   passed message                               is_detail
-        <chr>                   <lgl>  <chr>                                 <lgl>
-      1 validate_complete_sum   TRUE   All {.emph complete} {.arg trans_con~ FALSE
-      2 validate_incomplete_sum TRUE   All {.emph incomplete} {.arg trans_c~ FALSE
+        <chr>                   <lgl>  <chr>                                 <lgl>    
+      1 validate_complete_sum   TRUE   All {.emph complete} {.arg trans_con~ FALSE    
+      2 validate_incomplete_sum TRUE   All {.emph incomplete} {.arg trans_c~ FALSE    
 
 ---
 
@@ -457,14 +457,14 @@
     Output
       # A tibble: 7 x 4
         check                   passed message                               is_detail
-        <chr>                   <lgl>  <chr>                                 <lgl>
-      1 validate_incomplete_sum TRUE   All {.emph incomplete} {.arg trans_c~ FALSE
-      2 validate_incomplete_sum TRUE   Row 1: [0, 0, 0.8, NA, NA] has a sum~ TRUE
-      3 validate_incomplete_sum TRUE   Row 5: [0, 0.9, NA, NA, 0] has a sum~ TRUE
-      4 validate_complete_sum   FALSE  One or more {.emph complete} {.arg t~ FALSE
-      5 validate_complete_sum   FALSE  Row 2: [0, 0, 0.4, 0.2, 0.5] has a s~ TRUE
-      6 validate_complete_sum   TRUE   Row 3: [0, 0.4, 0, 0.6, 0] has a sum~ TRUE
-      7 validate_complete_sum   TRUE   Row 4: [0, 0, 0, 0, 1] has a sum of ~ TRUE
+        <chr>                   <lgl>  <chr>                                 <lgl>    
+      1 validate_incomplete_sum TRUE   All {.emph incomplete} {.arg trans_c~ FALSE    
+      2 validate_incomplete_sum TRUE   Row 1: [0, 0, 0.8, NA, NA] has a sum~ TRUE     
+      3 validate_incomplete_sum TRUE   Row 5: [0, 0.9, NA, NA, 0] has a sum~ TRUE     
+      4 validate_complete_sum   FALSE  One or more {.emph complete} {.arg t~ FALSE    
+      5 validate_complete_sum   FALSE  Row 2: [0, 0, 0.4, 0.2, 0.5] has a s~ TRUE     
+      6 validate_complete_sum   TRUE   Row 3: [0, 0.4, 0, 0.6, 0] has a sum~ TRUE     
+      7 validate_complete_sum   TRUE   Row 4: [0, 0, 0, 0, 1] has a sum of ~ TRUE     
 
 ---
 
@@ -474,3 +474,4 @@
       v All incomplete `trans_constraint` rows have a sum less than 1.
       x One or more complete `trans_constraint` rows do not sum up to 1.
         * Row 2: [0, 0, 0.4, 0.2, 0.5] has a sum of 1.1.
+
