@@ -67,7 +67,7 @@ test_that("print.validation_status works", {
     expect_snapshot(print(status))
 })
 
-test_that("print.validation_status indents Row detail lines", {
+test_that("print.validation_status indents failing Row detail lines", {
     status <- validation_status(
         check = c("a", "b", "c"),
         passed = c(TRUE, FALSE, TRUE),
@@ -77,6 +77,25 @@ test_that("print.validation_status indents Row detail lines", {
             "Row 2: ok"
         ),
         is_detail = c(FALSE, TRUE, TRUE)
+    )
+
+    expect_snapshot(print(status))
+})
+
+test_that("print.validation_status omits passing Row detail lines", {
+    # a passing detail row (here, "c") is redundant with its headline check
+    # already reporting that all rows passed, so it is dropped from the
+    # printed output
+    status <- validation_status(
+        check = c("a", "b", "c", "d"),
+        passed = c(TRUE, TRUE, TRUE, FALSE),
+        message = c(
+            "Overall check passed",
+            "Row 1: ok",
+            "Row 2: ok",
+            "Row 3: failed something"
+        ),
+        is_detail = c(FALSE, TRUE, TRUE, FALSE)
     )
 
     expect_snapshot(print(status))

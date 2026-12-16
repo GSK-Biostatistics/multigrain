@@ -14,17 +14,8 @@
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
-        * Row 1: [0, 0, 1] all values are less than or equal to 1.
-        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
-        * Row 3: [0.9, 0.1, 0] all values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-        * Row 1: [0, 0, 1] all values are greater than or equal to 0.
-        * Row 2: [0.5, 0, 0.5] all values are greater than or equal to 0.
-        * Row 3: [0.9, 0.1, 0] all values are greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
-        * Row 1: [0, 0, 1] has a sum of 1.
-        * Row 2: [0.5, 0, 0.5] has a sum of 1.
-        * Row 3: [0.9, 0.1, 0] has a sum of 1.
     Output
       <multigrain_graph>
       Hypothesis weights:
@@ -93,15 +84,10 @@
       v All values on the `trans_matrix` diagonal are 0.
       x One or more `trans_matrix` values are greater than 1.
         * Row 1: [0, 0, 1.1] has 1 value greater than 1: 1.1.
-        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
-        * Row 3: [0.9, -0.1, 0] all values are less than or equal to 1.
       x One or more `trans_matrix` values are less than 0.
-        * Row 1: [0, 0, 1.1] all values are greater than or equal to 0.
-        * Row 2: [0.5, 0, 0.5] all values are greater than or equal to 0.
         * Row 3: [0.9, -0.1, 0] has 1 value less than 0: -0.1.
       x One or more complete `trans_matrix` rows do not sum up to 1.
         * Row 1: [0, 0, 1.1] has a sum of 1.1.
-        * Row 2: [0.5, 0, 0.5] has a sum of 1.
         * Row 3: [0.9, -0.1, 0] has a sum of 0.8.
     Condition
       Error:
@@ -123,13 +109,7 @@
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
-        * Row 1: [0, 0, 1] all values are less than or equal to 1.
-        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
-        * Row 3: [0.9, 0, 0] all values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-        * Row 1: [0, 0, 1] all values are greater than or equal to 0.
-        * Row 2: [0.5, 0, 0.5] all values are greater than or equal to 0.
-        * Row 3: [0.9, 0, 0] all values are greater than or equal to 0.
     Output
       <multigrain_graph>
       Hypothesis weights:
@@ -157,16 +137,8 @@
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
-        * Row 1: [0, 0, 1] all values are less than or equal to 1.
-        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
-        * Row 3: [0.9, 0, 0] all values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-        * Row 1: [0, 0, 1] all values are greater than or equal to 0.
-        * Row 2: [0.5, 0, 0.5] all values are greater than or equal to 0.
-        * Row 3: [0.9, 0, 0] all values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-        * Row 1: [0, 0, 1] has a sum of 1.
-        * Row 2: [0.5, 0, 0.5] has a sum of 1.
         * Row 3: [0.9, 0, 0] has a sum of 0.9.
     Condition
       Error:
@@ -186,16 +158,8 @@
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
-        * Row 1: [0, 0, 1] all values are less than or equal to 1.
-        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
-        * Row 3: [0.9, 0, 0] all values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-        * Row 1: [0, 0, 1] all values are greater than or equal to 0.
-        * Row 2: [0.5, 0, 0.5] all values are greater than or equal to 0.
-        * Row 3: [0.9, 0, 0] all values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-        * Row 1: [0, 0, 1] has a sum of 1.
-        * Row 2: [0.5, 0, 0.5] has a sum of 1.
         * Row 3: [0.9, 0, 0] has a sum of 0.9.
     Condition
       Error:
@@ -215,16 +179,8 @@
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
       v All `trans_matrix` values are less than or equal to 1.
-        * Row 1: [0, 0, 1] all values are less than or equal to 1.
-        * Row 2: [0.5, 0, 0.5] all values are less than or equal to 1.
-        * Row 3: [0.9, 0, 0] all values are less than or equal to 1.
       v All `trans_matrix` values are greater than or equal to 0.
-        * Row 1: [0, 0, 1] all values are greater than or equal to 0.
-        * Row 2: [0.5, 0, 0.5] all values are greater than or equal to 0.
-        * Row 3: [0.9, 0, 0] all values are greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
-        * Row 1: [0, 0, 1] has a sum of 1.
-        * Row 2: [0.5, 0, 0.5] has a sum of 1.
         * Row 3: [0.9, 0, 0] has a sum of 0.9.
     Output
       <multigrain_graph>

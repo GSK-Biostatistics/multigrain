@@ -104,6 +104,9 @@ all_passed <- function(x) {
 #' Prints one `cli` alert per row of a `validation_status`, using a success
 #' alert for passed checks and a danger alert for failed ones. Detail rows
 #' (messages starting with `"Row"`) are printed as indented bullets instead.
+#' Passing detail rows are omitted, since the headline row they belong to
+#' already reports that every row passed; detail is only useful for
+#' localising failures.
 #'
 #' @param x A `validation_status` object.
 #' @param ... Unused, included for compatibility with the `print()` generic.
@@ -115,6 +118,7 @@ all_passed <- function(x) {
 #' @noRd
 print.validation_status <- function(x, ...) {
     status_detail_df <- x |>
+        dplyr::filter(!.data$is_detail | !.data$passed) |>
         dplyr::select("passed", "message", "is_detail")
 
     purrr::pwalk(

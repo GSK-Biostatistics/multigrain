@@ -83,8 +83,6 @@
       validate_vec_upper_bound(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] all values are less than or equal to 1.
 
 ---
 
@@ -138,8 +136,6 @@
       validate_vec_non_negative(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] all values are greater than or equal to 0.
 
 ---
 
@@ -204,8 +200,6 @@
       validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -248,8 +242,6 @@
       validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
@@ -336,8 +328,6 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -370,8 +360,6 @@
           arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -381,8 +369,6 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
