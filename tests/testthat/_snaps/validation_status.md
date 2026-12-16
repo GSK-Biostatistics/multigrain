@@ -16,12 +16,19 @@
       x not ok
       x another one bites the dust
 
-# print.validation_status indents Row detail lines
+# print.validation_status indents failing Row detail lines
 
     Code
       print(status)
     Message
       v Overall check passed
         * Row 1: failed something
-        * Row 2: ok
+
+# print.validation_status omits passing Row detail lines
+
+    Code
+      print(status)
+    Message
+      v Overall check passed
+      x Row 3: failed something
 

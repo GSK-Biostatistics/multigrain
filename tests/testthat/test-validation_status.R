@@ -55,20 +55,6 @@ test_that("all_passed", {
     )
 })
 
-test_that("failed_messages", {
-    status <- validation_status(
-        check = c("a", "b", "c"),
-        passed = c(TRUE, FALSE, FALSE),
-        message = c("ok", "not ok", "also not ok"),
-        is_detail = c(FALSE, FALSE, FALSE)
-    )
-
-    expect_identical(
-        failed_messages(status),
-        c("not ok", "also not ok")
-    )
-})
-
 
 test_that("print.validation_status works", {
     status <- validation_status(
@@ -81,7 +67,7 @@ test_that("print.validation_status works", {
     expect_snapshot(print(status))
 })
 
-test_that("print.validation_status indents Row detail lines", {
+test_that("print.validation_status indents failing Row detail lines", {
     status <- validation_status(
         check = c("a", "b", "c"),
         passed = c(TRUE, FALSE, TRUE),
@@ -94,4 +80,77 @@ test_that("print.validation_status indents Row detail lines", {
     )
 
     expect_snapshot(print(status))
+})
+
+test_that("print.validation_status omits passing Row detail lines", {
+    # a passing detail row (here, "c") is redundant with its headline check
+    # already reporting that all rows passed, so it is dropped from the
+    # printed output
+    status <- validation_status(
+        check = c("a", "b", "c", "d"),
+        passed = c(TRUE, TRUE, TRUE, FALSE),
+        message = c(
+            "Overall check passed",
+            "Row 1: ok",
+            "Row 2: ok",
+            "Row 3: failed something"
+        ),
+        is_detail = c(FALSE, TRUE, TRUE, FALSE)
+    )
+
+    expect_snapshot(print(status))
+})
+
+test_that("as_validation_status works with a list or a tibble", {
+    x <- list(
+        check = c("a", "b"),
+        passed = c(TRUE, FALSE),
+        message = c("ok", "not ok"),
+        is_detail = c(FALSE, TRUE)
+    )
+
+    list_as_status <- as_validation_status(x)
+
+    expect_s3_class(list_as_status, "validation_status")
+
+    expect_identical(
+        list_as_status,
+        validation_status(
+            check = c("a", "b"),
+            passed = c(TRUE, FALSE),
+            message = c("ok", "not ok"),
+            is_detail = c(FALSE, TRUE)
+        )
+    )
+
+    tibble_as_status <- x |>
+        tibble::as_tibble() |>
+        as_validation_status()
+
+    expect_s3_class(tibble_as_status, "validation_status")
+
+    expect_identical(
+        list_as_status,
+        tibble_as_status
+    )
+})
+
+test_that("as_validation_status defaults is_detail to FALSE when missing", {
+    x <- list(
+        check = c("a", "b"),
+        passed = c(TRUE, FALSE),
+        message = c("ok", "not ok")
+    )
+
+    status <- as_validation_status(x)
+
+    expect_identical(
+        status,
+        validation_status(
+            check = c("a", "b"),
+            passed = c(TRUE, FALSE),
+            message = c("ok", "not ok"),
+            is_detail = c(FALSE, FALSE)
+        )
+    )
 })

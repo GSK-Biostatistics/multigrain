@@ -32,16 +32,14 @@ validate_vec_complete <- function(
 
     passed <- !anyNA(x)
 
-    msg_pass <- glue::glue(
-        "{{.arg {arg_name}}} does not contain missing values."
+    msg_pass <- cli::format_inline(
+        "{.arg {arg_name}} does not contain missing values."
     )
 
-    msg_fail <- glue::glue(
-        "{{.arg {arg_name}}} contains missing values."
-    )
+    msg_fail <- cli::format_inline("{.arg {arg_name}} contains missing values.")
 
     validation_status(
-        check = "vec_complete",
+        check = "validate_complete",
         passed = passed,
         message = if (passed) msg_pass else msg_fail
     )
@@ -59,7 +57,8 @@ validate_vec_upper_bound <- function(
         "trans_constraint",
         "trans_matrix"
     ),
-    tolerance = sqrt(.Machine$double.eps)
+    tolerance = sqrt(.Machine$double.eps),
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
@@ -71,23 +70,46 @@ validate_vec_upper_bound <- function(
     # accepted regardless of tolerance.
     failed <- any(x - upper_bound_value > tolerance, na.rm = TRUE)
 
-    msg_fail <- glue::glue(
-        "Some {{.arg {arg_name}}} values are greater than \\
-        {{.field {upper_bound_value}}}."
-    )
+    # nolint start: object_usage_linter
+    offending_values <- x[!is.na(x) & x - upper_bound_value > tolerance]
+    num_offending_values <- length(offending_values)
 
-    msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are less than or equal to \\
-        {{.field {upper_bound_value}}}."
-    )
+    vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x)
+    # nolint end
 
-    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
-    check_name <- paste0(prefix, "upper_bound")
+    if (vec_validation) {
+        msg_pass <- cli::format_inline(
+            "All {.arg {arg_name}} values are less than or equal to \\
+            {.field {upper_bound_value}}.",
+            keep_whitespace = FALSE
+        )
+
+        msg_fail <- cli::format_inline(
+            "One or more {.arg {arg_name}} values are greater than \\
+            {.field {upper_bound_value}}.",
+            keep_whitespace = FALSE
+        )
+    } else {
+        msg_pass <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} all values are \\
+            less than or equal to {.field {upper_bound_value}}.",
+            keep_whitespace = FALSE
+        )
+
+        msg_fail <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} has \\
+            {cli::no(num_offending_values)} value{?s} greater than \\
+            {.field {upper_bound_value}}: {cli::col_red(offending_values)}.",
+            keep_whitespace = FALSE
+        )
+    }
 
     validation_status(
-        check = check_name,
+        check = "validate_upper_bound",
         passed = !failed,
-        message = if (failed) msg_fail else msg_pass
+        message = if (failed) msg_fail else msg_pass,
+        is_detail = !vec_validation
     )
 }
 
@@ -101,28 +123,51 @@ validate_vec_non_negative <- function(
         "hyp_weight",
         "trans_constraint",
         "trans_matrix"
-    )
+    ),
+    row_num = 1
 ) {
     arg_name <- rlang::arg_match(arg_name)
 
     passed <- all(x >= 0, na.rm = TRUE)
 
-    msg_pass <- glue::glue(
-        "All {{.arg {arg_name}}} values are greater than or equal to \\
-        {{.field 0}}."
-    )
+    # nolint start: object_usage_linter
+    offending_values <- x[!is.na(x) & x < 0]
+    num_offending_values <- length(offending_values)
 
-    msg_fail <- glue::glue(
-        "Some {{.arg {arg_name}}} values are less than {{.field 0}}."
-    )
+    vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x)
+    # nolint end
 
-    prefix <- dplyr::if_else(startsWith(arg_name, "hyp"), "vec_", "matrix_")
-    check_name <- paste0(prefix, "non_negative")
+    if (vec_validation) {
+        msg_pass <- cli::format_inline(
+            "All {.arg {arg_name}} values are greater than or equal to \\
+            {.field 0}.",
+            keep_whitespace = FALSE
+        )
+
+        msg_fail <- cli::format_inline(
+            "One or more {.arg {arg_name}} values are less than {.field 0}."
+        )
+    } else {
+        msg_pass <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} all values are \\
+            greater than or equal to {.field 0}.",
+            keep_whitespace = FALSE
+        )
+
+        msg_fail <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} has \\
+            {cli::no(num_offending_values)} value{?s} less than {.field {0}}: \\
+            {cli::col_red(offending_values)}.",
+            keep_whitespace = FALSE
+        )
+    }
 
     validation_status(
-        check = check_name,
+        check = "validate_non_negative",
         passed = passed,
-        message = if (passed) msg_pass else msg_fail
+        message = if (passed) msg_pass else msg_fail,
+        is_detail = !vec_validation
     )
 }
 
@@ -156,32 +201,36 @@ validate_vec_complete_sum <- function(
     )
 
     vec_validation <- startsWith(arg_name, "hyp_")
-    values_string <- vec_values_to_string(x)
+    values_string <- vec_values_to_string(x) # nolint: object_usage_linter
 
     if (vec_validation) {
-        msg_pass <- glue::glue(
-            "{{.arg {arg_name}}} is {{.emph complete}} and sums up to \\
-            {{.field {compare_to}}}."
+        msg_pass <- cli::format_inline(
+            "{.arg {arg_name}} is {.emph complete} and sums up to \\
+            {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
 
-        msg_fail <- glue::glue(
-            "{{.arg {arg_name}}} is {{.emph complete}} and does not sum up \\
-            to {{.field {compare_to}}}."
+        msg_fail <- cli::format_inline(
+            "{.arg {arg_name}} is {.emph complete} and does not sum up \\
+            to {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
     } else {
-        msg_pass <- glue::glue(
+        msg_pass <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {{.field {compare_to}}}."
+            {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
 
-        msg_fail <- glue::glue(
+        msg_fail <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {cli::col_red(vec_sum)}."
+            {cli::col_red(vec_sum)}.",
+            keep_whitespace = FALSE
         )
     }
 
     validation_status(
-        check = "vec_complete_sum",
+        check = "validate_complete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail,
         is_detail = !vec_validation
@@ -208,32 +257,36 @@ validate_vec_incomplete_sum <- function(
     passed <- isTRUE(anyNA(x)) && vec_sum < compare_to
 
     vec_validation <- startsWith(arg_name, "hyp_")
-    values_string <- vec_values_to_string(x)
+    values_string <- vec_values_to_string(x) # nolint: object_usage_linter
 
     if (vec_validation) {
-        msg_pass <- glue::glue(
-            "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is less \\
-            than {{.field {compare_to}}}."
+        msg_pass <- cli::format_inline(
+            "The sum of the {.emph incomplete} {.arg {arg_name}} is less \\
+            than {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
 
-        msg_fail <- glue::glue(
-            "The sum of the {{.emph incomplete}} {{.arg {arg_name}}} is \\
-            greater than or equal to {{.field {compare_to}}}."
+        msg_fail <- cli::format_inline(
+            "The sum of the {.emph incomplete} {.arg {arg_name}} is greater \\
+            than or equal to {.field {compare_to}}.",
+            keep_whitespace = FALSE
         )
     } else {
-        msg_pass <- glue::glue(
+        msg_pass <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {{.field {vec_sum}}}."
+            {.field {vec_sum}}.",
+            keep_whitespace = FALSE
         )
 
-        msg_fail <- glue::glue(
+        msg_fail <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {cli::col_red(vec_sum)}."
+            {cli::col_red(vec_sum)}.",
+            keep_whitespace = FALSE
         )
     }
 
     validation_status(
-        check = "vec_incomplete_sum",
+        check = "validate_incomplete_sum",
         passed = passed,
         message = if (passed) msg_pass else msg_fail,
         is_detail = !vec_validation

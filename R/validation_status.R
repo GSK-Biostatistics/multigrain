@@ -96,18 +96,6 @@ all_passed <- function(x) {
     all(x$passed)
 }
 
-#' Messages for the failed checks in a `validation_status`
-#'
-#' @param x A `validation_status` object.
-#'
-#' @return A character vector of messages, one per failed check.
-#'
-#' @noRd
-failed_messages <- function(x) {
-    x |>
-        dplyr::filter(!.data$passed) |>
-        dplyr::pull(.data$message)
-}
 
 ## Print method -------------------------------------------------------------
 
@@ -116,6 +104,9 @@ failed_messages <- function(x) {
 #' Prints one `cli` alert per row of a `validation_status`, using a success
 #' alert for passed checks and a danger alert for failed ones. Detail rows
 #' (messages starting with `"Row"`) are printed as indented bullets instead.
+#' Passing detail rows are omitted, since the headline row they belong to
+#' already reports that every row passed; detail is only useful for
+#' localising failures.
 #'
 #' @param x A `validation_status` object.
 #' @param ... Unused, included for compatibility with the `print()` generic.
@@ -127,6 +118,7 @@ failed_messages <- function(x) {
 #' @noRd
 print.validation_status <- function(x, ...) {
     status_detail_df <- x |>
+        dplyr::filter(!.data$is_detail | !.data$passed) |>
         dplyr::select("passed", "message", "is_detail")
 
     purrr::pwalk(
@@ -158,11 +150,23 @@ print.validation_status <- function(x, ...) {
 
 # Cast to `validation_status` --------------------------------------------
 
+#' Cast a tibble or a list to `validation_status`
+#'
+#' Builds a `validation_status` object from any list-like `x` with `check`,
+#' `passed`, and `message` elements. `is_detail` is optional and defaults to
+#' `FALSE` for every row when missing.
+#'
+#' @param x A list, data frame, or similar object with `check`, `passed`,
+#'   `message`, and (optionally) `is_detail` elements.
+#'
+#' @return A `validation_status` object.
+#'
+#' @noRd
 as_validation_status <- function(x) {
     validation_status(
         check = x$check,
         passed = x$passed,
         message = x$message,
-        is_detail = x$is_detail %||% FALSE
+        is_detail = x$is_detail %||% rep(FALSE, length(x$check))
     )
 }

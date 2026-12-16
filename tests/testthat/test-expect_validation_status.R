@@ -5,7 +5,7 @@ test_that("derive_check_from_quo strips the `check_` prefix", {
 
     expect_identical(
         derive_check_from_quo(call),
-        "vec_complete"
+        "validate_complete"
     )
 })
 
@@ -26,7 +26,7 @@ test_that("derive_check_from_quo leaves the name untouched", {
 # depend on any specific validator
 validate_vec_dummy <- function(passed) {
     validation_status(
-        check = "vec_dummy",
+        check = "validate_dummy",
         passed = passed,
         message = if (passed) "it passed" else "it failed"
     )
@@ -43,7 +43,7 @@ test_that("expect_validation_status accepts an explicit `check`", {
     expect_validation_status(
         validate_vec_dummy(FALSE),
         status = FALSE,
-        check = "vec_dummy"
+        check = "validate_dummy"
     )
 })
 
@@ -100,11 +100,11 @@ test_that("expect_validation_fail works", {
 test_that("expect_validation_pass & _fail forward an explicit `check`", {
     expect_validation_pass(
         validate_vec_dummy(TRUE),
-        check = "vec_dummy"
+        check = "validate_dummy"
     )
 
     expect_validation_fail(
         validate_vec_dummy(FALSE),
-        check = "vec_dummy"
+        check = "validate_dummy"
     )
 })

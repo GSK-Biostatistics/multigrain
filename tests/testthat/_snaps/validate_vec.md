@@ -40,7 +40,7 @@
     Code
       result
     Message
-      x Some `hyp_constraint` values are greater than 1.
+      x One or more `hyp_constraint` values are greater than 1.
 
 # validate_vec_upper_bound with NAs
 
@@ -62,7 +62,7 @@
     Code
       result
     Message
-      x Some `hyp_constraint` values are greater than 1.
+      x One or more `hyp_constraint` values are greater than 1.
 
 ---
 
@@ -74,6 +74,26 @@
       result
     Message
       v All `hyp_constraint` values are less than or equal to 1.
+
+# validate_vec_upper_bound with a matrix row
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_upper_bound(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
+    Code
+      result
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_upper_bound(c(0, 0.2, 0.3, 0.4, 1.0001), arg_name = "trans_matrix")
+    Code
+      result
+    Message
+        * Row 1: [0, 0.2, 0.3, 0.4, 1.0001] has 1 value greater than 1: 1.0001.
 
 # validate_vec_non_negative works
 
@@ -95,7 +115,7 @@
     Code
       result
     Message
-      x Some `hyp_constraint` values are less than 0.
+      x One or more `hyp_constraint` values are less than 0.
 
 # validate_vec_non_negative with NAs
 
@@ -107,6 +127,26 @@
       result
     Message
       v All `hyp_weight` values are greater than or equal to 0.
+
+# validate_vec_non_negative with a matrix row
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_non_negative(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
+    Code
+      result
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_non_negative(c(0, 0, -0.1, -0.5), arg_name = "trans_matrix")
+    Code
+      result
+    Message
+        * Row 1: [0, 0, -0.1, -0.5] has 2 values less than 0: -0.1 and -0.5.
 
 # validate_vec_complete_sum works
 
@@ -160,8 +200,6 @@
       validate_vec_complete_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -204,8 +242,6 @@
       validate_vec_incomplete_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
@@ -218,7 +254,7 @@
     Message
         * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
 
-# vec_sum dispatches to the correct function
+# validate_vec_sum dispatches to the correct function
 
     Code
       expr_to_print
@@ -284,7 +320,7 @@
     Message
       x The sum of the incomplete `hyp_constraint` is greater than or equal to 1.
 
-# vec_sum with matrix row
+# validate_vec_sum with matrix row
 
     Code
       expr_to_print
@@ -292,8 +328,6 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -326,8 +360,6 @@
           arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0.0001, 0.2, 0.3, 0.4, 0.1] has a sum of 1.
 
 ---
 
@@ -337,8 +369,6 @@
       validate_vec_sum(c(0, 0.2, 0.3, 0.4, 0, NA, NA), arg_name = "trans_matrix")
     Code
       result
-    Message
-        * Row 1: [0, 0.2, 0.3, 0.4, 0, NA, NA] has a sum of 0.9.
 
 ---
 
