@@ -171,61 +171,40 @@ summarise_check_results <- function(results_df, msg_pass, msg_fail) {
 #' Combine row-level and aggregated check results
 #'
 #' Shared "process" step used by the row-wise matrix validators: appends the
-#' aggregated summary row(s) to the row-level results and orders the combined
-#' table.
+#' aggregated summary row(s) to the row-level results, then orders the
+#' combined table so that each check's headline (summary) row comes before
+#' its own detail (row-level) rows, sorted by row number. With a single
+#' `check` (e.g. upper-bound, non-negative) this simply puts the one summary
+#' row first; with multiple `check`s (e.g. complete vs incomplete row sums)
+#' the rule applies within each check's group.
 #'
 #' @param results_df A data frame of row-level results with an `id` column
 #'   (the row number, as produced by `dplyr::bind_rows(.id = "id")`).
 #' @param agg_check_results_df The aggregated summary row(s), as returned by
 #'   `summarise_check_results()` or a check-specific aggregator such as
 #'   `aggregate_row_sum_results()`.
-#' @param position How to order the summary row(s) relative to the row-level
-#'   results: `"first"` puts every summary row before all row-level results
-#'   (appropriate when there is a single check); `"before_group"` puts each
-#'   check's summary row immediately before its own row-level results,
-#'   sorted by row number (appropriate when `results_df` contains more than
-#'   one `check`, e.g. complete vs incomplete row sums).
 #'
 #' @return A `validation_status` tibble containing both the row-level results
-#'   and the aggregated summary row(s), ordered per `position`.
+#'   and the aggregated summary row(s), with each check's headline row
+#'   ordered before its detail rows.
 #'
 #' @noRd
-combine_check_results <- function(
-    results_df,
-    agg_check_results_df,
-    position = c("first", "before_group")
-) {
-    position <- rlang::arg_match(position)
-
-    combined <- dplyr::bind_rows(results_df, agg_check_results_df)
-
-    if (position == "first") {
-        output <- combined |>
-            tidyr::replace_na(
-                list(id = "0")
-            ) |>
-            dplyr::mutate(
-                id = as.numeric(.data$id)
-            ) |>
-            dplyr::arrange(.data$id) |>
-            dplyr::select(-"id")
-    } else {
-        output <- combined |>
-            dplyr::group_by(.data$check) |>
-            dplyr::mutate(
-                group = min(.data$id, na.rm = TRUE)
-            ) |>
-            dplyr::ungroup() |>
-            dplyr::mutate(
-                id = dplyr::if_else(
-                    is.na(.data$id),
-                    0,
-                    as.numeric(.data$id)
-                )
-            ) |>
-            dplyr::arrange(.data$group, .data$id) |>
-            dplyr::select(-"id", -"group")
-    }
+combine_check_results <- function(results_df, agg_check_results_df) {
+    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
+        dplyr::group_by(.data$check) |>
+        dplyr::mutate(
+            group = min(.data$id, na.rm = TRUE)
+        ) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+            id = dplyr::if_else(
+                is.na(.data$id),
+                0,
+                as.numeric(.data$id)
+            )
+        ) |>
+        dplyr::arrange(.data$group, .data$id) |>
+        dplyr::select(-"id", -"group")
 
     as_validation_status(output)
 }
@@ -536,11 +515,7 @@ process_row_sum_results <- function(
         compare_to = compare_to
     )
 
-    combine_check_results(
-        results_df,
-        agg_check_results_df,
-        position = "before_group"
-    )
+    combine_check_results(results_df, agg_check_results_df)
 }
 
 validate_matrix_row_sum <- function(
