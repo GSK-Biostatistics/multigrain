@@ -134,6 +134,103 @@ validate_matrix_complete <- function(
 }
 
 
+#' Summarise row-level check results into one row per check
+#'
+#' Shared aggregation step used by the row-wise matrix validators
+#' (`validate_matrix_upper_bound()`, `validate_matrix_non_negative()`): groups
+#' row-level results by `check`, computes whether every row passed, and
+#' attaches a single pass/fail message.
+#'
+#' @param results_df A data frame with `check` (character) and `passed`
+#'   (logical) columns, one row per checked matrix row.
+#' @param msg_pass,msg_fail Pre-formatted messages to use when every row
+#'   passed / when one or more rows failed, respectively.
+#'
+#' @return A `validation_status` tibble with one row per unique `check`.
+#'
+#' @noRd
+summarise_check_results <- function(results_df, msg_pass, msg_fail) {
+    output <- results_df |>
+        dplyr::group_by(.data$check) |>
+        dplyr::summarise(
+            passed = all(.data$passed)
+        ) |>
+        dplyr::ungroup() |>
+        dplyr::mutate(
+            message = dplyr::if_else(
+                .data$passed,
+                msg_pass,
+                msg_fail
+            ),
+            is_detail = FALSE
+        )
+
+    as_validation_status(output)
+}
+
+#' Combine row-level and aggregated check results
+#'
+#' Shared "process" step used by the row-wise matrix validators: appends the
+#' aggregated summary row(s) to the row-level results and orders the combined
+#' table.
+#'
+#' @param results_df A data frame of row-level results with an `id` column
+#'   (the row number, as produced by `dplyr::bind_rows(.id = "id")`).
+#' @param agg_check_results_df The aggregated summary row(s), as returned by
+#'   `summarise_check_results()` or a check-specific aggregator such as
+#'   `aggregate_row_sum_results()`.
+#' @param position How to order the summary row(s) relative to the row-level
+#'   results: `"first"` puts every summary row before all row-level results
+#'   (appropriate when there is a single check); `"before_group"` puts each
+#'   check's summary row immediately before its own row-level results,
+#'   sorted by row number (appropriate when `results_df` contains more than
+#'   one `check`, e.g. complete vs incomplete row sums).
+#'
+#' @return A `validation_status` tibble containing both the row-level results
+#'   and the aggregated summary row(s), ordered per `position`.
+#'
+#' @noRd
+combine_check_results <- function(
+    results_df,
+    agg_check_results_df,
+    position = c("first", "before_group")
+) {
+    position <- rlang::arg_match(position)
+
+    combined <- dplyr::bind_rows(results_df, agg_check_results_df)
+
+    if (position == "first") {
+        output <- combined |>
+            tidyr::replace_na(
+                list(id = "0")
+            ) |>
+            dplyr::mutate(
+                id = as.numeric(.data$id)
+            ) |>
+            dplyr::arrange(.data$id) |>
+            dplyr::select(-"id")
+    } else {
+        output <- combined |>
+            dplyr::group_by(.data$check) |>
+            dplyr::mutate(
+                group = min(.data$id, na.rm = TRUE)
+            ) |>
+            dplyr::ungroup() |>
+            dplyr::mutate(
+                id = dplyr::if_else(
+                    is.na(.data$id),
+                    0,
+                    as.numeric(.data$id)
+                )
+            ) |>
+            dplyr::arrange(.data$group, .data$id) |>
+            dplyr::select(-"id", -"group")
+    }
+
+    as_validation_status(output)
+}
+
+
 # Matrix values are not greater than 1 -----------------------------------
 
 #' Aggregate per-vector upper-bound check results into one row per check
@@ -173,22 +270,11 @@ aggregate_upper_bound_results <- function(
         keep_whitespace = FALSE
     )
 
-    output <- results_df |>
-        dplyr::group_by(.data$check) |>
-        dplyr::summarise(
-            passed = all(.data$passed)
-        ) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-            message = dplyr::if_else(
-                .data$passed,
-                msg_pass,
-                msg_fail
-            ),
-            is_detail = FALSE
-        )
-
-    as_validation_status(output)
+    summarise_check_results(
+        results_df,
+        msg_pass = msg_pass,
+        msg_fail = msg_fail
+    )
 }
 
 
@@ -221,17 +307,7 @@ process_upper_bound_results <- function(
         upper_bound_value = upper_bound_value
     )
 
-    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
-        tidyr::replace_na(
-            list(id = "0")
-        ) |>
-        dplyr::mutate(
-            id = as.numeric(.data$id)
-        ) |>
-        dplyr::arrange(.data$id) |>
-        dplyr::select(-"id")
-
-    as_validation_status(output)
+    combine_check_results(results_df, agg_check_results_df)
 }
 
 validate_matrix_upper_bound <- function(
@@ -298,22 +374,11 @@ aggregate_non_negative_results <- function(
         "One or more {.arg {arg_name}} values are less than {.field 0}."
     )
 
-    output <- results_df |>
-        dplyr::group_by(.data$check) |>
-        dplyr::summarise(
-            passed = all(.data$passed)
-        ) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-            message = dplyr::if_else(
-                .data$passed,
-                msg_pass,
-                msg_fail
-            ),
-            is_detail = FALSE
-        )
-
-    as_validation_status(output)
+    summarise_check_results(
+        results_df,
+        msg_pass = msg_pass,
+        msg_fail = msg_fail
+    )
 }
 
 #' Combine row-level and aggregated non-negative check results
@@ -343,17 +408,7 @@ process_non_negative_results <- function(
         arg_name = arg_name
     )
 
-    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
-        tidyr::replace_na(
-            list(id = "0")
-        ) |>
-        dplyr::mutate(
-            id = as.numeric(.data$id)
-        ) |>
-        dplyr::arrange(.data$id) |>
-        dplyr::select(-"id")
-
-    as_validation_status(output)
+    combine_check_results(results_df, agg_check_results_df)
 }
 
 validate_matrix_non_negative <- function(
@@ -481,23 +536,11 @@ process_row_sum_results <- function(
         compare_to = compare_to
     )
 
-    output <- dplyr::bind_rows(results_df, agg_check_results_df) |>
-        dplyr::group_by(.data$check) |>
-        dplyr::mutate(
-            group = min(.data$id, na.rm = TRUE)
-        ) |>
-        dplyr::ungroup() |>
-        dplyr::mutate(
-            id = dplyr::if_else(
-                is.na(.data$id),
-                0,
-                as.numeric(.data$id)
-            )
-        ) |>
-        dplyr::arrange(.data$group, .data$id) |>
-        dplyr::select(-"id", -"group")
-
-    as_validation_status(output)
+    combine_check_results(
+        results_df,
+        agg_check_results_df,
+        position = "before_group"
+    )
 }
 
 validate_matrix_row_sum <- function(
