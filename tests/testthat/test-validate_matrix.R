@@ -242,7 +242,10 @@ test_that("aggregate_upper_bound_results - all rows pass validation", {
         ) |>
         purrr::list_rbind()
 
-    agg_check_results <- aggregate_upper_bound_results(check_results)
+    agg_check_results <- aggregate_upper_bound_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
 
     expect_identical(
         nrow(agg_check_results),
@@ -289,7 +292,10 @@ test_that("aggregate_upper_bound_results - some rows fail validation", {
         ) |>
         purrr::list_rbind()
 
-    agg_check_results <- aggregate_upper_bound_results(check_results)
+    agg_check_results <- aggregate_upper_bound_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
 
     expect_identical(
         nrow(agg_check_results),
@@ -460,7 +466,10 @@ test_that("aggregate_non_negative_results - all rows pass validation", {
         ) |>
         purrr::list_rbind()
 
-    agg_check_results <- aggregate_non_negative_results(check_results)
+    agg_check_results <- aggregate_non_negative_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
 
     expect_identical(
         nrow(agg_check_results),
@@ -504,7 +513,10 @@ test_that("aggregate_non_negative_results - some rows fail validation", {
         ) |>
         purrr::list_rbind()
 
-    agg_check_results <- aggregate_non_negative_results(check_results)
+    agg_check_results <- aggregate_non_negative_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
 
     expect_identical(
         nrow(agg_check_results),
@@ -786,7 +798,10 @@ test_that("aggregate_row_sum_results - all rows fail validation", {
         ) |>
         purrr::list_rbind()
 
-    agg_check_results <- aggregate_row_sum_results(check_results)
+    agg_check_results <- aggregate_row_sum_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
 
     expect_identical(
         nrow(agg_check_results),
@@ -832,7 +847,10 @@ test_that("aggregate_row_sum_results - all rows pass validation", {
         ) |>
         purrr::list_rbind()
 
-    agg_check_results <- aggregate_row_sum_results(check_results)
+    agg_check_results <- aggregate_row_sum_results(
+        check_results,
+        arg_name = "trans_constraint"
+    )
 
     expect_identical(
         nrow(agg_check_results),

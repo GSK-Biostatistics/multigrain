@@ -147,7 +147,8 @@ validate_matrix_complete <- function(
 #' @param results_df A data frame with `check` (character) and `passed`
 #'   (logical) columns, as returned by `validate_vec_upper_bound()`.
 #' @param arg_name The name of the argument being validated, used in the
-#'   summary message. One of `"trans_constraint"` or `"trans_matrix"`.
+#'   summary message. Either `"trans_constraint"` or `"trans_matrix"` (checked
+#'   by the corresponding `process_*()` wrapper).
 #' @param upper_bound_value The value values are being compared against,
 #'   used in the summary message. Defaults to `1`.
 #'
@@ -157,14 +158,9 @@ validate_matrix_complete <- function(
 #' @noRd
 aggregate_upper_bound_results <- function(
     results_df,
-    arg_name = c(
-        "trans_constraint",
-        "trans_matrix"
-    ),
+    arg_name,
     upper_bound_value = 1
 ) {
-    arg_name <- rlang::arg_match(arg_name)
-
     msg_pass <- cli::format_inline(
         "All {.arg {arg_name}} values are less than or equal to \\
         {.field {upper_bound_value}}.",
@@ -283,7 +279,8 @@ validate_matrix_upper_bound <- function(
 #' @param results_df A data frame with `check` (character) and `passed`
 #'   (logical) columns, as returned by `validate_vec_non_negative()`.
 #' @param arg_name The name of the argument being validated, used in the
-#'   summary message. One of `"trans_constraint"` or `"trans_matrix"`.
+#'   summary message. Either `"trans_constraint"` or `"trans_matrix"` (checked
+#'   by the corresponding `process_*()` wrapper).
 #'
 #' @return A `tibble` with one row per unique `check`, and `check`, `passed`,
 #'   `message`, and `is_detail` columns.
@@ -291,13 +288,8 @@ validate_matrix_upper_bound <- function(
 #' @noRd
 aggregate_non_negative_results <- function(
     results_df,
-    arg_name = c(
-        "trans_constraint",
-        "trans_matrix"
-    )
+    arg_name
 ) {
-    arg_name <- rlang::arg_match(arg_name)
-
     msg_pass <- cli::format_inline(
         "All {.arg {arg_name}} values are greater than or equal to {.field 0}."
     )
@@ -406,6 +398,9 @@ validate_matrix_non_negative <- function(
 #'   (logical), and `message` (character) columns, such as the one returned
 #'   by row-sum validation checks (e.g. containing a `"vec_complete_sum"`
 #'   check).
+#' @param arg_name The name of the argument being validated, used in the
+#'   summary message. Either `"trans_constraint"` or `"trans_matrix"` (checked
+#'   by the corresponding `process_*()` wrapper).
 #' @param compare_to The value row sums are being compared to, used in the
 #'   summary message. Defaults to `1`.
 #'
@@ -415,14 +410,9 @@ validate_matrix_non_negative <- function(
 #' @noRd
 aggregate_row_sum_results <- function(
     results_df,
-    arg_name = c(
-        "trans_constraint",
-        "trans_matrix"
-    ),
+    arg_name,
     compare_to = 1
 ) {
-    arg_name <- rlang::arg_match(arg_name)
-
     output <- results_df |>
         dplyr::group_by(.data$check) |>
         dplyr::summarise(
