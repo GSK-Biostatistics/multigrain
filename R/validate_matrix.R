@@ -330,15 +330,21 @@ process_row_sum_results <- function(
         dplyr::group_map(
             \(group_results_df, group_key) {
                 complete <- group_key$check == "validate_complete_sum"
+
                 # nolint start: object_usage_linter
-                complete_string <- if (complete) "complete" else "incomplete"
-                status_string <- if (complete) {
-                    cli::format_inline("sum up to {.field {compare_to}}")
-                } else {
+                complete_string <- dplyr::if_else(
+                    complete,
+                    "complete",
+                    "incomplete"
+                )
+
+                status_string <- dplyr::if_else(
+                    complete,
+                    cli::format_inline("sum up to {.field {compare_to}}"),
                     cli::format_inline(
                         "have a sum less than {.field {compare_to}}"
                     )
-                }
+                )
                 # nolint end
 
                 msg_pass <- cli::format_inline(
