@@ -69,8 +69,16 @@ new_graph_constraint <- function(
 #' @param names An optional character vector containing hypotheses' names. If
 #'   not provided it defaults to `"auto"` meaning the hypotheses will be
 #'   automatically named `"H1"`, `"H2"`, and so on.
-#' @param diagnose A logical value enabling detailed diagnosis. Default is
-#'   `FALSE`.
+#' @param diagnose `r lifecycle::badge("deprecated")` This argument is no
+#'   longer used; supplying it now raises an error.
+#' @param verbose An optional string controlling verbosity (`"detail"` >
+#'   `"info"` > `"silent"`). Verbosity can also be set at package level with
+#'   the `multigrain.verbosity` option (see [multigrain_verbosity()]):
+#'     * `"info"` (default): for this function it has the same effect as
+#'     `"silent"` (no information about the granular checks is printed).
+#'     * `"detail"`: will show detail information about individual checks.
+#'     * `"silent"`: no information about the granular checks is printed to the
+#'     console.
 #' @param tolerance numeric >= 0. Differences smaller than `tolerance` will not
 #'   be reported. The default value is close to `1.5e-8` -
 #'   i.e. `sqrt(.Machine$double.eps)` (the standard R definition of
@@ -99,9 +107,23 @@ graph_constraint <- function(
     trans_constraint = NULL,
     ...,
     names = "auto",
-    # diagnose = lifecycle::deprecate_stop(),
+    diagnose = lifecycle::deprecated(),
+    verbose = multigrain_verbosity(),
     tolerance = sqrt(.Machine$double.eps)
 ) {
+    if (lifecycle::is_present(diagnose)) {
+        lifecycle::deprecate_stop(
+            when = "1.1.0",
+            what = "graph_constraint(diagnose)",
+            details = 'Use `graph_constraint(verbose = "detail")` instead'
+        )
+    }
+
+    rlang::check_dots_empty()
+
+    rlang::check_string(verbose)
+    verbose <- rlang::arg_match(verbose, values = verbosity_levels)
+
     if (is.null(hyp_constraint) && is.null(trans_constraint)) {
         cli::cli_abort(
             "{.arg hyp_constraint} and {.arg trans_constraint} cannot both be \\
@@ -119,7 +141,6 @@ graph_constraint <- function(
         trans_constraint <- trans_constraint_free(num_hyp)
     }
 
-    rlang::check_dots_empty()
     check_character(names)
 
     check_numeric(hyp_constraint, allow_na = TRUE)
@@ -149,7 +170,8 @@ graph_constraint <- function(
             trans_constraint = trans_constraint,
             names = names,
             tolerance = tolerance
-        )
+        ),
+        verbose = verbose
     )
 }
 
@@ -247,6 +269,9 @@ build_hyp_names <- function(num_hyp) {
         vctrs::vec_cast(character())
 }
 
+
+# Accessor functions -----------------------------------------------------
+
 #' Get the `multigrain_graph_constraint` names
 #'
 #' @inheritParams graph_optimise graph_constraint
@@ -283,6 +308,9 @@ graph_constraint_get_tolerance <- function(graph_constraint) {
 
     attr(graph_constraint, "tolerance")
 }
+
+
+# Helpers ----------------------------------------------------------------
 
 #' Helper function to build `hyp_constraint` from `m`
 #'
@@ -368,8 +396,9 @@ summary.multigrain_graph_constraint <- function(object, ...) {
 
 #' @export
 `[[<-.multigrain_graph_constraint` <- function(x, i, ..., value) {
-    # TODO check: I think only diagnose and tolerance were being passed via `...`
-    # maybe we can simplify
+    # TODO check: I think only `verbose` and `tolerance` are passed via `...`
+    # now that `diagnose` is defunct and errors if supplied; maybe we can
+    # simplify
     dots <- rlang::list2(...)
 
     if (!"tolerance" %in% names(dots)) {
