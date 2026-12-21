@@ -83,7 +83,7 @@
       H2 NA  0 NA
       H3 NA NA  0
 
-# graph_constraint() accepts `verbose` and forwards it to validation
+# graph_constraint() accepts `verbose` & forwards it to validation
 
     Code
       graph_constraint(hyp_constraint = c(0.5, 0.5, 1.5), verbose = "detail")
