@@ -5,6 +5,12 @@
 ## Changes
 
 * Renamed the `multigrain_verbosity`option to `multigrain.verbosity`. The retrieval function (`multigrain_verbosity()`) remains unchanged.
+* The `diagnose` argument of `graph_constraint()` is deprecated and no longer
+  has any effect; supplying it now raises an error.
+* `graph_constraint()` gains a `verbose` argument, forwarded to its internal
+  validation, controlling how much detail is printed about individual
+  constraint checks (`"info"`, `"detail"`, or `"silent"`); see
+  `multigrain_verbosity()`.
 
 ## Minor improvements and bug fixes
 
