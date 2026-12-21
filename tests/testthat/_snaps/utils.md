@@ -11,8 +11,8 @@
       v `trans_matrix` has 3 rows and 3 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
 
 # trans_matrix must be square
@@ -28,8 +28,8 @@
       x `trans_matrix` must have 2 rows and 2 columns. It has 2 rows and 3 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
         * Row 1: [0, 0, 0] has a sum of 0.
         * Row 2: [0, 0, 0] has a sum of 0.
@@ -47,8 +47,8 @@
       x `trans_matrix` must have 3 rows and 3 columns. It has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
 
 # diagonal entries of trans_matrix must be zero
@@ -64,8 +64,8 @@
       v `trans_matrix` has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
       x One or more values on the `trans_matrix` diagonal are not 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
         * Row 2: [0.9, 0] has a sum of 0.9.
 
@@ -82,8 +82,8 @@
       v `trans_matrix` has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
 
 # trans_matrix elements must lie in [0, 1]
@@ -99,9 +99,9 @@
       v `trans_matrix` has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      x One or more `trans_matrix` values are greater than 1.
+      x One or more `trans_matrix` rows have values greater than 1.
         * Row 1: [0, 1.1] has 1 value greater than 1: 1.1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
         * Row 1: [0, 1.1] has a sum of 1.1.
         * Row 2: [0.9, 0] has a sum of 0.9.
@@ -119,8 +119,8 @@
       v `trans_matrix` has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       v All complete `trans_matrix` rows sum up to 1.
 
 # row sums must be 1 when sum_to_one_constraint = TRUE
@@ -137,8 +137,8 @@
       v `trans_matrix` has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
         * Row 2: [0.8, 0] has a sum of 0.8.
 
@@ -156,8 +156,8 @@
       v `trans_matrix` has 2 rows and 2 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
 
 # works for a valid fixed-sequence style graph
 
@@ -173,8 +173,8 @@
       v `trans_matrix` has 3 rows and 3 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
 
 ---
 
@@ -190,8 +190,8 @@
       v `trans_matrix` has 3 rows and 3 columns.
       v No `trans_matrix` rows contain missing values.
       v All values on the `trans_matrix` diagonal are 0.
-      v All `trans_matrix` values are less than or equal to 1.
-      v All `trans_matrix` values are greater than or equal to 0.
+      v All `trans_matrix` rows have values less than or equal to 1.
+      v All `trans_matrix` rows have values greater than or equal to 0.
       x One or more complete `trans_matrix` rows do not sum up to 1.
         * Row 3: [0, 0, 0] has a sum of 0.
 
@@ -221,3 +221,4 @@
       x Problematic argument:
       * ..1 = 1L
       i Did you forget to name an argument?
+
