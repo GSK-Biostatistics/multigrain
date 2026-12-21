@@ -5,10 +5,6 @@ vec_values_to_string <- function(x) {
         paste(collapse = ", ")
 
     paste0("[", values_string, "]")
-
-    # TODO could we use  `vec-trunc` here
-    # TODO nms <- cli_vec(names(mtcars), list("vec-trunc" = 5))
-    # TODO cli_text("Column names: {nms}.")
 }
 
 #' Summarise row-level check results into one row per check
