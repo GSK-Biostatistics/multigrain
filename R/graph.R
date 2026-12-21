@@ -115,10 +115,7 @@ graph_get_m <- function(graph) {
 #'
 #' @param graph A `multigrain_graph` object.
 #'
-#' @returns A `tibble` with 3 columns:
-#'     * `check`: the name of the check (string);
-#'     * `passed`: boolean indicating whether the check passed or failed;
-#'     * `message`: message to print (string).
+#' @returns A `validation_status` object.
 #'
 #' @noRd
 graph_get_validation_status <- function(graph) {
@@ -138,6 +135,19 @@ graph_get_tolerance <- function(graph) {
     check_multigrain_graph(graph)
 
     attr(graph, "tolerance")
+}
+
+#' Query the `multigrain_graph` "valid" property
+#'
+#' @param graph A `multigrain_graph` object.
+#'
+#' @returns `TRUE` or `FALSE`
+#'
+#' @noRd
+is_valid_multigrain_graph <- function(graph) {
+    check_multigrain_graph(graph)
+
+    isTRUE(attr(graph, "valid"))
 }
 
 # Print method -----------------------------------------------------------
