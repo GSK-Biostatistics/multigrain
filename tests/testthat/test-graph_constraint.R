@@ -409,19 +409,6 @@ test_that("graph_constraint: users can update hyp_constraint with validation", {
         gc["hyp_constraint"] <- c(1 + 10e-13, 0, 0, 0)
     )
 
-    # diagnose works
-    expect_snapshot(error = TRUE, {
-        # fmt: skip
-        gc["hyp_constraint", tolerance = 0, diagnose = TRUE] <-
-            c(1 + 10e-12, 0, 0, 0)
-    })
-
-    expect_snapshot(
-        # fmt: skip
-        gc["hyp_constraint", tolerance = 10e-12, diagnose = TRUE] <-
-            c(1 + 10e-13, 0, 0, 0)
-    )
-
     expect_equal(
         gc$hyp_constraint,
         c(1 + 10e-13, 0, 0, 0),
@@ -483,18 +470,7 @@ test_that("graph_constraint: users can update trans_constraint", {
         gc[["trans_constraint", tolerance = 10e-12]] <- tolerance_tc
     )
 
-    # diagnosis works
-    expect_snapshot(error = TRUE, {
-        gc[["trans_constraint", tolerance = 0, diagnose = TRUE]] <- tolerance_tc
-    })
-
-    expect_snapshot(
-        gc[[
-            "trans_constraint",
-            tolerance = 10e-12,
-            diagnose = TRUE
-        ]] <- tolerance_tc
-    )
+    # TODO add unit tests for diagnose deprecation
 
     expect_equal(
         gc$trans_constraint,
