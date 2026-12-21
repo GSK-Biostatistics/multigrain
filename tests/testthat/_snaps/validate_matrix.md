@@ -122,7 +122,7 @@
     Code
       result
     Message
-      v All `trans_constraint` values are less than or equal to 1.
+      v All `trans_constraint` rows have values less than or equal to 1.
 
 ---
 
@@ -134,7 +134,7 @@
     Code
       result
     Message
-      x One or more `trans_constraint` values are greater than 1.
+      x One or more `trans_constraint` rows have values greater than 1.
         * Row 1: [0, 0, 1.1] has 1 value greater than 1: 1.1.
 
 # validate_matrix_upper_bound passes with NAs
@@ -147,7 +147,7 @@
     Code
       result
     Message
-      v All `trans_constraint` values are less than or equal to 1.
+      v All `trans_constraint` rows have values less than or equal to 1.
 
 # validate_matrix_upper_bound with tolerance
 
@@ -158,7 +158,7 @@
     Code
       result
     Message
-      x One or more `trans_constraint` values are greater than 1.
+      x One or more `trans_constraint` rows have values greater than 1.
         * Row 1: [0, 0, 1.0001] has 1 value greater than 1: 1.0001.
 
 ---
@@ -170,7 +170,7 @@
     Code
       result
     Message
-      v All `trans_constraint` values are less than or equal to 1.
+      v All `trans_constraint` rows have values less than or equal to 1.
 
 # process_upper_bound_results - all rows pass validation
 
@@ -180,7 +180,7 @@
       # A tibble: 6 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound TRUE   All `trans_constraint` values are less ~ FALSE    
+      1 validate_upper_bound TRUE   All `trans_constraint` rows have values~ FALSE    
       2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE     
       3 validate_upper_bound TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all values~ TRUE     
       4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE     
@@ -192,7 +192,7 @@
     Code
       print(processed_check_results)
     Message
-      v All `trans_constraint` values are less than or equal to 1.
+      v All `trans_constraint` rows have values less than or equal to 1.
 
 # process_upper_bound_results - some rows pass and some fail
 
@@ -202,7 +202,7 @@
       # A tibble: 6 x 4
         check                passed message                                  is_detail
         <chr>                <lgl>  <chr>                                    <lgl>    
-      1 validate_upper_bound FALSE  One or more `trans_constraint` values a~ FALSE    
+      1 validate_upper_bound FALSE  One or more `trans_constraint` rows hav~ FALSE    
       2 validate_upper_bound TRUE   Row 1: [0, 0, 0.8, NA, NA] all values a~ TRUE     
       3 validate_upper_bound FALSE  Row 2: [0, 0, 0.4, 1.2, 0.5] has 1 valu~ TRUE     
       4 validate_upper_bound TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values a~ TRUE     
@@ -214,7 +214,7 @@
     Code
       print(processed_check_results)
     Message
-      x One or more `trans_constraint` values are greater than 1.
+      x One or more `trans_constraint` rows have values greater than 1.
         * Row 2: [0, 0, 0.4, 1.2, 0.5] has 1 value greater than 1: 1.2.
 
 # validate_matrix_non_negative works
@@ -227,7 +227,7 @@
     Code
       result
     Message
-      v All `trans_constraint` values are greater than or equal to 0.
+      v All `trans_constraint` rows have values greater than or equal to 0.
 
 ---
 
@@ -239,7 +239,7 @@
     Code
       result
     Message
-      x One or more `trans_constraint` values are less than 0.
+      x One or more `trans_constraint` rows have negative values.
         * Row 1: [0, -0.1, 1] has 1 value less than 0: -0.1.
 
 # validate_matrix_non_negative passes with NAs
@@ -252,7 +252,7 @@
     Code
       result
     Message
-      v All `trans_constraint` values are greater than or equal to 0.
+      v All `trans_constraint` rows have values greater than or equal to 0.
 
 # process_non_negative_results - all rows pass validation
 
@@ -262,7 +262,7 @@
       # A tibble: 6 x 4
         check                 passed message                                 is_detail
         <chr>                 <lgl>  <chr>                                   <lgl>    
-      1 validate_non_negative TRUE   All `trans_constraint` values are grea~ FALSE    
+      1 validate_non_negative TRUE   All `trans_constraint` rows have value~ FALSE    
       2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
       3 validate_non_negative TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all value~ TRUE     
       4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
@@ -274,7 +274,7 @@
     Code
       print(processed_check_results)
     Message
-      v All `trans_constraint` values are greater than or equal to 0.
+      v All `trans_constraint` rows have values greater than or equal to 0.
 
 # process_non_negative_results - some rows fail validation
 
@@ -284,7 +284,7 @@
       # A tibble: 6 x 4
         check                 passed message                                 is_detail
         <chr>                 <lgl>  <chr>                                   <lgl>    
-      1 validate_non_negative FALSE  One or more `trans_constraint` values ~ FALSE    
+      1 validate_non_negative FALSE  One or more `trans_constraint` rows ha~ FALSE    
       2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
       3 validate_non_negative FALSE  Row 2: [0, 0, 0.4, -0.2, 0.5] has 1 va~ TRUE     
       4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
@@ -296,7 +296,7 @@
     Code
       print(processed_check_results)
     Message
-      x One or more `trans_constraint` values are less than 0.
+      x One or more `trans_constraint` rows have negative values.
         * Row 2: [0, 0, 0.4, -0.2, 0.5] has 1 value less than 0: -0.2.
 
 # validate_matrix_row_sum works with complete rows
@@ -485,4 +485,42 @@
       v All incomplete `trans_constraint` rows have a sum less than 1.
       x One or more complete `trans_constraint` rows do not sum up to 1.
         * Row 2: [0, 0, 0.4, 0.2, 0.5] has a sum of 1.1.
+
+# validate_matrix_na_num with a mix of complete & incomplete rows
+
+    Code
+      expr_to_print
+    Output
+      validate_matrix_na_num(mg)
+    Code
+      result
+    Message
+      x One or more `trans_constraint` rows have an invalid number of optimisable values.
+        * Row 3: [0.9, 0.1, 0, NA] contains a single `NA`.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_matrix_na_num(mg)
+    Code
+      result
+    Message
+      v All `trans_constraint` rows have a valid number of optimisable values.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_matrix_na_num(mg)
+    Code
+      result
+    Message
+      x One or more `trans_constraint` rows have an invalid number of optimisable values.
+        * Row 1: [0, 0, 1, NA] contains a single `NA`.
+        * Row 2: [0.1, 0, 0.2, NA] contains a single `NA`.
+        * Row 3: [0.9, 0, 0, NA] contains a single `NA`.
+        * Row 4: [0, NA, 0.5, 0] contains a single `NA`.
 

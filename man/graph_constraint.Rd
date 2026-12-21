@@ -9,7 +9,8 @@ graph_constraint(
   trans_constraint = NULL,
   ...,
   names = "auto",
-  diagnose = FALSE,
+  diagnose = lifecycle::deprecated(),
+  verbose = multigrain_verbosity(),
   tolerance = sqrt(.Machine$double.eps)
 )
 }
@@ -29,8 +30,20 @@ which remain set to 0.}
 not provided it defaults to \code{"auto"} meaning the hypotheses will be
 automatically named \code{"H1"}, \code{"H2"}, and so on.}
 
-\item{diagnose}{A logical value enabling detailed diagnosis. Default is
-\code{FALSE}.}
+\item{diagnose}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} This argument is no
+longer used and will be removed in a future release. Use
+\code{verbose = "detail"} instead.}
+
+\item{verbose}{An optional string controlling verbosity (\code{"detail"} >
+\code{"info"} > \code{"silent"}). Verbosity can also be set at package level with
+the \code{multigrain.verbosity} option (see \code{\link[=multigrain_verbosity]{multigrain_verbosity()}}):
+\itemize{
+\item \code{"info"} (default): for this function it has the same effect as
+\code{"silent"} (no information about the granular checks is printed).
+\item \code{"detail"}: will show detail information about individual checks.
+\item \code{"silent"}: no information about the granular checks is printed to the
+console.
+}}
 
 \item{tolerance}{numeric >= 0. Differences smaller than \code{tolerance} will not
 be reported. The default value is close to \code{1.5e-8} -

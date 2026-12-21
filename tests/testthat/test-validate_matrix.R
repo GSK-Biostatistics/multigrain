@@ -279,7 +279,7 @@ test_that("process_upper_bound_results - respects arg_name in message", {
 
     expect_identical(
         processed_check_results$message[1],
-        "One or more `trans_matrix` values are greater than 1."
+        "One or more `trans_matrix` rows have values greater than 1."
     )
 })
 
@@ -499,7 +499,7 @@ test_that("process_non_negative_results - respects arg_name in message", {
 
     expect_identical(
         processed_check_results$message[1],
-        "One or more `trans_matrix` values are less than 0."
+        "One or more `trans_matrix` rows have negative values."
     )
 })
 
@@ -814,5 +814,56 @@ test_that("process_row_sum_results - some rows pass and some fail validation", {
 
     expect_snapshot(
         print(processed_check_results)
+    )
+})
+
+
+test_that("validate_matrix_na_num with a mix of complete & incomplete rows", {
+    # some rows fail and some pass validation
+    mg <- matrix(
+        c(
+            0, 0.0001,   1,  0, # complete row - passes
+            NA,     0,  NA, NA, # complete row - passes (3 NAs)
+            0.9,  0.1,   0, NA, # incomplete row - fails (1 NA)
+            NA,    NA, 0.5,  0  # incomplete row - passes (2 NAs)
+        ),
+        nrow = 4,
+        byrow = TRUE
+    )
+
+    expect_validation_fail(
+        validate_matrix_na_num(mg)
+    )
+
+    # all rows pass validation
+    mg <- matrix(
+        c(
+            0, 0.0001,   1,  0, # complete row - passes
+            NA,     0,  NA, NA, # complete row - passes (3 NAs)
+            0.9,  0.1,   0,  0, # complete row - passes
+            NA,    NA, 0.5,  0  # incomplete row - passes (2 NAs)
+        ),
+        nrow = 4,
+        byrow = TRUE
+    )
+
+    expect_validation_pass(
+        validate_matrix_na_num(mg)
+    )
+
+    # all rows fail validation
+    mg <- matrix(
+        c(
+            0,   0,   1, NA,
+            0.1, 0, 0.2, NA,
+            0.9, 0,   0, NA,
+            0,  NA, 0.5,  0
+        ),
+        nrow = 4,
+        byrow = TRUE
+    )
+
+    expect_validation_fail(
+        validate_matrix_na_num(mg)
     )
 })

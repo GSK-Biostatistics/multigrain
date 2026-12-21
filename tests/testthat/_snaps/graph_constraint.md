@@ -63,6 +63,47 @@
       * ..1 = c("a", "b", "c", "d")
       i Did you forget to name an argument?
 
+# graph_constraint() warns when `diagnose` is supplied
+
+    Code
+      graph_constraint(c(NA, 0.4, NA), diagnose = TRUE)
+    Condition
+      Warning:
+      The `diagnose` argument of `graph_constraint()` is deprecated as of multigrain 1.1.0.
+      i Use `graph_constraint(verbose = "detail")` instead
+    Output
+      <multigrain_graph_constraint>
+      Constraints on hypothesis weights:
+       H1  H2  H3 
+       NA 0.4  NA 
+      
+      Constraints on transition matrix:
+         H1 H2 H3
+      H1  0 NA NA
+      H2 NA  0 NA
+      H3 NA NA  0
+
+# graph_constraint() accepts `verbose` & forwards it to validation
+
+    Code
+      graph_constraint(hyp_constraint = c(0.5, 0.5, 1.5), verbose = "detail")
+    Message
+      v `hyp_constraint` is defined for optimising 0 weights.
+      v All `hyp_constraint` values are greater than or equal to 0.
+      x One or more `hyp_constraint` values are greater than 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
+      v `trans_constraint` is a square matrix.
+      v All values on the `trans_constraint` diagonal are 0.
+      v `trans_constraint` has 3 rows and 3 columns.
+      v All `trans_constraint` rows have values less than or equal to 1.
+      v All `trans_constraint` rows have values greater than or equal to 0.
+      v All incomplete `trans_constraint` rows have a sum less than 1.
+      v All `trans_constraint` rows have a valid number of optimisable values.
+      v There are hypothesis or transition weights to optimise.
+    Condition
+      Error in `graph_constraint()`:
+      ! The supplied `hyp_constraint` and `trans_constraint` do not build a valid graph constraint.
+
 # graph_constraint: users can update hyp_constraint with validation
 
     Code
@@ -75,73 +116,23 @@
 
     Code
       gc[["hyp_constraint"]] <- c(1, NA, 0, 0)
+    Message
+      x `hyp_constraint` cannot have a single optimisable (i.e. `NA`) value.
+      x The sum of the incomplete `hyp_constraint` is greater than or equal to 1.
     Condition
       Error in `graph_constraint()`:
-      ! An incomplete hypothesis weight constraint vector cannot have a single optimisable (i.e. `NA`) value.
-      i For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`.
+      ! The supplied `hyp_constraint` and `trans_constraint` do not build a valid graph constraint.
 
 ---
 
     Code
       gc["hyp_constraint", tolerance = 0] <- c(1 + 1e-11, 0, 0, 0)
+    Message
+      x One or more `hyp_constraint` values are greater than 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
     Condition
       Error in `graph_constraint()`:
-      ! Values in the hypothesis weight constraint vector cannot be greater than 1.
-      i For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`.
-
----
-
-    Code
-      gc["hyp_constraint", tolerance = 0, diagnose = TRUE] <- c(1 + 1e-11, 0, 0, 0)
-    Message
-      
-      -- Hypothesis weight constraint diagnosis: 
-      x Some hypothesis weight constraint values are greater than 1.
-      v All hypothesis weights constraint values are greater than or equal to 0.
-      i The hypothesis weights constraint vector is complete and no weights will be optimised.
-      x The sum of the complete hypothesis weights constraint vector is 1.00000000001. It should be 1.
-      
-      -- Transition matrix constraint diagnosis: 
-      v All values on the transition matrix diagonal are 0.
-      v The transition matrix is square.
-      v All transition matrix values are less than or equal to 1.
-      v All transition matrix values are greater than or equal to 0.
-      v All transition matrix rows are either complete or have at least 2 values to optimise.
-      v No incomplete transition matrix rows have a sum greater than 1.
-      v No incomplete transition matrix rows have a sum equal to 1.
-      
-      -- Hypothesis weight and transition matrix constraints consistency: 
-      v The hypothesis weights vector has 4 elements.
-      v The transition matrix has 4 columns and 4 rows.
-    Condition
-      Error in `graph_constraint()`:
-      ! Values in the hypothesis weight constraint vector cannot be greater than 1.
-
----
-
-    Code
-      gc["hyp_constraint", tolerance = 1e-11, diagnose = TRUE] <- c(1 + 1e-12, 0, 0,
-      0)
-    Message
-      
-      -- Hypothesis weight constraint diagnosis: 
-      v All hypothesis weights constraint values are less than or equal to 1.
-      v All hypothesis weights constraint values are greater than or equal to 0.
-      i The hypothesis weights constraint vector is complete and no weights will be optimised.
-      v The sum of the complete hypothesis weight constraint vector is 1.
-      
-      -- Transition matrix constraint diagnosis: 
-      v All values on the transition matrix diagonal are 0.
-      v The transition matrix is square.
-      v All transition matrix values are less than or equal to 1.
-      v All transition matrix values are greater than or equal to 0.
-      v All transition matrix rows are either complete or have at least 2 values to optimise.
-      v No incomplete transition matrix rows have a sum greater than 1.
-      v No incomplete transition matrix rows have a sum equal to 1.
-      
-      -- Hypothesis weight and transition matrix constraints consistency: 
-      v The hypothesis weights vector has 4 elements.
-      v The transition matrix has 4 columns and 4 rows.
+      ! The supplied `hyp_constraint` and `trans_constraint` do not build a valid graph constraint.
 
 # graph_constraint: users can update trans_constraint
 
@@ -160,73 +151,19 @@
 
     Code
       gc[["trans_constraint", tolerance = 0]] <- tolerance_tc
+    Message
+      x One or more `trans_constraint` rows have values greater than 1.
+        * Row 1: [0, 0, 0, 1.00...] has 1 value greater than 1: 1.000000000001.
+      x One or more complete `trans_constraint` rows do not sum up to 1.
+        * Row 1: [0, 0, 0, 1.00...] has a sum of 1.000000000001.
     Condition
       Error in `graph_constraint()`:
-      ! Some transition matrix values are greater than 1.
-      i For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`.
+      ! The supplied `hyp_constraint` and `trans_constraint` do not build a valid graph constraint.
 
 ---
 
     Code
       gc[["trans_constraint", tolerance = 1e-11]] <- tolerance_tc
-
----
-
-    Code
-      gc[["trans_constraint", tolerance = 0, diagnose = TRUE]] <- tolerance_tc
-    Message
-      
-      -- Hypothesis weight constraint diagnosis: 
-      v All hypothesis weights constraint values are less than or equal to 1.
-      v All hypothesis weights constraint values are greater than or equal to 0.
-      v The hypothesis weights constraint vector is correctly defined for optimising 2 weights.
-      v The sum of the incomplete hypothesis weights constraint vector is less than 1.
-      
-      -- Transition matrix constraint diagnosis: 
-      v All values on the transition matrix diagonal are 0.
-      v The transition matrix is square.
-      x Some transition matrix values are greater than 1.
-        * Row 1: [0, 0, 0, 1.00...] contains at least one value greater than 1:
-        1.000000000001.
-      v All transition matrix values are greater than or equal to 0.
-      v All transition matrix rows are either complete or have at least 2 values to optimise.
-      x At least one complete transition matrix row does not sum up to 1.
-        * Row 1: [0, 0, 0, 1.00...] has a sum of 1.000000000001.
-      v No incomplete transition matrix rows have a sum greater than 1.
-      v No incomplete transition matrix rows have a sum equal to 1.
-      
-      -- Hypothesis weight and transition matrix constraints consistency: 
-      v The hypothesis weights vector has 4 elements.
-      v The transition matrix has 4 columns and 4 rows.
-    Condition
-      Error in `graph_constraint()`:
-      ! Some transition matrix values are greater than 1.
-
----
-
-    Code
-      gc[["trans_constraint", tolerance = 1e-11, diagnose = TRUE]] <- tolerance_tc
-    Message
-      
-      -- Hypothesis weight constraint diagnosis: 
-      v All hypothesis weights constraint values are less than or equal to 1.
-      v All hypothesis weights constraint values are greater than or equal to 0.
-      v The hypothesis weights constraint vector is correctly defined for optimising 2 weights.
-      v The sum of the incomplete hypothesis weights constraint vector is less than 1.
-      
-      -- Transition matrix constraint diagnosis: 
-      v All values on the transition matrix diagonal are 0.
-      v The transition matrix is square.
-      v All transition matrix values are less than or equal to 1.
-      v All transition matrix values are greater than or equal to 0.
-      v All transition matrix rows are either complete or have at least 2 values to optimise.
-      v All complete transition matrix rows sum up to 1.
-      v No incomplete transition matrix rows have a sum greater than 1.
-      v No incomplete transition matrix rows have a sum equal to 1.
-      
-      -- Hypothesis weight and transition matrix constraints consistency: 
-      v The hypothesis weights vector has 4 elements.
-      v The transition matrix has 4 columns and 4 rows.
 
 # graph_constraint print and summary methods
 
@@ -267,17 +204,21 @@
 
     Code
       gc[["hyp_constraint", tolerance = 1e-05]] <- c(1 + 0.001, 0, 0, 0)
+    Message
+      x One or more `hyp_constraint` values are greater than 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
     Condition
       Error in `graph_constraint()`:
-      ! Values in the hypothesis weight constraint vector cannot be greater than 1.
-      i For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`.
+      ! The supplied `hyp_constraint` and `trans_constraint` do not build a valid graph constraint.
 
 ---
 
     Code
       gc[["hyp_constraint", tolerance = 0]] <- c(1, 0, 0, 0)
+    Message
+      x One or more complete `trans_constraint` rows do not sum up to 1.
+        * Row 2: [0.7, 0, 0.30..., 0] has a sum of 1.0000000000001.
     Condition
       Error in `graph_constraint()`:
-      ! The sum of transition matrix constraint rows cannot be greater than 1.
-      i For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`.
+      ! The supplied `hyp_constraint` and `trans_constraint` do not build a valid graph constraint.
 
