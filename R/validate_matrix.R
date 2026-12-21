@@ -405,3 +405,48 @@ validate_matrix_row_sum <- function(
         arg_name = arg_name
     )
 }
+
+validate_matrix_na_num <- function(
+    x,
+    arg_name = "trans_constraint"
+) {
+    matrix_rows <- pull_rows(x)
+
+    check_results_df <- purrr::imap(
+        matrix_rows,
+        \(x, idx) {
+            validate_vec_na_num(
+                x,
+                arg_name = arg_name,
+                row_num = idx
+            )
+        }
+    ) |>
+        dplyr::bind_rows(.id = "id")
+
+    process_na_num_results(check_results_df)
+}
+
+
+process_na_num_results <- function(
+    results_df,
+    arg_name = "trans_constraint"
+) {
+    msg_pass <- cli::format_inline(
+        "All {.arg {arg_name}} rows have a valid number of optimisable values."
+    )
+
+    msg_fail <- cli::format_inline(
+        "One or more {.arg {arg_name}} rows have an invalid number of \\
+        optimisable values.",
+        keep_whitespace = FALSE
+    )
+
+    agg_check_results_df <- summarise_check_results(
+        results_df,
+        msg_pass = msg_pass,
+        msg_fail = msg_fail
+    )
+
+    combine_check_results(results_df, agg_check_results_df)
+}

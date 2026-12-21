@@ -486,3 +486,41 @@
       x One or more complete `trans_constraint` rows do not sum up to 1.
         * Row 2: [0, 0, 0.4, 0.2, 0.5] has a sum of 1.1.
 
+# validate_matrix_na_num with a mix of complete & incomplete rows
+
+    Code
+      expr_to_print
+    Output
+      validate_matrix_na_num(mg)
+    Code
+      result
+    Message
+      x One or more `trans_constraint` rows have an invalid number of optimisable values.
+        * Row 3: [0.9, 0.1, 0, NA] contains a single `NA`.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_matrix_na_num(mg)
+    Code
+      result
+    Message
+      v All `trans_constraint` rows have a valid number of optimisable values.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_matrix_na_num(mg)
+    Code
+      result
+    Message
+      x One or more `trans_constraint` rows have an invalid number of optimisable values.
+        * Row 1: [0, 0, 1, NA] contains a single `NA`.
+        * Row 2: [0.1, 0, 0.2, NA] contains a single `NA`.
+        * Row 3: [0.9, 0, 0, NA] contains a single `NA`.
+        * Row 4: [0, NA, 0.5, 0] contains a single `NA`.
+
