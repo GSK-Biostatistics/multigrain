@@ -372,6 +372,7 @@ validate_vec_na_num <- function(
     validation_status(
         check = "validate_na_num",
         passed = !failed,
-        message = if (failed) msg_fail else msg_pass
+        message = if (failed) msg_fail else msg_pass,
+        is_detail = !vec_validation
     )
 }

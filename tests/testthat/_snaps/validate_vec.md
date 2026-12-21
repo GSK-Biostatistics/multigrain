@@ -422,8 +422,6 @@
       validate_vec_na_num(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_constraint")
     Code
       result
-    Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0.1] contains no `NA`s.
 
 ---
 
@@ -433,8 +431,6 @@
       validate_vec_na_num(c(0, 0.2, 0.3, 0.4, 0.1, NA, NA), arg_name = "trans_constraint")
     Code
       result
-    Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA, NA] contains 2 `NA`s.
 
 ---
 
@@ -445,5 +441,5 @@
     Code
       result
     Message
-      x Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA] contains a single `NA`.
+        * Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA] contains a single `NA`.
 
