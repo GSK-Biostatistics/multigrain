@@ -12,7 +12,6 @@ graph_constraint(
   trans_constraint = NULL,
   ...,
   names = "auto",
-  diagnose = FALSE,
   tolerance = sqrt(.Machine$double.eps)
 )
 ```
@@ -42,10 +41,6 @@ graph_constraint(
   provided it defaults to `"auto"` meaning the hypotheses will be
   automatically named `"H1"`, `"H2"`, and so on.
 
-- diagnose:
-
-  A logical value enabling detailed diagnosis. Default is `FALSE`.
-
 - tolerance:
 
   numeric \>= 0. Differences smaller than `tolerance` will not be
@@ -53,6 +48,10 @@ graph_constraint(
   `sqrt(.Machine$double.eps)` (the standard R definition of "practically
   equal", as used by
   [`base::all.equal()`](https://rdrr.io/r/base/all.equal.html)).
+
+- diagnose:
+
+  A logical value enabling detailed diagnosis. Default is `FALSE`.
 
 ## Value
 

@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multigrain</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9011</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -283,11 +283,13 @@
 <span>    byrow <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; ✖ One or more incomplete `trans_constraint` rows do not have a sum less than 1.</span></span>
+<span><span class="co">#&gt;   • Row 1: [0, 0.8, 0.2, NA, 0] has a sum of 1.</span></span>
+<span><span class="co">#&gt; ✖ One or more `trans_constraint` rows have an invalid number of optimisable values.</span></span>
+<span><span class="co">#&gt;   • Row 1: [0, 0.8, 0.2, NA, 0] contains a single `NA`.</span></span>
 <span><span class="co">#&gt; Error in `graph_constraint()`:</span></span>
-<span><span class="co">#&gt; ! At least one incomplete transition matrix row has a single optimisable</span></span>
-<span><span class="co">#&gt;   (i.e. `NA`) value.</span></span>
-<span><span class="co">#&gt; ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose =</span></span>
-<span><span class="co">#&gt;   TRUE`.</span></span></code></pre></div>
+<span><span class="co">#&gt; ! The supplied `hyp_constraint` and `trans_constraint` do not build a</span></span>
+<span><span class="co">#&gt;   valid graph constraint.</span></span></code></pre></div>
 </div>
 <p>If a detailed diagnosis is desired (especially if we suspect there might be multiple failing checks), we can call <code><a href="../reference/graph_constraint.html">graph_constraint()</a></code> with <code>diagnose = TRUE</code> (the default value for <code>diagnose</code> being <code>FALSE</code>). In this case, we are informed our transition matrix constraint would actually fail 2 of the checks:</p>
 <ul>
@@ -311,31 +313,10 @@
 <span>  <span class="op">)</span>,</span>
 <span>    diagnose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── Hypothesis weight constraint diagnosis:</span></span>
-<span><span class="co">#&gt; ✔ All hypothesis weights constraint values are less than or equal to 1.</span></span>
-<span><span class="co">#&gt; ✔ All hypothesis weights constraint values are greater than or equal to 0.</span></span>
-<span><span class="co">#&gt; ✔ The sum of the incomplete hypothesis weights constraint vector is less than 1.</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── Transition matrix constraint diagnosis:</span></span>
-<span><span class="co">#&gt; ✔ All values on the transition matrix diagonal are 0.</span></span>
-<span><span class="co">#&gt; ✔ The transition matrix is square.</span></span>
-<span><span class="co">#&gt; ✔ All transition matrix values are less than or equal to 1.</span></span>
-<span><span class="co">#&gt; ✔ All transition matrix values are greater than or equal to 0.</span></span>
-<span><span class="co">#&gt; ✖ At least one incomplete transition matrix row has a single optimisable (i.e. `NA`) value.</span></span>
-<span><span class="co">#&gt;   • Row 1: [0, 0.8, 0.2, NA, 0] the optimisable value is effectively equal to</span></span>
-<span><span class="co">#&gt;   0.</span></span>
-<span><span class="co">#&gt; ✔ All complete transition matrix rows sum up to 1.</span></span>
-<span><span class="co">#&gt; ✔ No incomplete transition matrix rows have a sum greater than 1.</span></span>
-<span><span class="co">#&gt; ✖ At least one incomplete transition matrix row has a sum equal to 1.</span></span>
-<span><span class="co">#&gt;   • Row 1: [0, 0.8, 0.2, NA, 0] has a sum of 1.</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── Hypothesis weight and transition matrix constraints consistency:</span></span>
-<span><span class="co">#&gt; ✔ The hypothesis weights vector has 5 elements.</span></span>
-<span><span class="co">#&gt; ✔ The transition matrix has 5 columns and 5 rows.</span></span>
 <span><span class="co">#&gt; Error in `graph_constraint()`:</span></span>
-<span><span class="co">#&gt; ! At least one incomplete transition matrix row has a single optimisable</span></span>
-<span><span class="co">#&gt;   (i.e. `NA`) value.</span></span></code></pre></div>
+<span><span class="co">#&gt; ! `...` must be empty.</span></span>
+<span><span class="co">#&gt; ✖ Problematic argument:</span></span>
+<span><span class="co">#&gt; • diagnose = TRUE</span></span></code></pre></div>
 </div>
 <p>Running <code>graph_constraint(..., diagnose = TRUE)</code> surfaces all the checks being ran when creating a <em>graph constraint</em> object:</p>
 <ul>
@@ -407,11 +388,10 @@
 <span>    hyp_constraint <span class="op">=</span> <span class="va">hyp_weight_tol</span>,</span>
 <span>    tolerance <span class="op">=</span> <span class="fl">0</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; ✖ `hyp_constraint` is complete and does not sum up to 1.</span></span>
 <span><span class="co">#&gt; Error in `graph_constraint()`:</span></span>
-<span><span class="co">#&gt; ! The sum of the hypothesis weight constraint vector cannot be greater</span></span>
-<span><span class="co">#&gt;   than 1. It is 1.000000000005.</span></span>
-<span><span class="co">#&gt; ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose =</span></span>
-<span><span class="co">#&gt;   TRUE`.</span></span></code></pre></div>
+<span><span class="co">#&gt; ! The supplied `hyp_constraint` and `trans_constraint` do not build a</span></span>
+<span><span class="co">#&gt;   valid graph constraint.</span></span></code></pre></div>
 </div>
 <!-- PLACEHOLDER: tolerance propagation to graph_optimise() -->
 <!-- When implemented, the tolerance set on graph_constraint will be -->
@@ -448,10 +428,11 @@
 <span></span>
 <span><span class="co"># update the value</span></span>
 <span><span class="va">gc5</span><span class="op">$</span><span class="va">trans_constraint</span><span class="op">[</span><span class="st">"H1"</span>, <span class="st">"H2"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0.7</span></span>
+<span><span class="co">#&gt; ✖ One or more complete `trans_constraint` rows do not sum up to 1.</span></span>
+<span><span class="co">#&gt;   • Row 1: [0, 0.7, 0.2, 0, 0] has a sum of 0.9.</span></span>
 <span><span class="co">#&gt; Error in `graph_constraint()`:</span></span>
-<span><span class="co">#&gt; ! The sum of complete transition matrix constraint rows must be 1.</span></span>
-<span><span class="co">#&gt; ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose =</span></span>
-<span><span class="co">#&gt;   TRUE`.</span></span></code></pre></div>
+<span><span class="co">#&gt; ! The supplied `hyp_constraint` and `trans_constraint` do not build a</span></span>
+<span><span class="co">#&gt;   valid graph constraint.</span></span></code></pre></div>
 </div>
 <p>Validation also takes place when we modify an existing <code>multigrain_graph_constraint</code> object. In this case the sum of the <code>H1</code> row (which is <em>complete</em>) does not add up to 1. We need to modify multiple values in order to maintain validity. Let’s modify the entire <code>H1</code> row.</p>
 <div class="cell">

@@ -11,7 +11,7 @@ procedures."><meta name="robots" content="noindex"><link rel="stylesheet" href="
 
     <a class="navbar-brand me-2" href="../index.html">multigrain</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.0.0.9011</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,6 @@ procedures.</p>
 <span>  trans_constraint <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  names <span class="op">=</span> <span class="st">"auto"</span>,</span>
-<span>  diagnose <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  tolerance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">.Machine</span><span class="op">$</span><span class="va">double.eps</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -89,16 +88,16 @@ not provided it defaults to <code>"auto"</code> meaning the hypotheses will be
 automatically named <code>"H1"</code>, <code>"H2"</code>, and so on.</p></dd>
 
 
-<dt id="arg-diagnose">diagnose<a class="anchor" aria-label="anchor" href="#arg-diagnose"></a></dt>
-<dd><p>A logical value enabling detailed diagnosis. Default is
-<code>FALSE</code>.</p></dd>
-
-
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
 <dd><p>numeric &gt;= 0. Differences smaller than <code>tolerance</code> will not
 be reported. The default value is close to <code>1.5e-8</code> -
 i.e. <code>sqrt(.Machine$double.eps)</code> (the standard R definition of
 "practically equal", as used by <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">base::all.equal()</a></code>).</p></dd>
+
+
+<dt id="arg-diagnose">diagnose<a class="anchor" aria-label="anchor" href="#arg-diagnose"></a></dt>
+<dd><p>A logical value enabling detailed diagnosis. Default is
+<code>FALSE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

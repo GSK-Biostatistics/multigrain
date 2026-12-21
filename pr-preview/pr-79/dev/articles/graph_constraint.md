@@ -266,11 +266,13 @@ graph_constraint(
     byrow = TRUE
   )
 )
+#> ✖ One or more incomplete `trans_constraint` rows do not have a sum less than 1.
+#>   • Row 1: [0, 0.8, 0.2, NA, 0] has a sum of 1.
+#> ✖ One or more `trans_constraint` rows have an invalid number of optimisable values.
+#>   • Row 1: [0, 0.8, 0.2, NA, 0] contains a single `NA`.
 #> Error in `graph_constraint()`:
-#> ! At least one incomplete transition matrix row has a single optimisable
-#>   (i.e. `NA`) value.
-#> ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose =
-#>   TRUE`.
+#> ! The supplied `hyp_constraint` and `trans_constraint` do not build a
+#>   valid graph constraint.
 ```
 
 If a detailed diagnosis is desired (especially if we suspect there might
@@ -300,31 +302,10 @@ graph_constraint(
   ),
     diagnose = TRUE
 )
-#> 
-#> ── Hypothesis weight constraint diagnosis:
-#> ✔ All hypothesis weights constraint values are less than or equal to 1.
-#> ✔ All hypothesis weights constraint values are greater than or equal to 0.
-#> ✔ The sum of the incomplete hypothesis weights constraint vector is less than 1.
-#> 
-#> ── Transition matrix constraint diagnosis:
-#> ✔ All values on the transition matrix diagonal are 0.
-#> ✔ The transition matrix is square.
-#> ✔ All transition matrix values are less than or equal to 1.
-#> ✔ All transition matrix values are greater than or equal to 0.
-#> ✖ At least one incomplete transition matrix row has a single optimisable (i.e. `NA`) value.
-#>   • Row 1: [0, 0.8, 0.2, NA, 0] the optimisable value is effectively equal to
-#>   0.
-#> ✔ All complete transition matrix rows sum up to 1.
-#> ✔ No incomplete transition matrix rows have a sum greater than 1.
-#> ✖ At least one incomplete transition matrix row has a sum equal to 1.
-#>   • Row 1: [0, 0.8, 0.2, NA, 0] has a sum of 1.
-#> 
-#> ── Hypothesis weight and transition matrix constraints consistency:
-#> ✔ The hypothesis weights vector has 5 elements.
-#> ✔ The transition matrix has 5 columns and 5 rows.
 #> Error in `graph_constraint()`:
-#> ! At least one incomplete transition matrix row has a single optimisable
-#>   (i.e. `NA`) value.
+#> ! `...` must be empty.
+#> ✖ Problematic argument:
+#> • diagnose = TRUE
 ```
 
 Running `graph_constraint(..., diagnose = TRUE)` surfaces all the checks
@@ -406,11 +387,10 @@ graph_constraint(
     hyp_constraint = hyp_weight_tol,
     tolerance = 0
 )
+#> ✖ `hyp_constraint` is complete and does not sum up to 1.
 #> Error in `graph_constraint()`:
-#> ! The sum of the hypothesis weight constraint vector cannot be greater
-#>   than 1. It is 1.000000000005.
-#> ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose =
-#>   TRUE`.
+#> ! The supplied `hyp_constraint` and `trans_constraint` do not build a
+#>   valid graph constraint.
 ```
 
 ## Modifying a *graph constraint*
@@ -443,10 +423,11 @@ gc5$trans_constraint["H1", "H2"]
 
 # update the value
 gc5$trans_constraint["H1", "H2"] <- 0.7
+#> ✖ One or more complete `trans_constraint` rows do not sum up to 1.
+#>   • Row 1: [0, 0.7, 0.2, 0, 0] has a sum of 0.9.
 #> Error in `graph_constraint()`:
-#> ! The sum of complete transition matrix constraint rows must be 1.
-#> ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose =
-#>   TRUE`.
+#> ! The supplied `hyp_constraint` and `trans_constraint` do not build a
+#>   valid graph constraint.
 ```
 
 Validation also takes place when we modify an existing
