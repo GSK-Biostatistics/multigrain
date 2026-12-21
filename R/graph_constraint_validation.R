@@ -58,7 +58,7 @@ validate_graph_constraint <- function(
     attr(x, "valid") <- valid_graph_constraint
 
     if (verbose == "detail") {
-        print_validation_status(status)
+        print(status)
     }
 
     if (!valid_graph_constraint) {
