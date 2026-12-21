@@ -381,3 +381,36 @@
     Message
         * Row 1: [0, 0.2, 0.3, 0.4, NA, 0.1] has a sum of 1.
 
+# validate_vec_na_num works
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_na_num(c(0, 0, 0))
+    Code
+      result
+    Message
+      v `hyp_constraint` is defined for optimising 0 weights.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_na_num(c(0, 0, 0, NA, NA))
+    Code
+      result
+    Message
+      v `hyp_constraint` is defined for optimising 2 weights.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_na_num(c(0, 0, 0, NA))
+    Code
+      result
+    Message
+      x `hyp_constraint` cannot have a single optimisable (i.e. `NA`) value.
+
