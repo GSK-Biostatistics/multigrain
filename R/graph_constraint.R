@@ -70,7 +70,8 @@ new_graph_constraint <- function(
 #'   not provided it defaults to `"auto"` meaning the hypotheses will be
 #'   automatically named `"H1"`, `"H2"`, and so on.
 #' @param diagnose `r lifecycle::badge("deprecated")` This argument is no
-#'   longer used; supplying it now raises an error.
+#'   longer used and will be removed in a future release. Use
+#'   `verbose = "detail"` instead.
 #' @param verbose An optional string controlling verbosity (`"detail"` >
 #'   `"info"` > `"silent"`). Verbosity can also be set at package level with
 #'   the `multigrain.verbosity` option (see [multigrain_verbosity()]):
@@ -112,7 +113,7 @@ graph_constraint <- function(
     tolerance = sqrt(.Machine$double.eps)
 ) {
     if (lifecycle::is_present(diagnose)) {
-        lifecycle::deprecate_stop(
+        lifecycle::deprecate_warn(
             when = "1.1.0",
             what = "graph_constraint(diagnose)",
             details = 'Use `graph_constraint(verbose = "detail")` instead'

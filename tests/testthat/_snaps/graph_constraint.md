@@ -63,14 +63,25 @@
       * ..1 = c("a", "b", "c", "d")
       i Did you forget to name an argument?
 
-# graph_constraint() fails when `diagnose` is supplied
+# graph_constraint() warns when `diagnose` is supplied
 
     Code
       graph_constraint(c(NA, 0.4, NA), diagnose = TRUE)
     Condition
-      Error:
-      ! The `diagnose` argument of `graph_constraint()` was deprecated in multigrain 1.1.0 and is now defunct.
+      Warning:
+      The `diagnose` argument of `graph_constraint()` is deprecated as of multigrain 1.1.0.
       i Use `graph_constraint(verbose = "detail")` instead
+    Output
+      <multigrain_graph_constraint>
+      Constraints on hypothesis weights:
+       H1  H2  H3 
+       NA 0.4  NA 
+      
+      Constraints on transition matrix:
+         H1 H2 H3
+      H1  0 NA NA
+      H2 NA  0 NA
+      H3 NA NA  0
 
 # graph_constraint() accepts `verbose` and forwards it to validation
 

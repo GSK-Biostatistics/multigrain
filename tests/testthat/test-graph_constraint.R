@@ -209,10 +209,9 @@ test_that("graph_constraint with names length mismatch", {
     )
 })
 
-test_that("graph_constraint() fails when `diagnose` is supplied", {
+test_that("graph_constraint() warns when `diagnose` is supplied", {
     expect_snapshot(
-        graph_constraint(c(NA, 0.4, NA), diagnose = TRUE),
-        error = TRUE
+        graph_constraint(c(NA, 0.4, NA), diagnose = TRUE)
     )
 })
 

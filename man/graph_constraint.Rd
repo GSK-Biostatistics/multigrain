@@ -31,7 +31,8 @@ not provided it defaults to \code{"auto"} meaning the hypotheses will be
 automatically named \code{"H1"}, \code{"H2"}, and so on.}
 
 \item{diagnose}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} This argument is no
-longer used; supplying it now raises an error.}
+longer used and will be removed in a future release. Use
+\code{verbose = "detail"} instead.}
 
 \item{verbose}{An optional string controlling verbosity (\code{"detail"} >
 \code{"info"} > \code{"silent"}). Verbosity can also be set at package level with
