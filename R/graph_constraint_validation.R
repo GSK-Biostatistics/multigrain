@@ -146,13 +146,21 @@ validate_trans_constraint <- function(x) {
     tolerance <- graph_constraint_get_tolerance(x)
     m <- graph_constraint_get_m(x)
 
-    tc_square <- validate_matrix_square(tc)
-    tc_diagonal <- validate_matrix_diagonal(tc)
-    tc_dims <- validate_matrix_dims(tc, m = m)
-    tc_upper_bound <- validate_matrix_upper_bound(tc, tolerance = tolerance)
-    tc_non_negative <- validate_matrix_non_negative(tc)
-    tc_sum <- validate_matrix_row_sum(tc, tolerance = tolerance)
-    tc_na_num <- validate_matrix_na_num(tc)
+    tc_square <- validate_matrix_square(tc, arg_name = arg_name)
+    tc_diagonal <- validate_matrix_diagonal(tc, arg_name = arg_name)
+    tc_dims <- validate_matrix_dims(tc, m = m, arg_name = arg_name)
+    tc_upper_bound <- validate_matrix_upper_bound(
+        tc,
+        tolerance = tolerance,
+        arg_name = arg_name
+    )
+    tc_non_negative <- validate_matrix_non_negative(tc, arg_name = arg_name)
+    tc_sum <- validate_matrix_row_sum(
+        tc,
+        tolerance = tolerance,
+        arg_name = arg_name
+    )
+    tc_na_num <- validate_matrix_na_num(tc, arg_name = arg_name)
 
     dplyr::bind_rows(
         tc_square,
