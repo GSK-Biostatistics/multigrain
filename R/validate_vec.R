@@ -331,21 +331,43 @@ validate_vec_sum <- function(
 
 validate_vec_na_num <- function(
     x,
-    arg_name = "hyp_constraint"
+    arg_name = c("hyp_constraint", "trans_constraint"),
+    row_num = 1
 ) {
+    arg_name <- rlang::arg_match(arg_name)
+
     number_nas <- sum(is.na(x))
 
     failed <- number_nas == 1
 
-    msg_fail <- glue::glue(
-        "{{.arg {arg_name}}} cannot have a single optimisable \\
-        (i.e. {{.code NA}}) value."
-    )
+    vec_validation <- startsWith(arg_name, "hyp_")
+    values_string <- vec_values_to_string(x) # nolint: object_usage_linter
 
-    msg_pass <- glue::glue(
-        "{{.arg {arg_name}}} is defined for optimising \\
-        {cli::col_blue(number_nas)} weights."
-    )
+    if (vec_validation) {
+        msg_pass <- cli::format_inline(
+            "{.arg {arg_name}} is defined for optimising \\
+            {cli::col_blue(number_nas)} weights.",
+            keep_whitespace = FALSE
+        )
+
+        msg_fail <- cli::format_inline(
+            "{.arg {arg_name}} cannot have a single optimisable \\
+            (i.e. {.code NA}) value.",
+            keep_whitespace = FALSE
+        )
+    } else {
+        msg_pass <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} has \\
+            {.field {cli::no(number_nas)}} optimisable values.",
+            keep_whitespace = FALSE
+        )
+
+        msg_fail <- cli::format_inline(
+            "Row {row_num}: {cli::col_blue(values_string)} has \\
+            {cli::col_red('a single')} optimisable value.",
+            keep_whitespace = FALSE
+        )
+    }
 
     validation_status(
         check = "validate_na_num",

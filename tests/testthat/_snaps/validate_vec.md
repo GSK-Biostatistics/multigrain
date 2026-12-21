@@ -414,3 +414,36 @@
     Message
       x `hyp_constraint` cannot have a single optimisable (i.e. `NA`) value.
 
+# validate_vec_na_num works with a matrix row
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_na_num(c(0, 0.2, 0.3, 0.4, 0.1), arg_name = "trans_constraint")
+    Code
+      result
+    Message
+      v Row 1: [0, 0.2, 0.3, 0.4, 0.1] has no optimisable values.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_na_num(c(0, 0.2, 0.3, 0.4, 0.1, NA, NA), arg_name = "trans_constraint")
+    Code
+      result
+    Message
+      v Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA, NA] has 2 optimisable values.
+
+---
+
+    Code
+      expr_to_print
+    Output
+      validate_vec_na_num(c(0, 0.2, 0.3, 0.4, 0.1, NA), arg_name = "trans_constraint")
+    Code
+      result
+    Message
+      x Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA] has a single optimisable value.
+
