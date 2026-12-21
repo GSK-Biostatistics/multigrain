@@ -215,7 +215,7 @@ test_that("graph_constraint() warns when `diagnose` is supplied", {
     )
 })
 
-test_that("graph_constraint() accepts `verbose` and forwards it to validation", {
+test_that("graph_constraint() accepts `verbose` & forwards it to validation", {
     expect_snapshot(
         graph_constraint(
             hyp_constraint = c(0.5, 0.5, 1.5),
