@@ -33,6 +33,7 @@ Imports:
     ggraph,
     glue,
     igraph,
+    lifecycle,
     mvtnorm,
     nloptr,
     purrr,
@@ -64,7 +65,7 @@ Encoding: UTF-8
 Language: en-GB
 LazyData: true
 SystemRequirements: GNU make
-Collate: 
+Collate:
     'RcppExports.R'
     'calc_power.R'
     'check_dims.R'
