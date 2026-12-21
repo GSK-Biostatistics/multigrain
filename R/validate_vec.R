@@ -347,7 +347,7 @@ validate_vec_na_num <- function(
         {cli::col_blue(number_nas)} weights."
     )
 
-    check_result_tibble(
+    validation_status(
         check = "vec_na_num",
         passed = !failed,
         message = if (failed) msg_fail else msg_pass

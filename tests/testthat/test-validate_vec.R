@@ -313,3 +313,26 @@ test_that("validate_vec_sum with matrix row", {
         check = "validate_incomplete_sum"
     )
 })
+
+
+# validate_vec_na_num ----------------------------------------------------
+
+test_that("validate_vec_na_num works", {
+    expect_validation_pass(
+        validate_vec_na_num(
+            c(0, 0, 0)
+        )
+    )
+
+    expect_validation_pass(
+        validate_vec_na_num(
+            c(0, 0, 0, NA, NA)
+        )
+    )
+
+    expect_validation_fail(
+        validate_vec_na_num(
+            c(0, 0, 0, NA)
+        )
+    )
+})
