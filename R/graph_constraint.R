@@ -368,14 +368,12 @@ summary.multigrain_graph_constraint <- function(object, ...) {
 
 #' @export
 `[[<-.multigrain_graph_constraint` <- function(x, i, ..., value) {
+    # TODO check: I think only diagnose and tolerance were being passed via `...`
+    # maybe we can simplify
     dots <- rlang::list2(...)
 
     if (!"tolerance" %in% names(dots)) {
         dots$tolerance <- attr(x, "tolerance")
-    }
-
-    if (!"diagnose" %in% names(dots)) {
-        dots$diagnose <- FALSE
     }
 
     hyp_constraint_names <- names(x$hyp_constraint)
