@@ -227,7 +227,7 @@
     Code
       result
     Message
-      v All `trans_constraint` values are greater than or equal to 0.
+      v All `trans_constraint` rows have values greater than or equal to 0.
 
 ---
 
@@ -239,7 +239,7 @@
     Code
       result
     Message
-      x One or more `trans_constraint` values are less than 0.
+      x One or more `trans_constraint` rows have negative values.
         * Row 1: [0, -0.1, 1] has 1 value less than 0: -0.1.
 
 # validate_matrix_non_negative passes with NAs
@@ -252,7 +252,7 @@
     Code
       result
     Message
-      v All `trans_constraint` values are greater than or equal to 0.
+      v All `trans_constraint` rows have values greater than or equal to 0.
 
 # process_non_negative_results - all rows pass validation
 
@@ -262,7 +262,7 @@
       # A tibble: 6 x 4
         check                 passed message                                 is_detail
         <chr>                 <lgl>  <chr>                                   <lgl>    
-      1 validate_non_negative TRUE   All `trans_constraint` values are grea~ FALSE    
+      1 validate_non_negative TRUE   All `trans_constraint` rows have value~ FALSE    
       2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
       3 validate_non_negative TRUE   Row 2: [0, 0, 0.4, 0.1, 0.5] all value~ TRUE     
       4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
@@ -274,7 +274,7 @@
     Code
       print(processed_check_results)
     Message
-      v All `trans_constraint` values are greater than or equal to 0.
+      v All `trans_constraint` rows have values greater than or equal to 0.
 
 # process_non_negative_results - some rows fail validation
 
@@ -284,7 +284,7 @@
       # A tibble: 6 x 4
         check                 passed message                                 is_detail
         <chr>                 <lgl>  <chr>                                   <lgl>    
-      1 validate_non_negative FALSE  One or more `trans_constraint` values ~ FALSE    
+      1 validate_non_negative FALSE  One or more `trans_constraint` rows ha~ FALSE    
       2 validate_non_negative TRUE   Row 1: [0, 0, 0.8, NA, NA] all values ~ TRUE     
       3 validate_non_negative FALSE  Row 2: [0, 0, 0.4, -0.2, 0.5] has 1 va~ TRUE     
       4 validate_non_negative TRUE   Row 3: [0, 0.4, 0, 0.6, 0] all values ~ TRUE     
@@ -296,7 +296,7 @@
     Code
       print(processed_check_results)
     Message
-      x One or more `trans_constraint` values are less than 0.
+      x One or more `trans_constraint` rows have negative values.
         * Row 2: [0, 0, 0.4, -0.2, 0.5] has 1 value less than 0: -0.2.
 
 # validate_matrix_row_sum works with complete rows

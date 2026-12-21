@@ -499,7 +499,7 @@ test_that("process_non_negative_results - respects arg_name in message", {
 
     expect_identical(
         processed_check_results$message[1],
-        "One or more `trans_matrix` values are less than 0."
+        "One or more `trans_matrix` rows have negative values."
     )
 })
 

@@ -247,11 +247,13 @@ process_non_negative_results <- function(
     arg_name <- rlang::arg_match(arg_name)
 
     msg_pass <- cli::format_inline(
-        "All {.arg {arg_name}} values are greater than or equal to {.field 0}."
+        "All {.arg {arg_name}} rows have values greater than or equal to \\
+        {.field 0}.",
+        keep_whitespace = FALSE
     )
 
     msg_fail <- cli::format_inline(
-        "One or more {.arg {arg_name}} values are less than {.field 0}."
+        "One or more {.arg {arg_name}} rows have negative values."
     )
 
     agg_check_results_df <- summarise_check_results(
