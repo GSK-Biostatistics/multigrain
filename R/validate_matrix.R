@@ -17,6 +17,8 @@
 #'   equal to `0`.
 #'   * `validate_matrix_row_sum()`: checks the row sums are 1, within tolerance,
 #'   for complete rows, and less than 1 for incomplete ones.
+#'   * `validate_matrix_na_num()`: checks each row does not have a single
+#'   optimisable (i.e. `NA`) value.
 #'
 #' @param x A numeric matrix.
 #' @param arg_name The name of the argument being validated, used in the
@@ -38,9 +40,9 @@ validate_matrix_square <- function(
 
     passed <- dim(x)[1] == dim(x)[2]
 
-    msg_pass <- glue::glue("{{.arg {arg_name}}} is a square matrix.")
+    msg_pass <- cli::format_inline("{.arg {arg_name}} is a square matrix.")
 
-    msg_fail <- glue::glue("{{.arg {arg_name}}} is not a square matrix.")
+    msg_fail <- cli::format_inline("{.arg {arg_name}} is not a square matrix.")
 
     validation_status(
         check = "validate_square",
@@ -118,12 +120,12 @@ validate_matrix_complete <- function(
     row_sums <- rowSums(x)
     passed <- !anyNA(row_sums)
 
-    msg_pass <- glue::glue(
-        "No {{.arg {arg_name}}} rows contain missing values."
+    msg_pass <- cli::format_inline(
+        "No {.arg {arg_name}} rows contain missing values."
     )
 
-    msg_fail <- glue::glue(
-        "One or more {{.arg {arg_name}}} rows contain missing values."
+    msg_fail <- cli::format_inline(
+        "One or more {.arg {arg_name}} rows contain missing values."
     )
 
     validation_status(
@@ -292,6 +294,8 @@ validate_matrix_non_negative <- function(
         arg_name = arg_name
     )
 }
+
+
 # Matrix row sums -------------------------------------------------------
 
 #' Combine row-level and aggregated row-sum check results
@@ -407,6 +411,9 @@ validate_matrix_row_sum <- function(
         arg_name = arg_name
     )
 }
+
+
+# Matrix rows do not have a single optimisable value ---------------------
 
 validate_matrix_na_num <- function(
     x,
