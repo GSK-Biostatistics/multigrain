@@ -63,6 +63,36 @@
       * ..1 = c("a", "b", "c", "d")
       i Did you forget to name an argument?
 
+# graph_constraint() fails when `diagnose` is supplied
+
+    Code
+      graph_constraint(c(NA, 0.4, NA), diagnose = TRUE)
+    Condition
+      Error:
+      ! The `diagnose` argument of `graph_constraint()` was deprecated in multigrain 1.1.0 and is now defunct.
+      i Use `graph_constraint(verbose = "detail")` instead
+
+# graph_constraint() accepts `verbose` and forwards it to validation
+
+    Code
+      graph_constraint(hyp_constraint = c(0.5, 0.5, 1.5), verbose = "detail")
+    Message
+      v `hyp_constraint` is defined for optimising 0 weights.
+      v All `hyp_constraint` values are greater than or equal to 0.
+      x One or more `hyp_constraint` values are greater than 1.
+      x `hyp_constraint` is complete and does not sum up to 1.
+      v `trans_constraint` is a square matrix.
+      v All values on the `trans_constraint` diagonal are 0.
+      v `trans_constraint` has 3 rows and 3 columns.
+      v All `trans_constraint` rows have values less than or equal to 1.
+      v All `trans_constraint` rows have values greater than or equal to 0.
+      v All incomplete `trans_constraint` rows have a sum less than 1.
+      v All `trans_constraint` rows have a valid number of optimisable values.
+      v There are hypothesis or transition weights to optimise.
+    Condition
+      Error in `graph_constraint()`:
+      ! The supplied `hyp_constraint` and `trans_constraint` do not build a valid graph constraint.
+
 # graph_constraint: users can update hyp_constraint with validation
 
     Code

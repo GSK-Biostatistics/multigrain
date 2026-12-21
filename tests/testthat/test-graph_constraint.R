@@ -209,6 +209,23 @@ test_that("graph_constraint with names length mismatch", {
     )
 })
 
+test_that("graph_constraint() fails when `diagnose` is supplied", {
+    expect_snapshot(
+        graph_constraint(c(NA, 0.4, NA), diagnose = TRUE),
+        error = TRUE
+    )
+})
+
+test_that("graph_constraint() accepts `verbose` and forwards it to validation", {
+    expect_snapshot(
+        graph_constraint(
+            hyp_constraint = c(0.5, 0.5, 1.5),
+            verbose = "detail"
+        ),
+        error = TRUE
+    )
+})
+
 test_that("graph_constraint_free() works", {
     gc_free_4 <- graph_constraint_free(4)
 
@@ -469,8 +486,6 @@ test_that("graph_constraint: users can update trans_constraint", {
     expect_snapshot(
         gc[["trans_constraint", tolerance = 10e-12]] <- tolerance_tc
     )
-
-    # TODO add unit tests for diagnose deprecation
 
     expect_equal(
         gc$trans_constraint,
