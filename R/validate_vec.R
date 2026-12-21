@@ -80,28 +80,33 @@ validate_vec_upper_bound <- function(
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
-            "All {.arg {arg_name}} values are less than or equal to \\
-            {.field {upper_bound_value}}.",
-            keep_whitespace = FALSE
+            c(
+                "All {.arg {arg_name}} values are less than or equal to ",
+                "{.field {upper_bound_value}}."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "One or more {.arg {arg_name}} values are greater than \\
-            {.field {upper_bound_value}}.",
-            keep_whitespace = FALSE
+            c(
+                "One or more {.arg {arg_name}} values are greater than ",
+                "{.field {upper_bound_value}}."
+            )
         )
     } else {
         msg_pass <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} all values are \\
-            less than or equal to {.field {upper_bound_value}}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} all values are ",
+                "less than or equal to {.field {upper_bound_value}}."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has \\
-            {cli::no(num_offending_values)} value{?s} greater than \\
-            {.field {upper_bound_value}}: {cli::col_red(offending_values)}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} has ",
+                "{cli::no(num_offending_values)} value{?s} greater than ",
+                "{.field {upper_bound_value}}: ",
+                "{cli::col_red(offending_values)}."
+            )
         )
     }
 
@@ -140,9 +145,10 @@ validate_vec_non_negative <- function(
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
-            "All {.arg {arg_name}} values are greater than or equal to \\
-            {.field 0}.",
-            keep_whitespace = FALSE
+            c(
+                "All {.arg {arg_name}} values are greater than or equal to ",
+                "{.field 0}."
+            )
         )
 
         msg_fail <- cli::format_inline(
@@ -150,16 +156,18 @@ validate_vec_non_negative <- function(
         )
     } else {
         msg_pass <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} all values are \\
-            greater than or equal to {.field 0}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} all values are ",
+                "greater than or equal to {.field 0}."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has \\
-            {cli::no(num_offending_values)} value{?s} less than {.field {0}}: \\
-            {cli::col_red(offending_values)}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} has ",
+                "{cli::no(num_offending_values)} value{?s} less than ",
+                "{.field {0}}: {cli::col_red(offending_values)}."
+            )
         )
     }
 
@@ -205,27 +213,31 @@ validate_vec_complete_sum <- function(
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
-            "{.arg {arg_name}} is {.emph complete} and sums up to \\
-            {.field {compare_to}}.",
-            keep_whitespace = FALSE
+            c(
+                "{.arg {arg_name}} is {.emph complete} and sums up to ",
+                "{.field {compare_to}}."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "{.arg {arg_name}} is {.emph complete} and does not sum up \\
-            to {.field {compare_to}}.",
-            keep_whitespace = FALSE
+            c(
+                "{.arg {arg_name}} is {.emph complete} and does not sum up ",
+                "to {.field {compare_to}}."
+            )
         )
     } else {
         msg_pass <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {.field {compare_to}}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} has a sum of ",
+                "{.field {compare_to}}."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {cli::col_red(vec_sum)}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} has a sum of ",
+                "{cli::col_red(vec_sum)}."
+            )
         )
     }
 
@@ -261,27 +273,31 @@ validate_vec_incomplete_sum <- function(
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
-            "The sum of the {.emph incomplete} {.arg {arg_name}} is less \\
-            than {.field {compare_to}}.",
-            keep_whitespace = FALSE
+            c(
+                "The sum of the {.emph incomplete} {.arg {arg_name}} is less ",
+                "than {.field {compare_to}}."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "The sum of the {.emph incomplete} {.arg {arg_name}} is greater \\
-            than or equal to {.field {compare_to}}.",
-            keep_whitespace = FALSE
+            c(
+                "The sum of the {.emph incomplete} {.arg {arg_name}} is ",
+                "greater than or equal to {.field {compare_to}}."
+            )
         )
     } else {
         msg_pass <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {.field {vec_sum}}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} has a sum of ",
+                "{.field {vec_sum}}."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has a sum of \\
-            {cli::col_red(vec_sum)}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} has a sum of ",
+                "{cli::col_red(vec_sum)}."
+            )
         )
     }
 
@@ -345,15 +361,17 @@ validate_vec_na_num <- function(
 
     if (vec_validation) {
         msg_pass <- cli::format_inline(
-            "{.arg {arg_name}} is defined for optimising \\
-            {cli::col_blue(number_nas)} weights.",
-            keep_whitespace = FALSE
+            c(
+                "{.arg {arg_name}} is defined for optimising ",
+                "{cli::col_blue(number_nas)} weights."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "{.arg {arg_name}} cannot have a single optimisable \\
-            (i.e. {.code NA}) value.",
-            keep_whitespace = FALSE
+            c(
+                "{.arg {arg_name}} cannot have a single optimisable ",
+                "(i.e. {.code NA}) value."
+            )
         )
     } else {
         # TODO revisit (is it still worth it building these messages since
@@ -362,15 +380,17 @@ validate_vec_na_num <- function(
         # TODO check other vec validation detail functions for which msg_pass
         # never gets printed
         msg_pass <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} contains \\
-            {.field {cli::no(number_nas)}} {.code NA}s.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} contains ",
+                "{.field {cli::no(number_nas)}} {.code NA}s."
+            )
         )
 
         msg_fail <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} contains \\
-            {cli::col_red('a single')} {.code NA}.",
-            keep_whitespace = FALSE
+            c(
+                "Row {row_num}: {cli::col_blue(values_string)} contains ",
+                "{cli::col_red('a single')} {.code NA}."
+            )
         )
     }
 

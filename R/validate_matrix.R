@@ -67,10 +67,11 @@ validate_matrix_dims <- function(
     )
 
     msg_fail <- cli::format_inline(
-        "{.arg {arg_name}} must have {.field {m}} rows and {.field {m}} \\
-        columns. It has {cli::col_red(matrix_dims[1])} rows and \\
-        {cli::col_red(matrix_dims[2])} columns.",
-        keep_whitespace = FALSE
+        c(
+            "{.arg {arg_name}} must have {.field {m}} rows and {.field {m}} ",
+            "columns. It has {cli::col_red(matrix_dims[1])} rows and ",
+            "{cli::col_red(matrix_dims[2])} columns."
+        )
     )
 
     validation_status(
@@ -96,9 +97,10 @@ validate_matrix_diagonal <- function(
     )
 
     msg_fail <- cli::format_inline(
-        "One or more values on the {.arg {arg_name}} diagonal are not \\
-        {.field 0}.",
-        keep_whitespace = FALSE
+        c(
+            "One or more values on the {.arg {arg_name}} diagonal are not ",
+            "{.field 0}."
+        )
     )
 
     validation_status(
@@ -168,15 +170,17 @@ process_upper_bound_results <- function(
     arg_name <- rlang::arg_match(arg_name)
 
     msg_pass <- cli::format_inline(
-        "All {.arg {arg_name}} rows have values less than or equal to \\
-        {.field {upper_bound_value}}.",
-        keep_whitespace = FALSE
+        c(
+            "All {.arg {arg_name}} rows have values less than or equal to ",
+            "{.field {upper_bound_value}}."
+        )
     )
 
     msg_fail <- cli::format_inline(
-        "One or more {.arg {arg_name}} rows have values greater than \\
-        {.field {upper_bound_value}}.",
-        keep_whitespace = FALSE
+        c(
+            "One or more {.arg {arg_name}} rows have values greater than ",
+            "{.field {upper_bound_value}}."
+        )
     )
 
     agg_check_results_df <- summarise_check_results(
@@ -249,9 +253,10 @@ process_non_negative_results <- function(
     arg_name <- rlang::arg_match(arg_name)
 
     msg_pass <- cli::format_inline(
-        "All {.arg {arg_name}} rows have values greater than or equal to \\
-        {.field 0}.",
-        keep_whitespace = FALSE
+        c(
+            "All {.arg {arg_name}} rows have values greater than or equal to ",
+            "{.field 0}."
+        )
     )
 
     msg_fail <- cli::format_inline(
@@ -354,15 +359,17 @@ process_row_sum_results <- function(
                 # nolint end
 
                 msg_pass <- cli::format_inline(
-                    "All {.emph {complete_string}} {.arg {arg_name}} rows \\
-                    {status_string}.",
-                    keep_whitespace = FALSE
+                    c(
+                        "All {.emph {complete_string}} {.arg {arg_name}} rows ",
+                        "{status_string}."
+                    )
                 )
 
                 msg_fail <- cli::format_inline(
-                    "One or more {.emph {complete_string}} {.arg {arg_name}} \\
-                    rows do not {status_string}.",
-                    keep_whitespace = FALSE
+                    c(
+                        "One or more {.emph {complete_string}} ",
+                        "{.arg {arg_name}} rows do not {status_string}."
+                    )
                 )
 
                 summarise_check_results(
@@ -446,9 +453,10 @@ process_na_num_results <- function(
     )
 
     msg_fail <- cli::format_inline(
-        "One or more {.arg {arg_name}} rows have an invalid number of \\
-        optimisable values.",
-        keep_whitespace = FALSE
+        c(
+            "One or more {.arg {arg_name}} rows have an invalid number of ",
+            "optimisable values."
+        )
     )
 
     agg_check_results_df <- summarise_check_results(
