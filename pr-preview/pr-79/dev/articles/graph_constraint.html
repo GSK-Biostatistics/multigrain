@@ -313,10 +313,10 @@
 <span>  <span class="op">)</span>,</span>
 <span>    diagnose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Error in `graph_constraint()`:</span></span>
-<span><span class="co">#&gt; ! `...` must be empty.</span></span>
-<span><span class="co">#&gt; ✖ Problematic argument:</span></span>
-<span><span class="co">#&gt; • diagnose = TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! The `diagnose` argument of `graph_constraint()` was deprecated in</span></span>
+<span><span class="co">#&gt;   multigrain 1.1.0 and is now defunct.</span></span>
+<span><span class="co">#&gt; ℹ Use `graph_constraint(verbose = "detail")` instead</span></span></code></pre></div>
 </div>
 <p>Running <code>graph_constraint(..., diagnose = TRUE)</code> surfaces all the checks being ran when creating a <em>graph constraint</em> object:</p>
 <ul>

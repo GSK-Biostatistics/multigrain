@@ -302,10 +302,10 @@ graph_constraint(
   ),
     diagnose = TRUE
 )
-#> Error in `graph_constraint()`:
-#> ! `...` must be empty.
-#> ✖ Problematic argument:
-#> • diagnose = TRUE
+#> Error:
+#> ! The `diagnose` argument of `graph_constraint()` was deprecated in
+#>   multigrain 1.1.0 and is now defunct.
+#> ℹ Use `graph_constraint(verbose = "detail")` instead
 ```
 
 Running `graph_constraint(..., diagnose = TRUE)` surfaces all the checks

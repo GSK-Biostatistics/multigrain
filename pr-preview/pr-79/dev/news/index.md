@@ -10,6 +10,15 @@
   The retrieval function
   ([`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md))
   remains unchanged.
+- The `diagnose` argument of
+  [`graph_constraint()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/graph_constraint.md)
+  is deprecated and no longer has any effect; supplying it now raises an
+  error.
+- [`graph_constraint()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/graph_constraint.md)
+  gains a `verbose` argument, forwarded to its internal validation,
+  controlling how much detail is printed about individual constraint
+  checks (`"info"`, `"detail"`, or `"silent"`); see
+  [`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md).
 
 ### Minor improvements and bug fixes
 

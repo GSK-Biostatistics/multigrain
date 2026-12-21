@@ -12,6 +12,8 @@ graph_constraint(
   trans_constraint = NULL,
   ...,
   names = "auto",
+  diagnose = lifecycle::deprecated(),
+  verbose = multigrain_verbosity(),
   tolerance = sqrt(.Machine$double.eps)
 )
 ```
@@ -41,6 +43,26 @@ graph_constraint(
   provided it defaults to `"auto"` meaning the hypotheses will be
   automatically named `"H1"`, `"H2"`, and so on.
 
+- diagnose:
+
+  **\[deprecated\]** This argument is no longer used; supplying it now
+  raises an error.
+
+- verbose:
+
+  An optional string controlling verbosity (`"detail"` \> `"info"` \>
+  `"silent"`). Verbosity can also be set at package level with the
+  `multigrain.verbosity` option (see
+  [`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md)):
+
+  - `"info"` (default): for this function it has the same effect as
+    `"silent"` (no information about the granular checks is printed).
+
+  - `"detail"`: will show detail information about individual checks.
+
+  - `"silent"`: no information about the granular checks is printed to
+    the console.
+
 - tolerance:
 
   numeric \>= 0. Differences smaller than `tolerance` will not be
@@ -48,10 +70,6 @@ graph_constraint(
   `sqrt(.Machine$double.eps)` (the standard R definition of "practically
   equal", as used by
   [`base::all.equal()`](https://rdrr.io/r/base/all.equal.html)).
-
-- diagnose:
-
-  A logical value enabling detailed diagnosis. Default is `FALSE`.
 
 ## Value
 
