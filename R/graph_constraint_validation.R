@@ -110,31 +110,24 @@ validate_hyp_constraint <- function(x) {
     tolerance <- graph_constraint_get_tolerance(x)
 
     hc_na_num <- validate_vec_na_num(hc, arg_name = arg_name)
-    hc_lt0 <- validate_vec_non_negative(hc, arg_name = arg_name)
+    hc_non_negative <- validate_vec_non_negative(hc, arg_name = arg_name)
 
-    hc_gt1 <- validate_vec_upper_bound(
+    hc_upper_bound <- validate_vec_upper_bound(
         hc,
         arg_name = arg_name,
         tolerance = tolerance
     )
 
-    if (vec_is_complete(hc)) {
-        hc_sum <- validate_vec_complete_sum(
-            hc,
-            arg_name = arg_name,
-            tolerance = tolerance
-        )
-    } else {
-        hc_sum <- validate_vec_incomplete_sum(
-            hc,
-            arg_name = arg_name
-        )
-    }
+    hc_sum <- validate_vec_sum(
+        hc,
+        arg_name = arg_name,
+        tolerance = tolerance
+    )
 
     dplyr::bind_rows(
         hc_na_num,
-        hc_lt0,
-        hc_gt1,
+        hc_non_negative,
+        hc_upper_bound,
         hc_sum
     )
 }
@@ -149,15 +142,15 @@ validate_trans_constraint <- function(x) {
     tc_square <- validate_matrix_square(tc)
     tc_diagonal <- validate_matrix_diagonal(tc)
     tc_dims <- validate_matrix_dims(tc, m = m)
-    tc_gt1 <- validate_matrix_gt1(tc, tolerance = tolerance)
-    tc_lt0 <- validate_matrix_lt0(tc)
+    tc_upper_bound <- validate_matrix_upper_bound(tc, tolerance = tolerance)
+    tc_non_negative <- validate_matrix_non_negative(tc)
 
     dplyr::bind_rows(
         tc_square,
         tc_diagonal,
         tc_dims,
-        tc_gt1,
-        tc_lt0
+        tc_upper_bound,
+        tc_non_negative
     )
 }
 
