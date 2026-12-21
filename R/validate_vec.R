@@ -356,6 +356,11 @@ validate_vec_na_num <- function(
             keep_whitespace = FALSE
         )
     } else {
+        # TODO revisit (is it still worth it building these messages since
+        # they will never be printed - by default detail passing messages are
+        # not)
+        # TODO check other vec validation detail functions for which msg_pass
+        # never gets printed
         msg_pass <- cli::format_inline(
             "Row {row_num}: {cli::col_blue(values_string)} contains \\
             {.field {cli::no(number_nas)}} {.code NA}s.",
