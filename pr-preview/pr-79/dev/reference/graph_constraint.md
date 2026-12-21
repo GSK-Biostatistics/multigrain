@@ -45,8 +45,8 @@ graph_constraint(
 
 - diagnose:
 
-  **\[deprecated\]** This argument is no longer used; supplying it now
-  raises an error.
+  **\[deprecated\]** This argument is no longer used and will be removed
+  in a future release. Use `verbose = "detail"` instead.
 
 - verbose:
 

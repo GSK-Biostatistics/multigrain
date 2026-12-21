@@ -12,8 +12,8 @@
   remains unchanged.
 - The `diagnose` argument of
   [`graph_constraint()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/graph_constraint.md)
-  is deprecated and no longer has any effect; supplying it now raises an
-  error.
+  is deprecated and no longer has any effect; supplying it now issues a
+  warning.
 - [`graph_constraint()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/graph_constraint.md)
   gains a `verbose` argument, forwarded to its internal validation,
   controlling how much detail is printed about individual constraint

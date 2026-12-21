@@ -302,10 +302,16 @@ graph_constraint(
   ),
     diagnose = TRUE
 )
-#> Error:
-#> ! The `diagnose` argument of `graph_constraint()` was deprecated in
-#>   multigrain 1.1.0 and is now defunct.
+#> Warning: The `diagnose` argument of `graph_constraint()` is deprecated as of multigrain
+#> 1.1.0.
 #> ℹ Use `graph_constraint(verbose = "detail")` instead
+#> ✖ One or more incomplete `trans_constraint` rows do not have a sum less than 1.
+#>   • Row 1: [0, 0.8, 0.2, NA, 0] has a sum of 1.
+#> ✖ One or more `trans_constraint` rows have an invalid number of optimisable values.
+#>   • Row 1: [0, 0.8, 0.2, NA, 0] contains a single `NA`.
+#> Error in `graph_constraint()`:
+#> ! The supplied `hyp_constraint` and `trans_constraint` do not build a
+#>   valid graph constraint.
 ```
 
 Running `graph_constraint(..., diagnose = TRUE)` surfaces all the checks

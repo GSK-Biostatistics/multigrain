@@ -313,10 +313,16 @@
 <span>  <span class="op">)</span>,</span>
 <span>    diagnose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Error:</span></span>
-<span><span class="co">#&gt; ! The `diagnose` argument of `graph_constraint()` was deprecated in</span></span>
-<span><span class="co">#&gt;   multigrain 1.1.0 and is now defunct.</span></span>
-<span><span class="co">#&gt; ℹ Use `graph_constraint(verbose = "detail")` instead</span></span></code></pre></div>
+<span><span class="co">#&gt; Warning: The `diagnose` argument of `graph_constraint()` is deprecated as of multigrain</span></span>
+<span><span class="co">#&gt; 1.1.0.</span></span>
+<span><span class="co">#&gt; ℹ Use `graph_constraint(verbose = "detail")` instead</span></span>
+<span><span class="co">#&gt; ✖ One or more incomplete `trans_constraint` rows do not have a sum less than 1.</span></span>
+<span><span class="co">#&gt;   • Row 1: [0, 0.8, 0.2, NA, 0] has a sum of 1.</span></span>
+<span><span class="co">#&gt; ✖ One or more `trans_constraint` rows have an invalid number of optimisable values.</span></span>
+<span><span class="co">#&gt;   • Row 1: [0, 0.8, 0.2, NA, 0] contains a single `NA`.</span></span>
+<span><span class="co">#&gt; Error in `graph_constraint()`:</span></span>
+<span><span class="co">#&gt; ! The supplied `hyp_constraint` and `trans_constraint` do not build a</span></span>
+<span><span class="co">#&gt;   valid graph constraint.</span></span></code></pre></div>
 </div>
 <p>Running <code>graph_constraint(..., diagnose = TRUE)</code> surfaces all the checks being ran when creating a <em>graph constraint</em> object:</p>
 <ul>
