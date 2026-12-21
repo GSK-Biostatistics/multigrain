@@ -357,14 +357,14 @@ validate_vec_na_num <- function(
         )
     } else {
         msg_pass <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has \\
-            {.field {cli::no(number_nas)}} optimisable values.",
+            "Row {row_num}: {cli::col_blue(values_string)} contains \\
+            {.field {cli::no(number_nas)}} {.code NA}s.",
             keep_whitespace = FALSE
         )
 
         msg_fail <- cli::format_inline(
-            "Row {row_num}: {cli::col_blue(values_string)} has \\
-            {cli::col_red('a single')} optimisable value.",
+            "Row {row_num}: {cli::col_blue(values_string)} contains \\
+            {cli::col_red('a single')} {.code NA}.",
             keep_whitespace = FALSE
         )
     }

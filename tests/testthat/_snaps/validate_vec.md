@@ -423,7 +423,7 @@
     Code
       result
     Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0.1] has no optimisable values.
+      v Row 1: [0, 0.2, 0.3, 0.4, 0.1] contains no `NA`s.
 
 ---
 
@@ -434,7 +434,7 @@
     Code
       result
     Message
-      v Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA, NA] has 2 optimisable values.
+      v Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA, NA] contains 2 `NA`s.
 
 ---
 
@@ -445,5 +445,5 @@
     Code
       result
     Message
-      x Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA] has a single optimisable value.
+      x Row 1: [0, 0.2, 0.3, 0.4, 0.1, NA] contains a single `NA`.
 
