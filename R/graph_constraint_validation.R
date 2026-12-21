@@ -2,24 +2,10 @@
 #'
 #' `validate_graph_constraint()` supports `graph_constraint()` to ensure its
 #' output is always a valid object. It wraps the following functions:
-#'   * diagnosis functions: optional, they inform both on success and failure:
-#'      * `diagnose_graph_constraint_not_full()`: checks there are values to
-#'      optimise (either in `hyp_constraint` or in `trans_constraint`).
-#'      * `diagnose_trans_constr()`: wraps:
-#'        * `diagnose_trans_constr_gt1()`: informs on values greater than 1.
-#'        * `diagnose_trans_constr_lt0()`: informs on values less than 0.
-#'        * `diagnose_trans_constr_row_na()`: informs on the number of `NA`s.
-#'        * `diagnose_trans_constr_row_sums()`: informs on row sums.
-#'   * assertion functions: they error when condition is not met:
-#'     * `assert_graph_constraint_not_full()`: asserts there are values to
-#'     optimise (neither `hyp_constraint` or `trans_constraint` are "full").
-#'     * `assert_trans_constr()`: wraps
-#'       * `assert_trans_constr_values()`: asserts the values are between 0 and
-#'       1.
-#'       * `assert_trans_constr_row_na()`: asserts the rows do not have a single
-#'       optimisable (i.e. `NA`) value.
-#'       * `assert_trans_constr_row_sums()`: asserts the sum of the rows is not
-#'       greater than 1.
+#'   * `validate_hyp_constraint()`: ensures `hyp_constraint` is valid;
+#'   * `validate_trans_constraint()`: checks the `trans_constraint` matrix;
+#'   * `validate_gc_not_full()`: checks there are values to optimise (either in
+#'   `hyp_constraint` or in`trans_constraint`)
 #'
 #' @param x (list) a list, containing 2 named elements `hyp_constraint` and
 #'   `trans_constraint`. A precursor of a `multigrain_graph_constraint` object.
@@ -46,15 +32,17 @@ validate_graph_constraint <- function(
 
     hc_checks <- validate_hyp_constraint(x)
     tc_checks <- validate_trans_constraint(x)
+    gc_checks <- validate_gc_not_full(x)
 
     status <- dplyr::bind_rows(
         hc_checks,
-        tc_checks
+        tc_checks,
+        gc_checks
     )
 
     attr(x, "validation_status") <- status
 
-    valid_graph_constraint <- all(status$passed)
+    valid_graph_constraint <- all_passed(status)
     attr(x, "valid") <- valid_graph_constraint
 
     if (verbose == "detail") {
@@ -62,22 +50,20 @@ validate_graph_constraint <- function(
     }
 
     if (!valid_graph_constraint) {
-        failed_messages <- status |>
-            dplyr::filter(!.data$passed) |>
-            dplyr::pull(message)
+        # we always print the failing checks (unless they are already printed
+        # due to verbose == "detail")
+        if (verbose != "detail") {
+            status |>
+                dplyr::filter(!.data$passed) |>
+                print()
+        }
 
         cli::cli_abort(
-            c(
-                "The supplied {.arg hyp_constraint} and \\
-                {.arg trans_constraint} do not build a valid graph constraint.",
-                rlang::set_names(failed_messages, "x")
-            ),
+            "The supplied {.arg hyp_constraint} and {.arg trans_constraint} \\
+            do not build a valid graph constraint.",
             call = call
         )
     }
-
-    # assert_graph_constraint_not_full(x, diagnose = diagnose, call = call)
-    # assert_trans_constr(x, diagnose = diagnose, call = call)
 
     x
 }
@@ -91,14 +77,12 @@ validate_graph_constraint <- function(
 #' Wraps individual vector validation functions:
 #'   * `validate_vec_na_num()`: ensures the vector does not have a single
 #'   optimisable (i.e. `NA`) value;
-#'   * `validate_vec_non_negative()`: checks individual values are greater than or equal
-#'   to 0.
-#'   * `validate_vec_upper_bound()`: checks individual values are less than or equal
-#'   to than 1 (with tolerance).
-#'   * `validate_vec_complete_sum()`: checks the sum of the vector is 1 for
-#'   _complete_ vectors.
-#'   * `validate_vec_incomplete_sum()`: checks the sum of the vector is less
-#'   than 1 for _incomplete_ vectors.
+#'   * `validate_vec_non_negative()`: checks individual values are greater than
+#'   or equal to 0.
+#'   * `validate_vec_upper_bound()`: checks individual values are less than or
+#'   equal to than 1 (with tolerance).
+#'   * `validate_vec_sum()`: checks the sum of the vector is 1 for _complete_
+#'   vectors and less than 1 for _incomplete_ ones.
 #'
 #' @inheritParams validate_graph_constraint
 #'
@@ -132,6 +116,29 @@ validate_hyp_constraint <- function(x) {
     )
 }
 
+#' Validate the `trans_constraint` element of a `multigrain_graph_constraint`
+#' object
+#'
+#' `validate_trans_constraint()` supports `validate_graph_constraint()` and
+#' checks the `trans_constraint` matrix of `x`. It wraps:
+#'   * `validate_matrix_square()`: checks the matrix is square.
+#'   * `validate_matrix_diagonal()`: checks the diagonal values are `NA`.
+#'   * `validate_matrix_dims()`: checks the matrix dimensions match `m`.
+#'   * `validate_matrix_upper_bound()`: checks individual values are less
+#'   than or equal to 1 (with tolerance).
+#'   * `validate_matrix_non_negative()`: checks individual values are greater
+#'   than or equal to 0.
+#'   * `validate_matrix_row_sum()`: checks the sum of each row is 1 for
+#'   _complete_ rows and less than 1 for _incomplete_ ones.
+#'   * `validate_matrix_na_num()`: ensures each row does not have a single
+#'   optimisable (i.e. `NA`) value.
+#'
+#' @inheritParams validate_graph_constraint
+#'
+#' @returns A tibble combining the results of the individual check functions,
+#'   as produced by `dplyr::bind_rows()`.
+#'
+#' @noRd
 validate_trans_constraint <- function(x) {
     tc <- x$trans_constraint
     arg_name <- "trans_constraint"
@@ -144,53 +151,48 @@ validate_trans_constraint <- function(x) {
     tc_dims <- validate_matrix_dims(tc, m = m)
     tc_upper_bound <- validate_matrix_upper_bound(tc, tolerance = tolerance)
     tc_non_negative <- validate_matrix_non_negative(tc)
+    tc_sum <- validate_matrix_row_sum(tc, tolerance = tolerance)
+    tc_na_num <- validate_matrix_na_num(tc)
 
     dplyr::bind_rows(
         tc_square,
         tc_diagonal,
         tc_dims,
         tc_upper_bound,
-        tc_non_negative
+        tc_non_negative,
+        tc_sum,
+        tc_na_num
     )
 }
 
+#' Validate that a `multigrain_graph_constraint` object is not full
+#'
+#' `validate_gc_not_full()` supports `validate_graph_constraint()` and checks
+#' that `x` has at least one optimisable (i.e. `NA`) value, in either
+#' `hyp_constraint` or `trans_constraint`. If `x` is "full" (i.e. has no `NA`
+#' values in either element), there is nothing left to optimise.
+#'
+#' @inheritParams validate_graph_constraint
+#'
+#' @returns A single row tibble, as produced by `validation_status()`.
+#'
+#' @noRd
+validate_gc_not_full <- function(x) {
+    # TODO there is a bit of overlap in logic with `validate_matrix_complete()`
+    # and `validate_vec_complete()`
 
-# nolint start: object_length_linter
-assert_graph_constraint_not_full <- function(
-    x,
-    diagnose = FALSE,
-    call = rlang::caller_env()
-) {
-    # nolint end
     nas_in_hyp_constraint <- sum(is.na(x$hyp_constraint))
     nas_in_trans_constraint <- sum(is.na(x$trans_constraint))
 
-    if (nas_in_hyp_constraint + nas_in_trans_constraint == 0) {
-        cli::cli_abort(
-            c(
-                "No hypothesis or transition weights to optimise.",
-                i = inform_diagnose(diagnose)
-            ),
-            call = call
-        )
-    }
+    passed <- nas_in_hyp_constraint + nas_in_trans_constraint != 0
 
-    invisible(x)
-}
+    msg_pass <- "There are hypothesis or transition weights to optimise."
 
-# nolint start: object_length_linter
-diagnose_graph_constraint_not_full <- function(x) {
-    # nolint end
-    nas_in_hyp_constraint <- sum(is.na(x$hyp_constraint))
-    nas_in_trans_constraint <- sum(is.na(x$trans_constraint))
+    msg_fail <- "There are no hypothesis or transition weights to optimise."
 
-    if (nas_in_hyp_constraint + nas_in_trans_constraint == 0) {
-        cli::cli_alert_danger(
-            "The {.code multigrain_graph_constraint} object is \\
-            {.emph complete}. There are no hypothesis or transition weights \\
-            to optimise."
-        )
-    }
-
-    invisible(x)
+    validation_status(
+        check = "validate_gc_not_full",
+        passed = passed,
+        message = if (passed) msg_pass else msg_fail
+    )
 }
