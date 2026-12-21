@@ -279,7 +279,7 @@ test_that("process_upper_bound_results - respects arg_name in message", {
 
     expect_identical(
         processed_check_results$message[1],
-        "One or more `trans_matrix` values are greater than 1."
+        "One or more `trans_matrix` rows have values greater than 1."
     )
 })
 

@@ -166,13 +166,13 @@ process_upper_bound_results <- function(
     arg_name <- rlang::arg_match(arg_name)
 
     msg_pass <- cli::format_inline(
-        "All {.arg {arg_name}} values are less than or equal to \\
+        "All {.arg {arg_name}} rows have values less than or equal to \\
         {.field {upper_bound_value}}.",
         keep_whitespace = FALSE
     )
 
     msg_fail <- cli::format_inline(
-        "One or more {.arg {arg_name}} values are greater than \\
+        "One or more {.arg {arg_name}} rows have values greater than \\
         {.field {upper_bound_value}}.",
         keep_whitespace = FALSE
     )
